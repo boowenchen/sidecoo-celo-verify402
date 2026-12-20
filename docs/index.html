@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify402 — Celo Mainnet ERC-8004 &amp; x402 Audit Registry</title>
+  <meta name="description" content="Non-custodial preflight audit, silent-failure guard, and Sybil-resistant on-chain Merkle registry for Celo ERC-8004 agents and x402 endpoints." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07130f;
+      --surface: #0d1f19;
+      --surface-2: #122a22;
+      --border: #1e3e33;
+      --text: #eaf6f0;
+      --muted: #8cb2a2;
+      --green: #35d07f;
+      --gold: #fbcc5c;
+      --red: #ff6b6b;
+      --amber: #f7a948;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 12% 0%, #103227 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #0b1f1a; border: 1.5px solid var(--green);
+      display: grid; place-items: center;
+      font-family: var(--mono); font-weight: 600; font-size: 14px; color: var(--gold);
+    }
+    .brand h1 { font-size: 22px; letter-spacing: -0.02em; }
+    .brand .sub { font-size: 13px; color: var(--muted); }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-family: var(--mono); font-size: 12px;
+      padding: 6px 11px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .pill.gold { border-color: rgba(251, 204, 92, 0.45); color: var(--gold); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .kpi .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi .val { font-family: var(--mono); font-size: 30px; font-weight: 600; margin: 6px 0 4px; }
+    .kpi .val.red { color: var(--red); }
+    .kpi .val.amber { color: var(--amber); }
+    .kpi .val.green { color: var(--green); }
+    .kpi .val.gold { color: var(--gold); }
+    .kpi .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* On-chain proof strip */
+    .proof-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .proof-item span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+    .proof-item code { color: var(--text); word-break: break-all; }
+
+    /* Live Preflight Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .panel-head h2 { font-size: 16px; letter-spacing: -0.01em; }
+    .tool-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 780px) { .tool-row { grid-template-columns: 1fr; } }
+    .tool-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .tool-box label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-family: var(--mono); }
+    .input-group { display: flex; gap: 8px; }
+    input[type="text"], input[type="number"] {
+      flex: 1; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 11px; font-family: var(--mono); font-size: 13px;
+    }
+    button {
+      background: var(--green); color: #05160e; border: none; border-radius: 8px;
+      padding: 9px 14px; font-family: var(--sans); font-weight: 600; font-size: 13px;
+      cursor: pointer; white-space: nowrap;
+    }
+    button:hover { filter: brightness(1.08); }
+    button.sec {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    button.sm { padding: 4px 9px; font-size: 11px; font-family: var(--mono); }
+    pre.result-box {
+      margin-top: 10px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 11.5px;
+      color: #c7e8d8; max-height: 220px; overflow: auto; display: none;
+    }
+
+    /* Table */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tab {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; font-family: var(--mono); cursor: pointer;
+    }
+    .tab.active { background: var(--green); color: #05160e; border-color: var(--green); font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(53, 208, 127, 0.04); }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    }
+    .b-BLOCK { background: rgba(255, 107, 107, 0.16); color: var(--red); border: 1px solid rgba(255, 107, 107, 0.4); }
+    .b-WARN { background: rgba(247, 169, 72, 0.16); color: var(--amber); border: 1px solid rgba(247, 169, 72, 0.4); }
+    .b-ALLOW { background: rgba(53, 208, 127, 0.16); color: var(--green); border: 1px solid rgba(53, 208, 127, 0.4); }
+    .flag-chip {
+      display: inline-block; padding: 1px 6px; margin: 1px 3px 1px 0;
+      border-radius: 4px; background: #162e26; color: #bfe0d1; font-size: 10.5px;
+    }
+    .target-cell { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .verify-out { font-size: 11px; margin-left: 6px; }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted); font-family: var(--mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">V402</div>
+        <div>
+          <h1>Sidecoo Verify402</h1>
+          <div class="sub">Celo Mainnet ERC-8004 &amp; x402 Preflight Audit · Merkle Proof Registry</div>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <span class="pill"><span class="dot"></span>Celo 42220</span>
+        <span class="pill gold" id="pill-ids">Self Agent #332</span>
+        <a class="pill" href="https://verify402.sidecoo.com/mcp" target="_blank">MCP Endpoint</a>
+        <a class="pill" href="https://verify402.sidecoo.com/llms.txt" target="_blank">llms.txt</a>
+        <a class="pill" href="https://celo.blockscout.com/address/0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44" target="_blank">Contract</a>
+        <a class="pill" href="https://github.com/boowenchen/sidecoo-celo-verify402" target="_blank">GitHub (MIT)</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Epoch 1 Audited Targets</div>
+        <div class="val green" id="kpi-total">140</div>
+        <div class="meta">32 x402 sellers · 108 ERC-8004 agents</div>
+      </div>
+      <div class="kpi">
+        <div class="label">x402 Missing Output Schema</div>
+        <div class="val amber" id="kpi-schema">32 / 32</div>
+        <div class="meta">100.0% undeclared response contract</div>
+      </div>
+      <div class="kpi">
+        <div class="label">x402 Header &gt; 8KB Overflow</div>
+        <div class="val red" id="kpi-overflow">7 / 32</div>
+        <div class="meta">21.9% crash Node.js default 8192B parser</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Broken / non_json_200 URIs</div>
+        <div class="val red" id="kpi-broken">11 / 108</div>
+        <div class="meta">60/97 valid docs lack cross-domain backref</div>
+      </div>
+    </section>
+
+    <section class="proof-bar">
+      <div class="proof-item">
+        <span>Verify402Registry (Sourcify exact_match + Blockscout)</span>
+        <code>0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44</code>
+      </div>
+      <div class="proof-item">
+        <span>Epoch 1 On-Chain Merkle Root</span>
+        <code id="merkle-root">0x1777fe2c78e26ccc83dad225865c616ba02a019bda30f0a6e83ccd56ea88d69c</code>
+      </div>
+      <div class="proof-item">
+        <span>Live Celo Chain State</span>
+        <code id="live-state">Loading Celo Mainnet block…</code>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Live Preflight &amp; ERC-8004 Inspector</h2>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">Direct via verify402.sidecoo.com · No wallet or API key required</span>
+      </div>
+      <div class="tool-row">
+        <div class="tool-box">
+          <label for="x402-url">Preflight x402 Seller Endpoint</label>
+          <div class="input-group">
+            <input id="x402-url" type="text" value="https://x402-doctor.fizzl.eu/api/v1/preflight/deep" />
+            <button onclick="runX402()">Preflight</button>
+          </div>
+          <pre id="x402-out" class="result-box"></pre>
+        </div>
+        <div class="tool-box">
+          <label for="agent-id">Audit Celo ERC-8004 Agent ID</label>
+          <div class="input-group">
+            <input id="agent-id" type="number" value="10309" min="1" />
+            <button onclick="runAgent()">Audit</button>
+          </div>
+          <pre id="agent-out" class="result-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Epoch 1 Findings &amp; On-Chain Merkle Proof Verification</h2>
+        <div class="filters">
+          <button class="tab active" onclick="setKind('all', this)">All (140)</button>
+          <button class="tab" onclick="setKind('celo_x402_endpoint', this)">x402 (32)</button>
+          <button class="tab" onclick="setKind('celo_erc8004_agent', this)">ERC-8004 (108)</button>
+          <button class="tab" onclick="setVerdict('BLOCK', this)">BLOCK</button>
+          <button class="tab" onclick="setVerdict('WARN', this)">WARN</button>
+          <button class="tab" onclick="setVerdict('ALLOW', this)">ALLOW</button>
+          <button class="tab" onclick="setVerdict('all', this)">Reset</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kind</th>
+              <th>Target</th>
+              <th>Verdict</th>
+              <th>Flags / Metrics</th>
+              <th>On-Chain Proof</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="5" style="color:var(--muted)">Loading Epoch 1 Merkle entries…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>Sidecoo Verify402 · MIT License · Non-custodial verification infrastructure on Celo Mainnet</div>
+      <div>
+        <a href="https://sidecoo.com/" target="_blank">sidecoo.com</a> ·
+        <a href="https://verify402.sidecoo.com/.well-known/agent.json" target="_blank">agent.json</a> ·
+        <a href="https://verify402.sidecoo.com/api/v1/epochs/1" target="_blank">epoch-1.json</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const API = "https://verify402.sidecoo.com";
+    const FLAG_NAMES = [
+      [1 << 0, "MISSING_OUTPUT_SCHEMA"],
+      [1 << 1, "HEADER_OVERFLOW_8KB"],
+      [1 << 2, "EMPTY_OR_NON_JSON_200"],
+      [1 << 3, "MISSING_REG_BACKREF"],
+      [1 << 4, "PAYTO_MISMATCH"],
+      [1 << 5, "LONG_REPLAY_TIMEOUT"],
+      [1 << 6, "UNREACHABLE_ENDPOINT"],
+      [1 << 7, "ZERO_SERVICES"],
+    ];
+    const VERDICT_LABEL = { 1: "ALLOW", 2: "WARN", 3: "BLOCK" };
+    let allEntries = [];
+    let filterKind = "all";
+    let filterVerdict = "all";
+
+    function decodeFlags(mask) {
+      return FLAG_NAMES.filter(([bit]) => (mask & bit) !== 0).map(([, name]) => name);
+    }
+
+    async function runX402() {
+      const box = document.getElementById("x402-out");
+      const url = document.getElementById("x402-url").value.trim();
+      box.style.display = "block";
+      box.textContent = "Probing " + url + " …";
+      try {
+        const r = await fetch(`${API}/api/v1/preflight?url=${encodeURIComponent(url)}`);
+        box.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) {
+        box.textContent = "Error: " + e.message;
+      }
+    }
+
+    async function runAgent() {
+      const box = document.getElementById("agent-out");
+      const id = document.getElementById("agent-id").value.trim();
+      box.style.display = "block";
+      box.textContent = "Auditing ERC-8004 #" + id + " …";
+      try {
+        const r = await fetch(`${API}/api/v1/agent/${encodeURIComponent(id)}`);
+        box.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) {
+        box.textContent = "Error: " + e.message;
+      }
+    }
+
+    async function verifyRow(idx, btn) {
+      const entry = allEntries[idx];
+      if (!entry) return;
+      btn.textContent = "Checking…";
+      btn.disabled = true;
+      try {
+        const r = await fetch(`${API}/mcp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: idx + 1,
+            method: "tools/call",
+            params: {
+              name: "verify402_verify_proof",
+              arguments: { epochId: 1, leafDigest: entry.digest, proof: entry.proof },
+            },
+          }),
+        });
+        const j = await r.json();
+        const sc = j?.result?.structuredContent;
+        if (sc?.validOnChain === true) {
+          btn.textContent = "Verified ✓";
+          btn.style.background = "#35d07f";
+          btn.style.color = "#05160e";
+        } else {
+          btn.textContent = "False ✗";
+          btn.style.background = "#ff6b6b";
+        }
+      } catch {
+        btn.textContent = "Retry";
+        btn.disabled = false;
+      }
+    }
+
+    function setKind(k, el) {
+      filterKind = k;
+      document.querySelectorAll(".tab").forEach((t) => {
+        if (["All (140)", "x402 (32)", "ERC-8004 (108)"].includes(t.textContent)) t.classList.remove("active");
+      });
+      el.classList.add("active");
+      renderTable();
+    }
+
+    function setVerdict(v, el) {
+      filterVerdict = v;
+      if (v === "all") {
+        filterKind = "all";
+      }
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("tbody");
+      const rows = allEntries
+        .map((e, i) => ({ e, i }))
+        .filter(({ e }) => (filterKind === "all" || e.record.kind === filterKind))
+        .filter(({ e }) => (filterVerdict === "all" || VERDICT_LABEL[e.record.verdict] === filterVerdict));
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No matching entries.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows
+        .map(({ e, i }) => {
+          const rec = e.record;
+          const vLabel = VERDICT_LABEL[rec.verdict] || "WARN";
+          const flags = decodeFlags(rec.riskFlags);
+          const isX402 = rec.kind === "celo_x402_endpoint";
+          const targetTxt = isX402
+            ? rec.target
+            : `#${rec.agentId}${rec.name ? " · " + rec.name : ""} (${rec.uriStatus})`;
+          const extraMetric = isX402
+            ? `<span class="flag-chip">${rec.headerBytes}B hdr</span>`
+            : `<span class="flag-chip">${rec.serviceCount} svc</span>`;
+          const flagHtml =
+            (flags.length ? flags.map((f) => `<span class="flag-chip">${f}</span>`).join("") : '<span class="flag-chip">CLEAN</span>') +
+            extraMetric;
+          return `<tr>
+            <td>${isX402 ? "x402" : "ERC-8004"}</td>
+            <td class="target-cell" title="${targetTxt.replace(/"/g, "&quot;")}">${targetTxt}</td>
+            <td><span class="badge b-${vLabel}">${vLabel}</span></td>
+            <td>${flagHtml}</td>
+            <td><button class="sec sm" onclick="verifyRow(${i}, this)">Verify On-Chain</button></td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    async function boot() {
+      try {
+        const h = await fetch(`${API}/health`).then((r) => r.json());
+        document.getElementById("live-state").textContent =
+          `Block ${h.blockNumber || "—"} · Epochs=${h.onchainLatestEpoch} · Attestations=${h.onchainTotalAttestations}`;
+        if (h.erc8004AgentId) {
+          document.getElementById("pill-ids").textContent = `ERC-8004 #${h.erc8004AgentId} · Self #${h.selfAgentId}`;
+        }
+      } catch {
+        document.getElementById("live-state").textContent = "RPC check unavailable";
+      }
+      try {
+        let ep;
+        try {
+          ep = await fetch(`${API}/api/v1/epochs/1`).then((r) => r.json());
+        } catch {
+          ep = await fetch("./epoch-1.json").then((r) => r.json());
+        }
+        allEntries = ep.entries || [];
+        document.getElementById("merkle-root").textContent = ep.merkleRoot;
+        renderTable();
+      } catch {
+        document.getElementById("tbody").innerHTML = '<tr><td colspan="5" style="color:var(--red)">Failed to load Epoch 1 dataset.</td></tr>';
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>

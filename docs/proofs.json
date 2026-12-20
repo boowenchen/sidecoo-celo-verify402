@@ -1,0 +1,99 @@
+{
+  "project": "Sidecoo Verify402",
+  "chainId": 42220,
+  "network": "Celo Mainnet",
+  "contract": {
+    "name": "Verify402Registry",
+    "address": "0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44",
+    "deployTx": "0x3ddcca8dc80e36185c993341275995ccc40e5ecae5eb57de55f570561d4707b2",
+    "blockNumber": 85892507,
+    "sourcify": "https://sourcify.dev/server/v2/contract/42220/0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44",
+    "blockscout": "https://celo.blockscout.com/address/0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44"
+  },
+  "identities": {
+    "erc8004AgentId": 10364,
+    "erc8004RegisterTx": "0x2cb63cde51a25ace8e23ebc138e4b808b5d7b54dfc1df4f7c417d00db52391ff",
+    "selfAgentId": 332,
+    "selfAgentAddress": "0xF4cbE6E06dd639628F9fc37bC135f02acF9D1273",
+    "celoAgentVisa": {
+      "success": true,
+      "agentId": "332",
+      "previousTier": 0,
+      "newTier": 1,
+      "wallet": "0xF4cbE6E06dd639628F9fc37bC135f02acF9D1273",
+      "txHash": "0x1d88efbc41e40e82c33a9c6cf2b14b7e805e241816fc2a9783e033a965b75ecc",
+      "blockNumber": 85892805
+    }
+  },
+  "epoch1": {
+    "publishTx": "0xcbf2d21ebb7a9de3976c08d0d65d862a780b561b7694c56b201d8019c673d86f",
+    "merkleOnchainCheck": {
+      "epoch": 1,
+      "sample_target": "https://agents.abapays.com/api/pay/x402",
+      "valid_leaf": true,
+      "tampered_rejected": true
+    }
+  },
+  "self332Attestations": [
+    {
+      "targetAgentId": 0,
+      "url": "https://x402-doctor.fizzl.eu/api/v1/preflight/deep",
+      "verdict": 3,
+      "riskFlags": 3,
+      "tx_hash": "0x55585bc61e1d8edfa11f7737dc6c48cf2f0e375d49ada834149fddda96ad6901",
+      "block": 85892770,
+      "note": "BLOCK: 12032B header overflow + missing outputSchema"
+    },
+    {
+      "targetAgentId": 0,
+      "url": "https://legible-check.ezealfa.workers.dev/market/funding",
+      "verdict": 3,
+      "riskFlags": 3,
+      "tx_hash": "0x361cedc9b18cdcb088f2822cdf08fac8ec927db23cf7710280c01428647c7b84",
+      "block": 85892775,
+      "note": "BLOCK: 8672B header overflow + missing outputSchema"
+    },
+    {
+      "targetAgentId": 9687,
+      "url": "https://agents.abapays.com/api/pay/x402",
+      "verdict": 2,
+      "riskFlags": 1,
+      "tx_hash": "0xa2a27855bb78cd9545b9eed07d74165286803c48df844cee0bb035e685386cb1",
+      "block": 85892780,
+      "note": "WARN: AbaPay live 402 valid, missing outputSchema"
+    },
+    {
+      "targetAgentId": 10072,
+      "url": "",
+      "verdict": 1,
+      "riskFlags": 0,
+      "tx_hash": "0x8da321396590bdc047e8732c57e2178f290d7f9136e6b9db0b9ee881c4c2bdbe",
+      "block": 85892785,
+      "note": "ALLOW: Altana ERC-8004 #10072 valid JSON & services"
+    },
+    {
+      "targetAgentId": 10174,
+      "url": "https://sentinelle.velyria.fr/.well-known/agent-registration.json",
+      "verdict": 3,
+      "riskFlags": 64,
+      "tx_hash": "0x47b2d7090e7314292e2f3aaa31890b11497e407b5d7d7a672af070099e23f852",
+      "block": 85892790,
+      "note": "BLOCK: Sentinelle #10174 URI HTTP 503"
+    },
+    {
+      "targetAgentId": 10309,
+      "url": "https://github.com/myyy222/corridorpay/blob/master/agent-8004.json",
+      "verdict": 3,
+      "riskFlags": 4,
+      "tx_hash": "0xd8c68651eeeb56b91136df1a8795ace11beffbc7dd9a94b82d627734bb99d185",
+      "block": 85892794,
+      "note": "BLOCK: CorridorPay #10309 HTML non_json_200 silent failure"
+    }
+  ],
+  "eip191OwnershipProof": {
+    "signer": "0x17dcBb0Be5ac525441619Ee573fdA02C6305AD06",
+    "message": "sidecoo Verify402 ownership statement\nDeployer: 0x17dcBb0Be5ac525441619Ee573fdA02C6305AD06\nContract: 0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44\nChain: Celo Mainnet (42220)\nERC-8004 Agent ID: 10364\nSelf Agent ID: 332 (0xF4cbE6E06dd639628F9fc37bC135f02acF9D1273)\nDate: 2026-12-21",
+    "signature": "0xa27eb506a5bd1427a5797456c845e7409462a9d5bd3ac5b6871824919d6c133e219acb5da667f64edb8755670ac75778625e6edd931d29285ddd4756e10b9c7e1c",
+    "ecrecover_verified": true
+  }
+}

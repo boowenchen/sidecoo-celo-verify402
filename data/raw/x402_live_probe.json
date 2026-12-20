@@ -1,0 +1,669 @@
+{
+  "probed_at_utc": "2026-12-20T18:55:33Z",
+  "summary": {
+    "total": 32,
+    "outcomes": {
+      "valid_402": 32
+    },
+    "valid_402": 32,
+    "missing_schema": 32,
+    "oversized_header_gt7kb": 8,
+    "payto_mismatch": 0
+  },
+  "results": [
+    {
+      "url": "https://usebuy.ai/google/vm",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 211,
+      "header_bytes": 3488,
+      "body_bytes": 1992,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/chainstack/celo",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 275,
+      "header_bytes": 2112,
+      "body_bytes": 1219,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-profile",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 272,
+      "header_bytes": 2824,
+      "body_bytes": 1652,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-followers",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 274,
+      "header_bytes": 2812,
+      "body_bytes": 1652,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-check-follow",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 294,
+      "header_bytes": 2868,
+      "body_bytes": 1636,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/browser/sessions",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 297,
+      "header_bytes": 2720,
+      "body_bytes": 1700,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-about",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 300,
+      "header_bytes": 2752,
+      "body_bytes": 1668,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/antseed/v1/chat/completions",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 301,
+      "header_bytes": 2204,
+      "body_bytes": 1306,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-post-tweet",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 307,
+      "header_bytes": 2816,
+      "body_bytes": 1652,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/reddit/posts/search",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 159,
+      "header_bytes": 3152,
+      "body_bytes": 1728,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-tweet-detail",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 182,
+      "header_bytes": 2736,
+      "body_bytes": 1672,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://legible-check.ezealfa.workers.dev/market/fear-greed",
+      "declared_payTos": [
+        "0xc8844b6d05f5758a355e765e9f9841d5d1953e16"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 256,
+      "header_bytes": 8084,
+      "body_bytes": 7459,
+      "live_payTos": [
+        "bu68xe3vcaecr4qp7ng2fcku8ukg7jqepgaymfjkp6qx",
+        "0xc8844b6d05f5758a355e765e9f9841d5d1953e16"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://legible-check.ezealfa.workers.dev/x402/top-movers",
+      "declared_payTos": [
+        "0xc8844b6d05f5758a355e765e9f9841d5d1953e16"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 258,
+      "header_bytes": 8232,
+      "body_bytes": 7591,
+      "live_payTos": [
+        "bu68xe3vcaecr4qp7ng2fcku8ukg7jqepgaymfjkp6qx",
+        "0xc8844b6d05f5758a355e765e9f9841d5d1953e16"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://legible-check.ezealfa.workers.dev/market/funding",
+      "declared_payTos": [
+        "0xc8844b6d05f5758a355e765e9f9841d5d1953e16"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 282,
+      "header_bytes": 8672,
+      "body_bytes": 8067,
+      "live_payTos": [
+        "bu68xe3vcaecr4qp7ng2fcku8ukg7jqepgaymfjkp6qx",
+        "0xc8844b6d05f5758a355e765e9f9841d5d1953e16"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-latest-post-comments",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 199,
+      "header_bytes": 2824,
+      "body_bytes": 1736,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://api.chainmarket-api.workers.dev/api/finance/bcb-brazil-central-bank",
+      "declared_payTos": [
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 664,
+      "header_bytes": 5620,
+      "body_bytes": 4785,
+      "live_payTos": [
+        "j8vnmbx4ps1x7uubtfz1ywbkiw69dj2yrgrhdaxbrdhr",
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+        "rdxnzcdflxuzemwggwsy3sjqt8eozcf8uj",
+        "gbix2m7hnl2g2vyu5kz446osn55zwhs3wbeup4jtls6r34vxigtdoafi"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/tiktok/tools/apify-apidojo-tiktok-profile-scraper",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 224,
+      "header_bytes": 3628,
+      "body_bytes": 1860,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://api.fadeandco.workers.dev/api/dev/espn-soccer-scoreboard",
+      "declared_payTos": [
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 570,
+      "header_bytes": 6456,
+      "body_bytes": 5407,
+      "live_payTos": [
+        "j8vnmbx4ps1x7uubtfz1ywbkiw69dj2yrgrhdaxbrdhr",
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+        "rdxnzcdflxuzemwggwsy3sjqt8eozcf8uj",
+        "gbix2m7hnl2g2vyu5kz446osn55zwhs3wbeup4jtls6r34vxigtdoafi"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-post-comments",
+      "declared_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 231,
+      "header_bytes": 2792,
+      "body_bytes": 1640,
+      "live_payTos": [
+        "0x20faaca5f980e29639a0fcc6dca6988e18ed333b"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://api.healthtravel-api.workers.dev/api/travel/marketwatch",
+      "declared_payTos": [
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 622,
+      "header_bytes": 5400,
+      "body_bytes": 4623,
+      "live_payTos": [
+        "j8vnmbx4ps1x7uubtfz1ywbkiw69dj2yrgrhdaxbrdhr",
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+        "rdxnzcdflxuzemwggwsy3sjqt8eozcf8uj",
+        "gbix2m7hnl2g2vyu5kz446osn55zwhs3wbeup4jtls6r34vxigtdoafi"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://api.tradeenergy-api.workers.dev/api/logistics/uk-trade-tariff",
+      "declared_payTos": [
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 632,
+      "header_bytes": 5928,
+      "body_bytes": 5017,
+      "live_payTos": [
+        "j8vnmbx4ps1x7uubtfz1ywbkiw69dj2yrgrhdaxbrdhr",
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+        "rdxnzcdflxuzemwggwsy3sjqt8eozcf8uj",
+        "gbix2m7hnl2g2vyu5kz446osn55zwhs3wbeup4jtls6r34vxigtdoafi"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://api.jobsproperty-api.workers.dev/api/jobs/glassdoor",
+      "declared_payTos": [
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 665,
+      "header_bytes": 6012,
+      "body_bytes": 5082,
+      "live_payTos": [
+        "j8vnmbx4ps1x7uubtfz1ywbkiw69dj2yrgrhdaxbrdhr",
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+        "rdxnzcdflxuzemwggwsy3sjqt8eozcf8uj",
+        "gbix2m7hnl2g2vyu5kz446osn55zwhs3wbeup4jtls6r34vxigtdoafi"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://api.chainmarket-api.workers.dev/api/crypto/sanctioned-crypto-wallets",
+      "declared_payTos": [
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 988,
+      "header_bytes": 6204,
+      "body_bytes": 5225,
+      "live_payTos": [
+        "j8vnmbx4ps1x7uubtfz1ywbkiw69dj2yrgrhdaxbrdhr",
+        "0xb8491f953e6860d3b5840b73c60883ff099ceafa",
+        "rdxnzcdflxuzemwggwsy3sjqt8eozcf8uj",
+        "gbix2m7hnl2g2vyu5kz446osn55zwhs3wbeup4jtls6r34vxigtdoafi"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://x402-weather-agent.onrender.com/signal/weather-markets",
+      "declared_payTos": [
+        "0x604052c4c5e1b179b24f470ac9ebdfcc2e8adc51"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 479,
+      "header_bytes": 4612,
+      "body_bytes": 3459,
+      "live_payTos": [
+        "0x604052c4c5e1b179b24f470ac9ebdfcc2e8adc51"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://x402-weather-agent.onrender.com/briefing",
+      "declared_payTos": [
+        "0x604052c4c5e1b179b24f470ac9ebdfcc2e8adc51"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 467,
+      "header_bytes": 3968,
+      "body_bytes": 2975,
+      "live_payTos": [
+        "0x604052c4c5e1b179b24f470ac9ebdfcc2e8adc51"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://x402-weather-agent.onrender.com/market-brief",
+      "declared_payTos": [
+        "0x604052c4c5e1b179b24f470ac9ebdfcc2e8adc51"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 427,
+      "header_bytes": 4652,
+      "body_bytes": 3488,
+      "live_payTos": [
+        "0x604052c4c5e1b179b24f470ac9ebdfcc2e8adc51"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://presign-guard.fizzl.eu/v1/token",
+      "declared_payTos": [
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 555,
+      "header_bytes": 10640,
+      "body_bytes": 7978,
+      "live_payTos": [
+        "x402fizzl.near",
+        "r9xmbsrr8ao7jrgjjxremiawgick2fgwqw",
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25",
+        "loyvfsq6zts2ywuw4gq5l6vpp2tpioxwydack53cpohqqhldmemkjdxax4",
+        "atwj82t8nrdqwznaysb68n5epasvlrsqp4h6ewmajbh9",
+        "gch2j5uay24ynka65mpaatvkwrczzrznf3jzkyys5mibzpg6u7wj6cdq"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://presign-guard.fizzl.eu/v1/check",
+      "declared_payTos": [
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 454,
+      "header_bytes": 11228,
+      "body_bytes": 8192,
+      "live_payTos": [
+        "x402fizzl.near",
+        "r9xmbsrr8ao7jrgjjxremiawgick2fgwqw",
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25",
+        "loyvfsq6zts2ywuw4gq5l6vpp2tpioxwydack53cpohqqhldmemkjdxax4",
+        "atwj82t8nrdqwznaysb68n5epasvlrsqp4h6ewmajbh9",
+        "gch2j5uay24ynka65mpaatvkwrczzrznf3jzkyys5mibzpg6u7wj6cdq"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://buy.fizzl.eu/v1/buy",
+      "declared_payTos": [
+        "0x4998d0f55e97598e1711fac4eb196ec318d8e08c"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 645,
+      "header_bytes": 9312,
+      "body_bytes": 6982,
+      "live_payTos": [
+        "r9xmbsrr8ao7jrgjjxremiawgick2fgwqw",
+        "0x4998d0f55e97598e1711fac4eb196ec318d8e08c",
+        "loyvfsq6zts2ywuw4gq5l6vpp2tpioxwydack53cpohqqhldmemkjdxax4",
+        "atwj82t8nrdqwznaysb68n5epasvlrsqp4h6ewmajbh9",
+        "gch2j5uay24ynka65mpaatvkwrczzrznf3jzkyys5mibzpg6u7wj6cdq"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://x402-doctor.fizzl.eu/api/v1/preflight/deep",
+      "declared_payTos": [
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 643,
+      "header_bytes": 12032,
+      "body_bytes": 8192,
+      "live_payTos": [
+        "x402fizzl.near",
+        "r9xmbsrr8ao7jrgjjxremiawgick2fgwqw",
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25",
+        "loyvfsq6zts2ywuw4gq5l6vpp2tpioxwydack53cpohqqhldmemkjdxax4",
+        "atwj82t8nrdqwznaysb68n5epasvlrsqp4h6ewmajbh9",
+        "gch2j5uay24ynka65mpaatvkwrczzrznf3jzkyys5mibzpg6u7wj6cdq"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://agents.abapays.com/api/pay/x402",
+      "declared_payTos": [
+        "0x5df8ae2b963165b735b18ca86b1ea448d2aa032c"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 1899,
+      "header_bytes": 6496,
+      "body_bytes": 8192,
+      "live_payTos": [
+        "0x5df8ae2b963165b735b18ca86b1ea448d2aa032c",
+        "0xc0a4daa04ded9c54d1239507b5a5e645761ef488"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": false,
+      "parse_err": null,
+      "outcome": "valid_402"
+    },
+    {
+      "url": "https://x402-doctor.fizzl.eu/api/v1/diagnose",
+      "declared_payTos": [
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25"
+      ],
+      "method": "GET",
+      "http_status": 402,
+      "latency_ms": 1004,
+      "header_bytes": 11324,
+      "body_bytes": 8192,
+      "live_payTos": [
+        "x402fizzl.near",
+        "r9xmbsrr8ao7jrgjjxremiawgick2fgwqw",
+        "0x6b0f4651ed42893ab58139938175e4a69f175f25",
+        "loyvfsq6zts2ywuw4gq5l6vpp2tpioxwydack53cpohqqhldmemkjdxax4",
+        "atwj82t8nrdqwznaysb68n5epasvlrsqp4h6ewmajbh9",
+        "gch2j5uay24ynka65mpaatvkwrczzrznf3jzkyys5mibzpg6u7wj6cdq"
+      ],
+      "payto_mismatch": false,
+      "has_live_schema": false,
+      "oversized_header_gt7kb": true,
+      "parse_err": null,
+      "outcome": "valid_402"
+    }
+  ]
+}

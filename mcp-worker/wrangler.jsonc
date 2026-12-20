@@ -1,0 +1,14 @@
+{
+  "name": "sidecoo-celo-verify402",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": {
+    "ERC8004_AGENT_ID": "10364"
+  },
+  "routes": [
+    { "pattern": "verify402.sidecoo.com", "custom_domain": true }
+  ]
+}

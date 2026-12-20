@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+contracts/out/
+contracts/cache/
+.env
+*.secret
+*.key
+__pycache__/
+*.pyc
+.DS_Store
+data/onchain_bootstrap.local.json
+data/live_scan/

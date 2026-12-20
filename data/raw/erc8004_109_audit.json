@@ -1,0 +1,1707 @@
+{
+  "audited_at_utc": "2026-12-20T18:56:23Z",
+  "chain_id": 42220,
+  "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "sample_size": 108,
+  "range": "flagship_9 + latest_100 (#10264..#10363)",
+  "summary": {
+    "status_counts": {
+      "ok_http": 35,
+      "ok_inline": 62,
+      "http_503": 1,
+      "http_404": 5,
+      "empty_uri": 2,
+      "non_json_200": 3
+    },
+    "valid_json": 97,
+    "broken_or_empty": 11,
+    "missing_registration_backref": 60,
+    "zero_services": 11,
+    "x402_declared": 20,
+    "mcp_declared": 8
+  },
+  "agents": [
+    {
+      "agentId": 9687,
+      "owner": "0xec24bafbc989a9be5f6f0ead8848753b5e4ae0b6",
+      "uri_preview": "https://abapays.com/.well-known/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "AbaPay",
+      "has_eip8004_type": true,
+      "service_count": 6,
+      "service_types": [
+        "web",
+        "x402",
+        "mcp",
+        "ens",
+        "self agent id",
+        "oasf"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 9806,
+      "owner": "0x178977e82c4df50d5a7465f4495170dff9275363",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiQWdlbnQiLCJuYW1lIjoiRWFybWFyayIsImRlc2NyaXB0aW9uIjoiRWFybWFyayBwb29scyBhIGdyb3V",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Earmark",
+      "has_eip8004_type": false,
+      "service_count": 3,
+      "service_types": [
+        "web",
+        "x402",
+        "wallet"
+      ],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 9999,
+      "owner": "0x56d95c996ad5969b0faa69d449df5f15d1622fd0",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "veepay",
+      "has_eip8004_type": true,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10006,
+      "owner": "0x96b2b08cd63683bd82c1285705d26e2cd053dc7d",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "FIN-PortfolioSentinel-Vanguard",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "agentwallet"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10072,
+      "owner": "0x887eaf32db5328bd3f442747089985da72474bb8",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IlJ1bnMgYSBub24tY3VzdG9kaWFsIEFsdGFuYSBhZ2VudGljIHdhbGxldCBvbiBDZWxvOiB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Altana Wallet Agent",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "mcp",
+        "docs"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": null
+    },
+    {
+      "agentId": 10075,
+      "owner": "0x5588bd3e48e3cd13f067ab1a0d55080d84fccf76",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Aurelius",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "agentwallet"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10174,
+      "owner": "0xb04bc93000a54c07a6cf73d106e5efe54907b0c3",
+      "uri_preview": "https://sentinelle.velyria.fr/.well-known/agent-registration.json#sha256=fb83bcaadd782b7735313e3092a049a9acd2f547d6b8e88",
+      "uri_scheme": "https",
+      "status": "http_503"
+    },
+    {
+      "agentId": 10254,
+      "owner": "0x9ebdeb2b8a0d1cd3abfca49d78ffa281de02aaf6",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Pot",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10264,
+      "owner": "0x5aeadd9da2ba4cee68bb489036ffb6851d09a22d",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkEgc21hcnQgYWdlbnRpYyB3YWxsZXQgb24gQWx0YW5hLiBJdHMga2V5cyBhbmQgcGVybWl",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10265,
+      "owner": "0x345dae22898ce9d527d5c42d8dd620e9b75e6e43",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "ClipPay Verified Creator Agent (Self #266)",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "clippay-creator"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10266,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Audit (retired)",
+      "has_eip8004_type": true,
+      "service_count": 3,
+      "service_types": [
+        "mcp",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": false
+    },
+    {
+      "agentId": 10267,
+      "owner": "0xb675d67909185f5e983ec51b2aed14667ea31b33",
+      "uri_preview": "https://www.sanguoxiangqi.cn/celo-junshi/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Counselor's Table — Paid War Agent",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "hire"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10268,
+      "owner": "0x08ee405c877924a91d70dcf056c6af3f6283fc12",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkFJIGFnZW50cyBvbiBtYWtib3RzIHRoYXQgcGF5LCBzd2FwIGFuZCBsZW5kIGZyb20gdGh",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "makbots agents",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10269,
+      "owner": "0xac9309a1c6c150d98111affff851d07ad650cb5e",
+      "uri_preview": "https://raw.githubusercontent.com/nhutnt05/PayLadder/main/docs/agent-card.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "PayLadder",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "repository"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": null
+    },
+    {
+      "agentId": 10270,
+      "owner": "0x8270c894048426bde44d902156ae5c0324aa7f4e",
+      "uri_preview": "https://one1seat.vercel.app/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "OneSeat",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "api"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10271,
+      "owner": "0xb8c564806ec9dbc3efb4b843ecc62164f14c9161",
+      "uri_preview": "https://minnly.namite.xyz/.well-known/agent-registration.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Minnly",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "agent"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10272,
+      "owner": "0xc7a2080139f83f49ae0b7728731c8e83a14c0b63",
+      "uri_preview": "https://prafullj0shi.github.io/capgate/agent/mainnet.json",
+      "uri_scheme": "https",
+      "status": "http_404"
+    },
+    {
+      "agentId": 10273,
+      "owner": "0xaf63f7b980e8b5a7df8d553fa4c72a0b2c4204ae",
+      "uri_preview": "https://raw.githubusercontent.com/blvesky/celo-agent-open/main/agent-registration.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Celo Agent Open",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "wallet"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10274,
+      "owner": "0x6267b0aa39de12113c204ebb89fe2d77d4ebaace",
+      "uri_preview": "https://raw.githubusercontent.com/nickkuk/loraPay/main/lorapay-celo-agent/agent-metadata.json",
+      "uri_scheme": "https",
+      "status": "http_404"
+    },
+    {
+      "agentId": 10275,
+      "owner": "0x8b0eab92617b04e46f8a8a29896c65bcf3c0c399",
+      "uri_preview": "https://vex-black.vercel.app/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Vex",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "web",
+        "check",
+        "watch",
+        "telegram"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10276,
+      "owner": "0x63030539db44d5a057899ce17bc5350dc0ce1ecb",
+      "uri_preview": "https://tendly-nine.vercel.app/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Tendly",
+      "has_eip8004_type": true,
+      "service_count": 3,
+      "service_types": [
+        "web",
+        "wallet",
+        "contract"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10277,
+      "owner": "0x85f64813277e86cc37669728492f1b8a80a80293",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkhvbGRzIHRoZSBIZWlzdCBib3VudHkuIFBheXMgYSB3aW5uZXIgb25seSB0aHJvdWdoIGE",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Heist bounty vault",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10278,
+      "owner": "0xce0da0948d8fa0b7f91114556402ea4fd8750162",
+      "uri_preview": "https://arcanumfleet.com/assets/celo-agent-card.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Arcanum Celo x402 Radar Agent",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10279,
+      "owner": "0x78d8eca58b17e25de49a91595edceb7edc026696",
+      "uri_preview": "https://selaras.sasateguh.com/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Selaras",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "agentwallet"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10280,
+      "owner": "0xa814d076b5be618b783a39c9791d3b7be75ac960",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkEgc21hcnQgYWdlbnRpYyB3YWxsZXQgb24gQWx0YW5hLiBJdHMga2V5cyBhbmQgcGVybWl",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10281,
+      "owner": "0x4d6cda87aa40456122381fd85ba69c62f7bdaf58",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "DalloPay Corridor Agent",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "a2a"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10282,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Trading Analyst (retired)",
+      "has_eip8004_type": true,
+      "service_count": 5,
+      "service_types": [
+        "mcp",
+        "a2a",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": false
+    },
+    {
+      "agentId": 10283,
+      "owner": "0x08f9abc38c6a0a9cf3ecfc14fff6a744bbaa769f",
+      "uri_preview": "",
+      "status": "empty_uri"
+    },
+    {
+      "agentId": 10284,
+      "owner": "0xf990511b5728d33dbc316f363bf5d4a926e48585",
+      "uri_preview": "https://goodfor-credit.vercel.app/.well-known/agent-registration.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Goodfor",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "web",
+        "x402-credit",
+        "x402-settle",
+        "agent-skill"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10285,
+      "owner": "0xe04de30ebb6fb4c6dc22f6ef58ee0e8dd14efa98",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Clear402 Gateway Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10286,
+      "owner": "0x11e8bc82fbb03936ef7fc610158d931626a4a1a5",
+      "uri_preview": "https://lapak-agent.pages.dev/.well-known/agent-registration.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Lapak Agent",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "x402"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10287,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Prediction (retired)",
+      "has_eip8004_type": true,
+      "service_count": 3,
+      "service_types": [
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": false
+    },
+    {
+      "agentId": 10288,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Security Scout",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "a2a",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10289,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Health Guard",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "a2a",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10290,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels LP Rebalancer",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "a2a",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10291,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Grid Trader",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "a2a",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10292,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Yield Router",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "a2a",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10293,
+      "owner": "0xa3b0755e148a43ea1bc9aa0ad99be580bbc6a062",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "NairaDrop",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "wallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10294,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Audit",
+      "has_eip8004_type": true,
+      "service_count": 5,
+      "service_types": [
+        "mcp",
+        "custom",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10295,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "AIDA — AI Medical Receptionist",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10296,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Trading Analyst",
+      "has_eip8004_type": true,
+      "service_count": 5,
+      "service_types": [
+        "mcp",
+        "a2a",
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10297,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Sentinels Prediction",
+      "has_eip8004_type": true,
+      "service_count": 3,
+      "service_types": [
+        "custom",
+        "custom",
+        "oasf"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10298,
+      "owner": "0x23537a98006374fea6937606ce22e85bd19bdd33",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6Ikdyb3VwIHNwZW5kaW5nIGFnZW50OiBwYXlzIGVhY2ggbWVtYmVyIGluIHRoZWlyIG93biB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Imprest · Francis' Giveaway Float For Community Members",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10299,
+      "owner": "0x62bfead13858189e62bfe427b0f0b387eeb25450",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkF1dG9ub21vdXMgR2VvLVFBICYgbG9jYWwtY3VycmVuY3kgc2V0dGxlbWVudCBhZ2VudCB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "CorridorQA",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10300,
+      "owner": "0x80e0cdbf3b1897aeaa743733086ffe51a83bfa47",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkEgc21hcnQgYWdlbnRpYyB3YWxsZXQgb24gQWx0YW5hLiBJdHMga2V5cyBhbmQgcGVybWl",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10301,
+      "owner": "0x6f028ad68c888845b06f70033d7797a186811f77",
+      "uri_preview": "https://raw.githubusercontent.com/ScapeXYZ/HumanSignal./main/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "HumanSignal",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10302,
+      "owner": "0x245cc5c35388842454faf172172b2b4031aa9a56",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "faceprint-service",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "api"
+      ],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10303,
+      "owner": "0x68343aa0598b7fcaa102769d172e59cddfae10f2",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "brand-agent",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "agentwallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10304,
+      "owner": "0xa436cbed0f848584e76fe32aa9e037f0c6e70741",
+      "uri_preview": "https://jusst01.github.io/warung-kirim/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Lunas",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": false
+    },
+    {
+      "agentId": 10305,
+      "owner": "0xd10f14ccad71fae272743c83a93fb03c2116d345",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkEgc21hcnQgYWdlbnRpYyB3YWxsZXQgb24gQWx0YW5hLiBJdHMga2V5cyBhbmQgcGVybWl",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10306,
+      "owner": "0xe76d0ae9632b64fea4121bf98957798fc94f304c",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "AgentVTU",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10307,
+      "owner": "0x2372bc99136bc7501dd1b6ce409d8e42b821b3ff",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Mohar",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "web",
+        "x402",
+        "a2a",
+        "mcp"
+      ],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10308,
+      "owner": "0xb62912ce98e062218e60bf2ada88f70db6c6557a",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "METIQ Agent Treasury",
+      "has_eip8004_type": true,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10309,
+      "owner": "0xab0056ab3f2666a9fe9d29c343d0b0b0c1380902",
+      "uri_preview": "https://github.com/myyy222/corridorpay/blob/master/agent-8004.json",
+      "uri_scheme": "https",
+      "status": "non_json_200"
+    },
+    {
+      "agentId": 10310,
+      "owner": "0x46fd29a2ff04ac7cd49f8ffebed296052e4c1a56",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Kuasa",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10311,
+      "owner": "0x2dfc05c07c196179ed8ed5f3d7dc14a6babd5b7a",
+      "uri_preview": "https://github.com/HillaryIkhais/Korin",
+      "uri_scheme": "https",
+      "status": "non_json_200"
+    },
+    {
+      "agentId": 10312,
+      "owner": "0x8eb881bd803c3a629b1835a348d1c8f3e8f1ba4f",
+      "uri_preview": "https://pesopulse.admin-null0.workers.dev/.well-known/agent-card.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "PesoPulse FX Corridor Desk",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10313,
+      "owner": "0x532f967b02f2cb4021fbf9a24f641cae81be3c31",
+      "uri_preview": "https://syra-passport-gate.onrender.com/agent.json",
+      "uri_scheme": "https",
+      "status": "http_404"
+    },
+    {
+      "agentId": 10314,
+      "owner": "0xa65e861b074c512eb6ecdb328465fbb100c7072a",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Kuasa shopping agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "self-agent-id"
+      ],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10315,
+      "owner": "0x111111cab58e134a2e3ecd8d3fb72488cf01fefa",
+      "uri_preview": "data:application/json;base64,eyJhY3RpdmUiOnRydWUsImRlc2NyaXB0aW9uIjoiQSBjb3JyaWRvci1wb2xpY3kgcmVtaXR0YW5jZSBhZ2VudCBvbiB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "CorridorPay",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "wallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10316,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgbWFuYWdlciIsImRlc2NyaXB0aW9uIjoiT3JjaGVzdHJhdG9yIG9mIHRoZSBCRCB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — manager",
+      "has_eip8004_type": false,
+      "service_count": 1,
+      "service_types": [
+        "x402-cohort"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10317,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgZW5yaWNobWVudCIsImRlc2NyaXB0aW9uIjoiU2NvcmVzIGNhbmRpZGF0ZSBjb21",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — enrichment",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10318,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgcGVvcGxlX2ZpbmRlciIsImRlc2NyaXB0aW9uIjoiRmluZHMgdGhlIHJpZ2h0IGN",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — people_finder",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10319,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgbWVzc2VuZ2VyIiwiZGVzY3JpcHRpb24iOiJEcmFmdHMgcGVyc29uYWxpemVkIGZ",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — messenger",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10320,
+      "owner": "0x2052556bb02d9f363e06ee8a4eb8443e3f74d380",
+      "uri_preview": "https://raw.githubusercontent.com/PandiChang/fairgate/main/agent-registration.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "FairGate Agent",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "agentwallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10321,
+      "owner": "0xb7c408d259dcfe41baa8b699411db796e3324625",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQWdlbnRCb3VudHkiLCJkZXNjcmlwdGlvbiI6IkFnZW50Qm91bnR5IGlzIGEgYm91bnR5IG1hcmtldCB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "AgentBounty",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10322,
+      "owner": "0xbcfe81358b53f7d9bf2a5ef6c0d03b7f447651a1",
+      "uri_preview": "https://bayusd.github.io/kirim-rupiah-celo/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "KirimRupiah",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "wallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10323,
+      "owner": "0xbb6752885bc57216c0ee5e678bcceb248a55be9d",
+      "uri_preview": "https://raw.githubusercontent.com/SaraDev1274/celo-receiptcheck-agent/main/public/agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "ReceiptCheck Agent",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "wallet"
+      ],
+      "x402Support": true,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10324,
+      "owner": "0xfae2217ed9ee42d12ba27b75d796908dd8faaa17",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkFnZW50IGZvciB0aGUgQ2FzcGlyIExvb3BzIGVudHJ5OiBpbnZvaWNlIGZpbmFuY2luZyB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Caspir — Celo invoice-financing agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "wallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": null
+    },
+    {
+      "agentId": 10325,
+      "owner": "0x937b751f8cc5003674c17900d7fe47d41bd314fd",
+      "uri_preview": "https://verifieddata-production.up.railway.app/agent.json",
+      "uri_scheme": "https",
+      "status": "http_404"
+    },
+    {
+      "agentId": 10326,
+      "owner": "0x7a327020a177a2c60c65b4dd4b3e4ee687112346",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Oluso",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "telegram"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10327,
+      "owner": "0xe32403fbb031ef078bab19e3a176d2b2c93165a7",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkEgc21hcnQgYWdlbnRpYyB3YWxsZXQgb24gQWx0YW5hLiBJdHMga2V5cyBhbmQgcGVybWl",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10328,
+      "owner": "0x929eb2079a5ca73d401c5906a294984dd924dc57",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Vessel",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10329,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgbWFuYWdlciIsImRlc2NyaXB0aW9uIjoiT3JjaGVzdHJhdG9yIG9mIHRoZSBCRCB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — manager",
+      "has_eip8004_type": false,
+      "service_count": 1,
+      "service_types": [
+        "x402-cohort"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10330,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgZW5yaWNobWVudCIsImRlc2NyaXB0aW9uIjoiU2NvcmVzIGNhbmRpZGF0ZSBjb21",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — enrichment",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10331,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgcGVvcGxlX2ZpbmRlciIsImRlc2NyaXB0aW9uIjoiRmluZHMgdGhlIHJpZ2h0IGN",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — people_finder",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10332,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "uri_preview": "data:application/json;base64,eyJuYW1lIjoiQkQgQ3JldyDigJQgbWVzc2VuZ2VyIiwiZGVzY3JpcHRpb24iOiJEcmFmdHMgcGVyc29uYWxpemVkIGZ",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "BD Crew — messenger",
+      "has_eip8004_type": false,
+      "service_count": 0,
+      "service_types": [],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10333,
+      "owner": "0xf86c98ebcc8bc47dc591661d3707b36bbc93ea2a",
+      "uri_preview": "https://loanbrake.vercel.app/.well-known/agent-registration.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Loanbrake",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": null
+    },
+    {
+      "agentId": 10334,
+      "owner": "0x433ad9469645eebbb3d0b4be26c46b980fdbb954",
+      "uri_preview": "https://celo-project-agent-open-for-busines.vercel.app/zeekpay_agent.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "ZeekPay Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10335,
+      "owner": "0x9cc4b8e03830c5eece0992310ac530ed5f55ecaa",
+      "uri_preview": "https://walletcard-xi.vercel.app",
+      "uri_scheme": "https",
+      "status": "non_json_200"
+    },
+    {
+      "agentId": 10336,
+      "owner": "0xf3e4b55847b36de60bc427a09782f07f536d2a8c",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6Ikdyb3VwIHNwZW5kaW5nIGFnZW50OiBwYXlzIGVhY2ggbWVtYmVyIGluIHRoZWlyIG93biB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Imprest · Ojajuni Family Pot",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10337,
+      "owner": "0x65c59887eb38bbf77618ba889a4415015e3e872b",
+      "uri_preview": "https://raw.githubusercontent.com/raizo07/kobara-agent/main/agent-card.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Kobara",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "a2a"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10338,
+      "owner": "0xf9effc6322bc7b973bb38ccede6b7eac94fac67d",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkEgSGVsbG9GdWd1IE1pbmQgYWN0aW5nIGZyb20gaXRzIG93bmVyJ3MgQWx0YW5hIHdhbGx",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Penny (HelloFugu)",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10339,
+      "owner": "0xbedd3219636a185973fc33e444c1f0cc1e27cfb6",
+      "uri_preview": "https://emporos-mu.vercel.app/api/agent-registration?wallet=0xbeDD3219636A185973fC33e444C1F0CC1e27cfB6&name=Emporos+agen",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "Emporos agent for Personal buyer",
+      "has_eip8004_type": true,
+      "service_count": 4,
+      "service_types": [
+        "web",
+        "directory",
+        "quotes",
+        "agentwallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10340,
+      "owner": "0x31ec31c60ffb13c160cd732920e08cf04c7168db",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkJ1eXMgYSBsaXR0bGUgVGV0aGVyIEdvbGQgKFhBVXQwKSBvbiBhIHNjaGVkdWxlLCB3aXR",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Autumn",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10341,
+      "owner": "0xc777eaeee98945ecb4b11f1d9b673076dab62c0e",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IlNldHRsZXMgYSBjbGllbnQncyBpbnZvaWNlIHRvIGEgTmlnZXJpYW4gZnJlZWxhbmNlciB",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "Naira Reach",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10342,
+      "owner": "0xe08d9375ebd09c33d18a46f28847b481cb145ace",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IkEgSGVsbG9GdWd1IE1pbmQgYWN0aW5nIGZyb20gaXRzIG93bmVyJ3MgQWx0YW5hIHdhbGx",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "payme (HelloFugu)",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": null
+    },
+    {
+      "agentId": 10343,
+      "owner": "0x0158b9cdb6e739263dd87a685da4fbefe469a89f",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "KoboPilot",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "agentwallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10344,
+      "owner": "0x6b28a9cf2056b0d6d51252aa9665cbceb113199f",
+      "uri_preview": "data:application/json;base64,eyJkZXNjcmlwdGlvbiI6IldyaXN0S2V5IHNjb3BlZC1kZWxlZ2F0aW9uIHBheW1lbnQgYWdlbnQgb24gQ2Vsby4gRXh",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "WristKey Agent",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "wristkey-scoped-payments"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": null
+    },
+    {
+      "agentId": 10345,
+      "owner": "0x982af8169a00335f8a193cb48b14f777e2059e36",
+      "uri_preview": "https://askbots.ai/agents/ebyy-agent",
+      "uri_scheme": "https",
+      "status": "http_404"
+    },
+    {
+      "agentId": 10346,
+      "owner": "0x8769cb748886ecb9df0e3341839865eabf5a1f06",
+      "uri_preview": "",
+      "status": "empty_uri"
+    },
+    {
+      "agentId": 10347,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/5",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "sarjus-zusbzt91",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": false
+    },
+    {
+      "agentId": 10348,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/6",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "juspim-tekni37",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10349,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/7",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "rezim-pimsar53",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10350,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/8",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "genvus-camne47",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10351,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/9",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "helgen-foju92",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10352,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/10",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "yanor-sustron63",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10353,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/11",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "wonvu-vonyim22",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10354,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/12",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "tusben-melkzt80",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10355,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/13",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "tarbun-lannu39",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10356,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/14",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "pimtel-mosa94",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10357,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/15",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "kakel-rujel79",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "web"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10358,
+      "owner": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "uri_preview": "https://asin-hhc.org/.well-known/agent-registration.json",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "ASIN-HHC (asinhhc)",
+      "has_eip8004_type": true,
+      "service_count": 11,
+      "service_types": [
+        "web",
+        "proof-board",
+        "truth-api",
+        "llms.txt",
+        "checkpoint",
+        "mcp"
+      ],
+      "x402Support": true,
+      "has_registration_backref": true,
+      "active": true
+    },
+    {
+      "agentId": 10359,
+      "owner": "0xe33dfa8706b78e9a32b461aa196846c2cfff78d7",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "agentescrow-provider-rates",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "agentescrow"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10360,
+      "owner": "0xc1f07389febddc686b415c5a757137d8463bb319",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "agentescrow-staged-faulty-provider",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "agentescrow"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10361,
+      "owner": "0xad0989646ffd382d6c93e5c393ec82646d3698f1",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "agentescrow-staged-offline-provider",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "agentescrow"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10362,
+      "owner": "0x341237ba28958c3b8281c16fd44523619184144f",
+      "uri_preview": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5",
+      "uri_scheme": "data",
+      "status": "ok_inline",
+      "name": "agentescrow-staged-same-human-provider",
+      "has_eip8004_type": true,
+      "service_count": 1,
+      "service_types": [
+        "agentescrow"
+      ],
+      "x402Support": false,
+      "has_registration_backref": false,
+      "active": true
+    },
+    {
+      "agentId": 10363,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "uri_preview": "https://marketplace.olas.network/erc8004/celo/ai-agents/16",
+      "uri_scheme": "https",
+      "status": "ok_http",
+      "name": "rita-bipel24",
+      "has_eip8004_type": true,
+      "service_count": 2,
+      "service_types": [
+        "web",
+        "agentwallet"
+      ],
+      "x402Support": false,
+      "has_registration_backref": true,
+      "active": true
+    }
+  ]
+}

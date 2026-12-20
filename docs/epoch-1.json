@@ -1,0 +1,3739 @@
+{
+  "epochId": 1,
+  "chainId": 42220,
+  "registryContract": "0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44",
+  "generatedAtUtc": "2026-12-20T19:02:18.073585+00:00",
+  "merkleSpec": "leafDigest=keccak256(canonical_json); leaf=keccak256(0x00||leafDigest); node=keccak256(0x01||min(a,b)||max(a,b))",
+  "merkleRoot": "0x1777fe2c78e26ccc83dad225865c616ba02a019bda30f0a6e83ccd56ea88d69c",
+  "summary": {
+    "totalAudited": 140,
+    "x402Endpoints": 32,
+    "erc8004Agents": 108,
+    "issuesFound": 103,
+    "verdicts": {
+      "ALLOW": 37,
+      "WARN": 85,
+      "BLOCK": 18
+    },
+    "x402Highlights": {
+      "missingOutputSchema": 32,
+      "headerOverflow8KB": 7,
+      "longReplayTimeoutGt3600s": 1
+    },
+    "erc8004Highlights": {
+      "brokenOrNonJsonUri": 11,
+      "missingRegBackref": 60,
+      "zeroDeclaredServices": 11
+    }
+  },
+  "entries": [
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://agents.abapays.com/api/pay/x402",
+        "httpStatus": 402,
+        "headerBytes": 6496,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 86400,
+        "payToMismatch": false,
+        "riskFlags": 33,
+        "verdict": 2
+      },
+      "digest": "0x59499301fd9283c7b99cc15a977832324e65a1bd33d702efcb0590fb46f87237",
+      "proof": [
+        "0x83af7d22f6dc0941147f2a1c3048caeb7491d11e49d7b7998138ab8e599da26b",
+        "0xe142047dc67a9b1a1bfa253fd2fcfec41b8f7270e10fa051523ca3fc6e2d7040",
+        "0x80a4f27519e7231bf549ae1782060d550f791ec6b4a402db2352e3c7980a67ac",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://api.chainmarket-api.workers.dev/api/crypto/sanctioned-crypto-wallets",
+        "httpStatus": 402,
+        "headerBytes": 6204,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x789a6114ac89ea8768b758e55dbef9263f3bb4897c7f831827dc93b742312c04",
+      "proof": [
+        "0x603537ad05383d983238c2fb43cd990581970c0f30b4d781eb219703abfdb59b",
+        "0xe142047dc67a9b1a1bfa253fd2fcfec41b8f7270e10fa051523ca3fc6e2d7040",
+        "0x80a4f27519e7231bf549ae1782060d550f791ec6b4a402db2352e3c7980a67ac",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://api.chainmarket-api.workers.dev/api/finance/bcb-brazil-central-bank",
+        "httpStatus": 402,
+        "headerBytes": 5620,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x404f43e46f256261699d350a84a9eabff9b3fa1c54f4940eb1556b2ed4da3773",
+      "proof": [
+        "0xd310b7d5442caf3f0c1cdd51a5ca57c4c1cba75933b4ba4d9ff11c1cd37c7f59",
+        "0x187cc4877f40040667b3ad508449558fa80f154de20e96c14edf01aaf0ea81af",
+        "0x80a4f27519e7231bf549ae1782060d550f791ec6b4a402db2352e3c7980a67ac",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://api.fadeandco.workers.dev/api/dev/espn-soccer-scoreboard",
+        "httpStatus": 402,
+        "headerBytes": 6456,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x5ff8248fb7ff00d2f7fd4f35d0491a30560878c00cf0f213b69453e0fb4b7bc6",
+      "proof": [
+        "0x087e937582e8294812966ea61c61fcbf2bc32f70be3b2773a834536b66b471e8",
+        "0x187cc4877f40040667b3ad508449558fa80f154de20e96c14edf01aaf0ea81af",
+        "0x80a4f27519e7231bf549ae1782060d550f791ec6b4a402db2352e3c7980a67ac",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://api.healthtravel-api.workers.dev/api/travel/marketwatch",
+        "httpStatus": 402,
+        "headerBytes": 5400,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x3bc06ae9cd554d8b12c82a2eb0f9d43dc38e678a876ef5ec2721502ff57559c5",
+      "proof": [
+        "0xd34863447c5705563665c61b2a0f44f67d815bf94d7ddaa84f6255e0d4dab77f",
+        "0x95fc29ab311185d7d90d44d5b15270b99d845e3bd0b5ad1063c7e31e97a7af2d",
+        "0x36d72f665e4fe9acbc57298a79fc00a9f0b6027ef4998783b51a70ed6ea36134",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://api.jobsproperty-api.workers.dev/api/jobs/glassdoor",
+        "httpStatus": 402,
+        "headerBytes": 6012,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x9b99c6887ca60acec2e17952f1bac7b796ae26bdfdd5979045203bb0697c9bba",
+      "proof": [
+        "0x10123d52ee4807a6c17aae61385039bc8cd128d236f4edf9a6658bcff90bfd3f",
+        "0x95fc29ab311185d7d90d44d5b15270b99d845e3bd0b5ad1063c7e31e97a7af2d",
+        "0x36d72f665e4fe9acbc57298a79fc00a9f0b6027ef4998783b51a70ed6ea36134",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://api.tradeenergy-api.workers.dev/api/logistics/uk-trade-tariff",
+        "httpStatus": 402,
+        "headerBytes": 5928,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x1d040d181d764a5cc692d32c18c46ad243b1753b529366896532eb990528d72d",
+      "proof": [
+        "0x98fe2a08913bad5227946cf805235529b77c5bda465168e4141b428201ac2935",
+        "0xb86e8c34ed11cb50604843f4ebc5723c7963d5d558c89bd907976c3dee1b832c",
+        "0x36d72f665e4fe9acbc57298a79fc00a9f0b6027ef4998783b51a70ed6ea36134",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://buy.fizzl.eu/v1/buy",
+        "httpStatus": 402,
+        "headerBytes": 9312,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 3,
+        "verdict": 3
+      },
+      "digest": "0xfc8debd3e72b76e0e8c8c5ad4fda2910873f688fbbdabf83cbbc72e75966c794",
+      "proof": [
+        "0x4d4bc90a3ad0506d1eb6ed3f642d0730dd00a0fa13a0507fe93058a985b6cdef",
+        "0xb86e8c34ed11cb50604843f4ebc5723c7963d5d558c89bd907976c3dee1b832c",
+        "0x36d72f665e4fe9acbc57298a79fc00a9f0b6027ef4998783b51a70ed6ea36134",
+        "0xe3eceb7f8401f9844e6a441c3e093b60b204d86eb47dc934e550389ef7cdfa2b",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/antseed/v1/chat/completions",
+        "httpStatus": 402,
+        "headerBytes": 2204,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x7f8041d00e472001c0670af741f4b112560b8d59ff91376c443a7a10d70f924a",
+      "proof": [
+        "0x9d4a7859c342b75c18ea0ebde12c66332e85cbc7607acfd835de907c0106fec6",
+        "0xc82f4940a91a7ece0a63a2e017f6c80c402346f5fd7fa78048da7506389740c7",
+        "0x8b02cd4456d0b48df5a58a2143ace2badb31fae3b813608796012851697f96bb",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/chainstack/celo",
+        "httpStatus": 402,
+        "headerBytes": 2112,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0xeb5134e14b1a32334583249c6491d214082c500764c6e603b9b5f0e7237ce518",
+      "proof": [
+        "0x0b9bb4d1a4cf69b9fa6f4243cd765ae7a6bdfcf9bd005fd99444988ae3d36cdf",
+        "0xc82f4940a91a7ece0a63a2e017f6c80c402346f5fd7fa78048da7506389740c7",
+        "0x8b02cd4456d0b48df5a58a2143ace2badb31fae3b813608796012851697f96bb",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/browser/sessions",
+        "httpStatus": 402,
+        "headerBytes": 2720,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x0f08a8d4a452c95e037f35266d77302676c1bc95862fb480e02ae49001b29c3e",
+      "proof": [
+        "0x567df631cbc4fcc7eb1cf0b06fcd3de22fc185df9e5aae7d65d4480e79b6e133",
+        "0x1e9f5c99a2741640104e8239655b0f654e42f7f81001769daa144a0c7d174408",
+        "0x8b02cd4456d0b48df5a58a2143ace2badb31fae3b813608796012851697f96bb",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/reddit/posts/search",
+        "httpStatus": 402,
+        "headerBytes": 3152,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x4cc618c042d7b9c3a5995479b980f47bc2f53dc57a63b8ae264f4c400cd14b08",
+      "proof": [
+        "0x50328d351f6e9094651178aed8700e9519bcc42e90987d3d1f3700fa9c80c559",
+        "0x1e9f5c99a2741640104e8239655b0f654e42f7f81001769daa144a0c7d174408",
+        "0x8b02cd4456d0b48df5a58a2143ace2badb31fae3b813608796012851697f96bb",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/tiktok/tools/apify-apidojo-tiktok-profile-scraper",
+        "httpStatus": 402,
+        "headerBytes": 3628,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x2186a7e630fab88cd54f9daf3b5819f1f4f71441a18306ef0e273f26857e1749",
+      "proof": [
+        "0x1c60f6240ba313d9d49b31e9ac2277bbf3ddd8adbe9d0420599f92976221443e",
+        "0xe345fd074d163b57053160b189e8d435e746192161f7434877a3f1ae95ca6376",
+        "0x403e3ea13e666a391f9e3bf9655df442d0f359cd53463cd61b115371b73c280a",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-check-follow",
+        "httpStatus": 402,
+        "headerBytes": 2868,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x3768b73c5f94987946f4af725181e958f5cdf06da413f1349f70cdd287cd0a59",
+      "proof": [
+        "0x9b4d0807f0c0ff1486af2dede4f9bfc9e8232944a7b5f48ac9cb79f70dec1231",
+        "0xe345fd074d163b57053160b189e8d435e746192161f7434877a3f1ae95ca6376",
+        "0x403e3ea13e666a391f9e3bf9655df442d0f359cd53463cd61b115371b73c280a",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-latest-post-comments",
+        "httpStatus": 402,
+        "headerBytes": 2824,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x608751e967b8d8c45b8633cf4a37e8ad8ac52e9463ab07aaa42f71ae37f13629",
+      "proof": [
+        "0xba204219d23fd8af6c77883fe4c49c0666f63aff658f130b0bf2296e5540b898",
+        "0x06a6d12ac64979623df499d16d8ef4c4a0e058c81d4fc6188eeb6ef3aae57f77",
+        "0x403e3ea13e666a391f9e3bf9655df442d0f359cd53463cd61b115371b73c280a",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-post-comments",
+        "httpStatus": 402,
+        "headerBytes": 2792,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x1be275450fa30706711fce7c6ab2e2a9fc2956a6bf044c6eca273c217000074c",
+      "proof": [
+        "0x0207763ff594208228abc2373f9490177560da2942702c8bec64b476b1ea005c",
+        "0x06a6d12ac64979623df499d16d8ef4c4a0e058c81d4fc6188eeb6ef3aae57f77",
+        "0x403e3ea13e666a391f9e3bf9655df442d0f359cd53463cd61b115371b73c280a",
+        "0x8a0728ae43a06f9097889757a7446cb82e806ca04608a2519a60dbd7754e132f",
+        "0xbe47ff4de530c19ad791312aa7be13e9f3eae40d969b1038f4783155d0457721",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-tweet-detail",
+        "httpStatus": 402,
+        "headerBytes": 2736,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x1db78fb70f3aa2f397d0cd36adcff7ecee2389fb7e899fd8998c8b69da573605",
+      "proof": [
+        "0x533931b4c5bb6ac3942f9c543b00ea40b0c5bb99d323524ae043cac61dc8cdbf",
+        "0x1461c5539b9b3ee858c1aefe3683add4a8ff16a68c076272d9ad79ad443cdbe7",
+        "0xf9911c153355dbce4a9f385b393453d6476b6a93dd29ac344db52317b122ffad",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-about",
+        "httpStatus": 402,
+        "headerBytes": 2752,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x73c54b2876843c63f58b9a9a680e5a6ba164a435febea9b4d18f6a9dcd861a29",
+      "proof": [
+        "0xbffd5a98ca0cc7e3c0ef9b5f68538bf8021596bbca7abe550add49b25fec722d",
+        "0x1461c5539b9b3ee858c1aefe3683add4a8ff16a68c076272d9ad79ad443cdbe7",
+        "0xf9911c153355dbce4a9f385b393453d6476b6a93dd29ac344db52317b122ffad",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-followers",
+        "httpStatus": 402,
+        "headerBytes": 2812,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x416bf873cd3e4d435fb5c8330e971924e2e3c9c7df286ce06b5c2cecae98274d",
+      "proof": [
+        "0xcb1756d9703416257c2ba66144d6a992762585ff31f50a3419231d4c3e12ecbc",
+        "0x2680e480786a105319bb601449089ec198df9fdc0670bb02680feb070cfd8fd4",
+        "0xf9911c153355dbce4a9f385b393453d6476b6a93dd29ac344db52317b122ffad",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-post-tweet",
+        "httpStatus": 402,
+        "headerBytes": 2816,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0xe781497357d1918f310f1bd046b9c7110def07e68de0e0e9799cbfca2ba8f0cd",
+      "proof": [
+        "0x74608cc2c8263abb54794bf7b0a86c268e9d890fcb8491aa9899858bf8cb2f21",
+        "0x2680e480786a105319bb601449089ec198df9fdc0670bb02680feb070cfd8fd4",
+        "0xf9911c153355dbce4a9f385b393453d6476b6a93dd29ac344db52317b122ffad",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://gateway.usebuy.ai/v1/social/x/tools/tikhub-api-v1-twitter-web-fetch-user-profile",
+        "httpStatus": 402,
+        "headerBytes": 2824,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x80f5cf1227a0cbffabdc94b6cefa7f701cbba456ef46d84bf123f66039afe3ed",
+      "proof": [
+        "0x6561b0f61441d97ba1b9f4b7b0cc32b8307bf8c4f0ae3792ab557a3b475f24ba",
+        "0xecef8872a5e92bb249142efebfb90b3e958936305fa2aeb1d80005ab61f11c56",
+        "0xb646cbc04d77cf1337af7d08b01c81c7fdf512cab2bf5ba2571594288e8cdcf4",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://legible-check.ezealfa.workers.dev/market/fear-greed",
+        "httpStatus": 402,
+        "headerBytes": 8084,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0xd854d644a171e6d9894f709cb338a437785545400e87ba7c41333a4ac2cfb781",
+      "proof": [
+        "0xcacff0c99722e83bb6bfb408e2dee1464c44227d97827b0a643e0934d23952c8",
+        "0xecef8872a5e92bb249142efebfb90b3e958936305fa2aeb1d80005ab61f11c56",
+        "0xb646cbc04d77cf1337af7d08b01c81c7fdf512cab2bf5ba2571594288e8cdcf4",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://legible-check.ezealfa.workers.dev/market/funding",
+        "httpStatus": 402,
+        "headerBytes": 8672,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 3,
+        "verdict": 3
+      },
+      "digest": "0xb6b85906ff465f8aef6a7dd0aa2cec0d322d9de24548fbfee62147be41b7ed7f",
+      "proof": [
+        "0x4248382d36940629485d4acb69719d9892cb3c0818f34c2211e7ee6e9220c917",
+        "0xa25c24478998e1cb39fd1a7621fea61a3e311e1ed4adc64dba0c1dec331d576d",
+        "0xb646cbc04d77cf1337af7d08b01c81c7fdf512cab2bf5ba2571594288e8cdcf4",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://legible-check.ezealfa.workers.dev/x402/top-movers",
+        "httpStatus": 402,
+        "headerBytes": 8232,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 3,
+        "verdict": 3
+      },
+      "digest": "0x97d12e549b5b5703a2ccc81c158625591a43ff9c2af6f53ee2f56ebd0b589887",
+      "proof": [
+        "0x2eda41885fe3437258d00cf2f932f7cf3e101ccd2a9baa696859a4a98b3dc0b8",
+        "0xa25c24478998e1cb39fd1a7621fea61a3e311e1ed4adc64dba0c1dec331d576d",
+        "0xb646cbc04d77cf1337af7d08b01c81c7fdf512cab2bf5ba2571594288e8cdcf4",
+        "0x8ed718e4375c0b7d7ad901dac63739a00746cb227311731bc8675f6a90932801",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://presign-guard.fizzl.eu/v1/check",
+        "httpStatus": 402,
+        "headerBytes": 11228,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 3,
+        "verdict": 3
+      },
+      "digest": "0xf5c9c3857153623ca7a3c6ebbe7432c8f77414bd1f52417f19da8ab479c58bf0",
+      "proof": [
+        "0xf0b2c5c8a6d686f1b423abb6edac1106ac140b85e7e47ada09177d7db5db1942",
+        "0x524105a812065ee76676846f850fc65bc2d44c1e270b0f4e514115c38a6eec35",
+        "0xcc925327082d2df736f551167565bcfbbc865d9d27ed6ac702646929cc296147",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://presign-guard.fizzl.eu/v1/token",
+        "httpStatus": 402,
+        "headerBytes": 10640,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 3,
+        "verdict": 3
+      },
+      "digest": "0x1f61575933f3cf3ecab2f8e44f0c39a54f5a0ac8573683a2b743468800a92b8d",
+      "proof": [
+        "0xece114c00bf996504a850d86bf9efdc8733084d32b7425d887878160f1f2ff1e",
+        "0x524105a812065ee76676846f850fc65bc2d44c1e270b0f4e514115c38a6eec35",
+        "0xcc925327082d2df736f551167565bcfbbc865d9d27ed6ac702646929cc296147",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://usebuy.ai/google/vm",
+        "httpStatus": 402,
+        "headerBytes": 3488,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x9aeecd7927ae4a4fc87a870d3747e46f6c4fe85999f3ffde165389d04d9f3e14",
+      "proof": [
+        "0xd59772adf0bfccfd78efb11877645c212c5f65cb1c5ebdbfd6e8f1054cf747bd",
+        "0x7da0967b9ddc9072b75f6ab7b24a9b5e2639527186a28640fc65ecb4495331eb",
+        "0xcc925327082d2df736f551167565bcfbbc865d9d27ed6ac702646929cc296147",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://x402-doctor.fizzl.eu/api/v1/diagnose",
+        "httpStatus": 402,
+        "headerBytes": 11324,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 3,
+        "verdict": 3
+      },
+      "digest": "0xf269ffa51e581e54b37381ff27982e4c5a522139c4e5f95c30c5560f36b275d1",
+      "proof": [
+        "0xf6a98405c01690a195118b40fc7ef79e2b41f64a0db246bdf38ccbf3dd5ffd94",
+        "0x7da0967b9ddc9072b75f6ab7b24a9b5e2639527186a28640fc65ecb4495331eb",
+        "0xcc925327082d2df736f551167565bcfbbc865d9d27ed6ac702646929cc296147",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://x402-doctor.fizzl.eu/api/v1/preflight/deep",
+        "httpStatus": 402,
+        "headerBytes": 12032,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 3,
+        "verdict": 3
+      },
+      "digest": "0x3651b416a270297853feb07a61be8561ea768899f28338ee7d3a076917cbc271",
+      "proof": [
+        "0x8adc6d68f0f4fda583e3b63e534c8c037e4d80640853d48c41ffa043828ae72b",
+        "0xa1e95dd0b73bd5a1ce3ce2159ff28edf9d085a3661a6050edcb6ca5698457b07",
+        "0x16623d2ad52cccac10c237b8004963e2f667f2beeedb6d3926ff2ffcf35be4ce",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://x402-weather-agent.onrender.com/briefing",
+        "httpStatus": 402,
+        "headerBytes": 3968,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x8d60fa8027124f5e54e43efc198a8134b3b1071d950bdf841500b1ef98140c96",
+      "proof": [
+        "0xd829eb199d95847193591d34426b02e7b2cd2b670ef164f29952525477c37e73",
+        "0xa1e95dd0b73bd5a1ce3ce2159ff28edf9d085a3661a6050edcb6ca5698457b07",
+        "0x16623d2ad52cccac10c237b8004963e2f667f2beeedb6d3926ff2ffcf35be4ce",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://x402-weather-agent.onrender.com/market-brief",
+        "httpStatus": 402,
+        "headerBytes": 4652,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x01f7d519b3ab4fb31375b969ec15898eea482adaa9b67a1a1df93329acc5996a",
+      "proof": [
+        "0x324aa8537f6a3ee096529344bc8908371a8269c18f378234c6b7b20883f60531",
+        "0xac6ad352f883fcecb2d02dc913accb493d7de222ba8924c304c970852b2038d0",
+        "0x16623d2ad52cccac10c237b8004963e2f667f2beeedb6d3926ff2ffcf35be4ce",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_x402_endpoint",
+        "chainId": 42220,
+        "epochId": 1,
+        "target": "https://x402-weather-agent.onrender.com/signal/weather-markets",
+        "httpStatus": 402,
+        "headerBytes": 4612,
+        "hasOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2
+      },
+      "digest": "0x7b3fcfe87239fa763c457804e6a669aa3337b202efdf5751615e966ade699432",
+      "proof": [
+        "0x0c95b22f0cce0f854c2c30874b3b6471484e73ba1baab1b16b82bb62c3e4eed0",
+        "0xac6ad352f883fcecb2d02dc913accb493d7de222ba8924c304c970852b2038d0",
+        "0x16623d2ad52cccac10c237b8004963e2f667f2beeedb6d3926ff2ffcf35be4ce",
+        "0xc3e3bb39cb7c0aff0a65de0e0635ec6b38f4416504f75d556138adc3222bfa75",
+        "0x900762e4414af6b9ca668951feae8827fb7b9ae142d45d1b3b7aeaba4d61de58",
+        "0x018a87b38101cfa3d666f7cc7afcbd17bca9202f3fd63517316c022c0fbd5180",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 9687,
+        "name": "AbaPay",
+        "owner": "0xec24bafbc989a9be5f6f0ead8848753b5e4ae0b6",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 6,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x9a599e540a3e0160634222c3e12ae471bc0111e9cb909698bdae61212d6a6304",
+      "proof": [
+        "0x99207cc6ca19ce049659110b30623a9e3aaaf06c560e4d7df86bc37d7469b895",
+        "0xfe8f75b2657a1b48dd7f5b5158386db3db1e72d76c70ac2500e80eb0a067d49a",
+        "0x79795fc216f20694e3abdb1ed1c3a1dec51d6a43f2b15ace84848a1533c461e3",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 9806,
+        "name": "Earmark",
+        "owner": "0x178977e82c4df50d5a7465f4495170dff9275363",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 3,
+        "x402Support": true,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x1374f3dbc9cd0b07a355754a5243a96d1a20cd7ca164bc906a198f14348952e4",
+      "proof": [
+        "0x8e827a6d463fbb49add0082f5eb142d3200f3b5e626c3bc7ca9d72643065ea73",
+        "0xfe8f75b2657a1b48dd7f5b5158386db3db1e72d76c70ac2500e80eb0a067d49a",
+        "0x79795fc216f20694e3abdb1ed1c3a1dec51d6a43f2b15ace84848a1533c461e3",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 9999,
+        "name": "veepay",
+        "owner": "0x56d95c996ad5969b0faa69d449df5f15d1622fd0",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": true,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0x1573d816af73f6ceefaab2501597ceb47aa09c2c832cef402e1f2b91ea93fd4c",
+      "proof": [
+        "0x0bb065c201ef38d7dcccff63c5767797b1bb01014c990b8f6229a6ca815d5a8b",
+        "0x58f77fbddcdd0ed01d46e90a67002c9f121498c432f8f7d31e9326a8534bd1fc",
+        "0x79795fc216f20694e3abdb1ed1c3a1dec51d6a43f2b15ace84848a1533c461e3",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10006,
+        "name": "FIN-PortfolioSentinel-Vanguard",
+        "owner": "0x96b2b08cd63683bd82c1285705d26e2cd053dc7d",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x4a81ab0e79c3d81eda8dc5a009572f61177dfe6cf91c414df6c9349fd794d167",
+      "proof": [
+        "0x9a31f150be5187dabd39576ea0e8da11759876952d6dd2c290df86ee5af65629",
+        "0x58f77fbddcdd0ed01d46e90a67002c9f121498c432f8f7d31e9326a8534bd1fc",
+        "0x79795fc216f20694e3abdb1ed1c3a1dec51d6a43f2b15ace84848a1533c461e3",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10072,
+        "name": "Altana Wallet Agent",
+        "owner": "0x887eaf32db5328bd3f442747089985da72474bb8",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x67a93fcabdefa8015dbd2412edfb20e79c03974fb46f655338e37effde46b450",
+      "proof": [
+        "0xfcd23d044ea45bb81a9eddd5930f45c2980784c53b8c3b7469675a472920682f",
+        "0x5c0b9981253c42da470423cefbb326763f0ef1e755758234a0c556fea329e961",
+        "0xecba15d6beb12f4b1b1d97c2e8448de517d14215d51ca90890a218145fdcaa39",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10075,
+        "name": "Aurelius",
+        "owner": "0x5588bd3e48e3cd13f067ab1a0d55080d84fccf76",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xf79a2eb93df2ceb4b2ec2831bc5d7906e82d3702435c6078fb9c771e7f3de288",
+      "proof": [
+        "0xc7e16b00ebaabe538acf9e155ce43f43ed711dc05cb7c83ac0d9d869c92ead8f",
+        "0x5c0b9981253c42da470423cefbb326763f0ef1e755758234a0c556fea329e961",
+        "0xecba15d6beb12f4b1b1d97c2e8448de517d14215d51ca90890a218145fdcaa39",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10174,
+        "name": "",
+        "owner": "0xb04bc93000a54c07a6cf73d106e5efe54907b0c3",
+        "uriStatus": "http_503",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0xfa867446cd6aa3f8c3631c31276016e25ed7a8d4e3a2b58ce5d11e1d1eb7c882",
+      "proof": [
+        "0x814e0d4879c801c96cac9d4684a21cd6996d207060b2f175782a2bfb6c0e6448",
+        "0x3a8e13d9013454e28801b6ba28a7f205455eea6067a907bf13176eace4286299",
+        "0xecba15d6beb12f4b1b1d97c2e8448de517d14215d51ca90890a218145fdcaa39",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10254,
+        "name": "Pot",
+        "owner": "0x9ebdeb2b8a0d1cd3abfca49d78ffa281de02aaf6",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x5dc5153661fc60864c7303062f624d25277cedc077121ce618306500ef7a181b",
+      "proof": [
+        "0x689e15fc6c61361de864880be892f1bd80e243fc887c3e3c35830dd280a322a1",
+        "0x3a8e13d9013454e28801b6ba28a7f205455eea6067a907bf13176eace4286299",
+        "0xecba15d6beb12f4b1b1d97c2e8448de517d14215d51ca90890a218145fdcaa39",
+        "0xa06fd6bc467f6e566ced5fede0e30cf0d81bd00cf260b7d92fa0c4e5dc7c56b0",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10264,
+        "name": "Altana Agent",
+        "owner": "0x5aeadd9da2ba4cee68bb489036ffb6851d09a22d",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x787909768d4cb51bb4148b3987cac06d595e33267a74cfa8cb4232b95dd69f5f",
+      "proof": [
+        "0x9f37d55cc09a28d7254daa7709f8a02286b1d3209e65231221f125cea2e7c86c",
+        "0x1bb41f004885dbb58c50e170f51d4d2b8b95497107b1ae1381a7c10cac7c1046",
+        "0x32adca408725c82a7d28be8f474f16af4b5b02ab9a50c9b840148023f9445a8e",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10265,
+        "name": "ClipPay Verified Creator Agent (Self #266)",
+        "owner": "0x345dae22898ce9d527d5c42d8dd620e9b75e6e43",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x8523167f9f5d63806b45df99eaadcabaafd8eb4ce6593c58b9ac519280de540b",
+      "proof": [
+        "0x8ff6378f563675e7f7851cc8d8453163b443bcc037128506bf092ded1a9860e2",
+        "0x1bb41f004885dbb58c50e170f51d4d2b8b95497107b1ae1381a7c10cac7c1046",
+        "0x32adca408725c82a7d28be8f474f16af4b5b02ab9a50c9b840148023f9445a8e",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10266,
+        "name": "Sentinels Audit (retired)",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 3,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x459d03b00c0cd0b4d430fe8fcc2175546407fa79cc6258da0b4b43f84a5ffc10",
+      "proof": [
+        "0x4e601b8f1f9746309a6b1721008cf8003183d4f7dad2ee700d3cc39cf7d434d5",
+        "0xde672dba197e0d921fc16461cfbb223ec1a080fcc3f1cc231aa3ffbf347910a1",
+        "0x32adca408725c82a7d28be8f474f16af4b5b02ab9a50c9b840148023f9445a8e",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10267,
+        "name": "Counselor's Table — Paid War Agent",
+        "owner": "0xb675d67909185f5e983ec51b2aed14667ea31b33",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xdad0d906868deacde94ba803b1f19102f9011a68a7233ba8fe309dd8a03a0ae3",
+      "proof": [
+        "0x4ca24611f5d1d35f2fd14ffef067f973ba1b2aca48553bba6fa5820bdaa5ac5f",
+        "0xde672dba197e0d921fc16461cfbb223ec1a080fcc3f1cc231aa3ffbf347910a1",
+        "0x32adca408725c82a7d28be8f474f16af4b5b02ab9a50c9b840148023f9445a8e",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10268,
+        "name": "makbots agents",
+        "owner": "0x08ee405c877924a91d70dcf056c6af3f6283fc12",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xaa7fb1b393e35185ebac223cf6a8e182983161b5858f2852943ed2b50fd33ff3",
+      "proof": [
+        "0xf3f526e669890236cf152144f12203dd9c1ff82c6b2f1921ba5d6b7e91241d0e",
+        "0x0ef11023d84112b4481f0eb4243617ce6440a05d0d38586b2bf5120c1e16910c",
+        "0xa1fe5185a2969480a5509a00d70f54b2af4b12559a964d29c724bd1044e72dd4",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10269,
+        "name": "PayLadder",
+        "owner": "0xac9309a1c6c150d98111affff851d07ad650cb5e",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xf2e02624b1ba3d3e7978a5b2da4fb659fcbf9c836ef37e27ae51c7b0ba19478b",
+      "proof": [
+        "0x43702a5ac1c6c9f0fe5079b6d20e8644a95b7351e9022ea984ea6a654c52ab2c",
+        "0x0ef11023d84112b4481f0eb4243617ce6440a05d0d38586b2bf5120c1e16910c",
+        "0xa1fe5185a2969480a5509a00d70f54b2af4b12559a964d29c724bd1044e72dd4",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10270,
+        "name": "OneSeat",
+        "owner": "0x8270c894048426bde44d902156ae5c0324aa7f4e",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xf309d9aadede75b275f75bb8f6b085708d96bb71f306ed62b93bb650fc7a3f81",
+      "proof": [
+        "0xfee6d75b075510d417568460441d0d48833f18c65c22bad15d9b136ead70fee1",
+        "0x3a3f375cd5ac8aea80ff920ac1ab13a11e79024f6bcf231d9ef6485c1ce2461f",
+        "0xa1fe5185a2969480a5509a00d70f54b2af4b12559a964d29c724bd1044e72dd4",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10271,
+        "name": "Minnly",
+        "owner": "0xb8c564806ec9dbc3efb4b843ecc62164f14c9161",
+        "uriStatus": "ok_http",
+        "hasRegBackref": false,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x2516ccf1749729b24d5f4b812b9f4133b95889b52071a37b94102095203621aa",
+      "proof": [
+        "0xce8924ec8c48993f1c9ca875e934d4a02ab724a4cd22f0563261d1ec55a393d0",
+        "0x3a3f375cd5ac8aea80ff920ac1ab13a11e79024f6bcf231d9ef6485c1ce2461f",
+        "0xa1fe5185a2969480a5509a00d70f54b2af4b12559a964d29c724bd1044e72dd4",
+        "0x9c79fb30b897c17117ef0578322cd0474cd14bda563abd2442473320473c1b98",
+        "0xe2446cda2d2c970f178c933f16249988717b52fda27c92a41fae00f321f41a2c",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10272,
+        "name": "",
+        "owner": "0xc7a2080139f83f49ae0b7728731c8e83a14c0b63",
+        "uriStatus": "http_404",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0x80f3d904726210c3c3fe92c0b37c972461535f3ec01ad83cb6a92ee0c6afd8bd",
+      "proof": [
+        "0x7d139cdaf31e23709851ce85cc4bef4a88eeb4d426cfd3803ee893fbc3389626",
+        "0x7b0c0d249d134e28b30d2b98563c8b4eb5ae643f472be6e35b7ee52cb22f27ea",
+        "0xfb8f57aade1fb3c1546a21970386f5f496dd8400cb749dd918c2c961ef427140",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10273,
+        "name": "Celo Agent Open",
+        "owner": "0xaf63f7b980e8b5a7df8d553fa4c72a0b2c4204ae",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xf904038ee465a7ce6ff78dbb33073a28b25e3004689159b09dce76d07705cf5c",
+      "proof": [
+        "0x0118fdefb0ff905b05cde200840d89762ed745e71bcb180ba51d7ddf24773547",
+        "0x7b0c0d249d134e28b30d2b98563c8b4eb5ae643f472be6e35b7ee52cb22f27ea",
+        "0xfb8f57aade1fb3c1546a21970386f5f496dd8400cb749dd918c2c961ef427140",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10274,
+        "name": "",
+        "owner": "0x6267b0aa39de12113c204ebb89fe2d77d4ebaace",
+        "uriStatus": "http_404",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0x00ce4332be77b3d65f19b87b8e476c43cd31ce93f79e26c6049e8ba5d7a0f53d",
+      "proof": [
+        "0x88fd8a30ae8a33b9e1547741264f4e67690ba8df6155e32a0160edcf4298689c",
+        "0xaf8b0c60deffce4781afed01dc65a51ffe5708eb54986a3d970059914c197f54",
+        "0xfb8f57aade1fb3c1546a21970386f5f496dd8400cb749dd918c2c961ef427140",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10275,
+        "name": "Vex",
+        "owner": "0x8b0eab92617b04e46f8a8a29896c65bcf3c0c399",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 4,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x38cfa7bd0a23c34f5b896158a4516130f4195a51b8574f0ca29c22a059dec203",
+      "proof": [
+        "0xc5828a021652928e086dbe20027583b3330a06a802594692f318df3a6e1037d0",
+        "0xaf8b0c60deffce4781afed01dc65a51ffe5708eb54986a3d970059914c197f54",
+        "0xfb8f57aade1fb3c1546a21970386f5f496dd8400cb749dd918c2c961ef427140",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10276,
+        "name": "Tendly",
+        "owner": "0x63030539db44d5a057899ce17bc5350dc0ce1ecb",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 3,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xae9143417b507fb3b4871f74f859f77741b182ead0e7940189cad01210272e50",
+      "proof": [
+        "0x9ebdd25f7116144251cffb700336bf10b66ec8319c0a36631d144bb30c7643b6",
+        "0x9165001f1132ceced28fe08fb7b83424dcb8864747300f90b43152aba154c859",
+        "0xa0823d1d4d33ae8b0c309d07932d2313a56a8dec5f2949f46b8c1e4441afdb3d",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10277,
+        "name": "Heist bounty vault",
+        "owner": "0x85f64813277e86cc37669728492f1b8a80a80293",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xc0495fcb3db316c48a95bd8ecfd582712c837a952652fd42f8555ee93ec01d52",
+      "proof": [
+        "0xe8b9c2112fed70d7fc33b101743ecb9a33b1741335588ff4636f3b15df4c27e4",
+        "0x9165001f1132ceced28fe08fb7b83424dcb8864747300f90b43152aba154c859",
+        "0xa0823d1d4d33ae8b0c309d07932d2313a56a8dec5f2949f46b8c1e4441afdb3d",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10278,
+        "name": "Arcanum Celo x402 Radar Agent",
+        "owner": "0xce0da0948d8fa0b7f91114556402ea4fd8750162",
+        "uriStatus": "ok_http",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0xdb899ebc65f5fc5c4a69e3ef59601b11acc4cfe92583bda66bd24ac665437a2b",
+      "proof": [
+        "0x14f2607cd7941310bf5023401e93939971f2a195e4115915e30f72241924fbbf",
+        "0xd7b3c9fd896cfc8a416ccf8679e729ff7960d45fc83e89574a3a2c1b2dcc1ad3",
+        "0xa0823d1d4d33ae8b0c309d07932d2313a56a8dec5f2949f46b8c1e4441afdb3d",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10279,
+        "name": "Selaras",
+        "owner": "0x78d8eca58b17e25de49a91595edceb7edc026696",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x64842e3ee1197f80441d0256a1aef57d39c3c0c9818aa5390c531bed309e0b6d",
+      "proof": [
+        "0x507ec375e2cd32f9365716c87c467968f9d30df910f8aaa59cff2abe5bccf82f",
+        "0xd7b3c9fd896cfc8a416ccf8679e729ff7960d45fc83e89574a3a2c1b2dcc1ad3",
+        "0xa0823d1d4d33ae8b0c309d07932d2313a56a8dec5f2949f46b8c1e4441afdb3d",
+        "0x10dcd4af442081cfe3f65f0e82b4eff88bd1caae8ddd53d9eaa305785c9d41e5",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10280,
+        "name": "Altana Agent",
+        "owner": "0xa814d076b5be618b783a39c9791d3b7be75ac960",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xcac472173800b0a1521e3ccc0c155db6fe8d51e7a99305c0e1a76b01ec4f2887",
+      "proof": [
+        "0x18ce0c04611ad76993cb472d5a240fc9144369c6e4ef7b119e752907960f0db2",
+        "0xab99f6ea8f1d2556d0abadc0760d51db9de60e222f19a20d8629f77617baba98",
+        "0x6802661bf41ec57831e81d0efc4fb7664548145bd214f7ae23237e53454fc7ab",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10281,
+        "name": "DalloPay Corridor Agent",
+        "owner": "0x4d6cda87aa40456122381fd85ba69c62f7bdaf58",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xb2549ff8cf40b78b2660591096b4ffed689018115b816e6d5abb0c163b61f29a",
+      "proof": [
+        "0xdd57aab686c51dc9537351d7f4661ea0d980ae57dc50fd6406270e1a91fca41e",
+        "0xab99f6ea8f1d2556d0abadc0760d51db9de60e222f19a20d8629f77617baba98",
+        "0x6802661bf41ec57831e81d0efc4fb7664548145bd214f7ae23237e53454fc7ab",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10282,
+        "name": "Sentinels Trading Analyst (retired)",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 5,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x209d7a5749c397a9d1635d10b6c3c2950ae1bac23bf6b2406de9156a7d207676",
+      "proof": [
+        "0x3a62505635d43d314a70de8bc5fe9fbad8e9e2d294077650a52d3d1bf4d7f2d4",
+        "0xd095fb7c8994fb267563847b233525f37e2bb671e7314b66878619209442f1e2",
+        "0x6802661bf41ec57831e81d0efc4fb7664548145bd214f7ae23237e53454fc7ab",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10283,
+        "name": "",
+        "owner": "0x08f9abc38c6a0a9cf3ecfc14fff6a744bbaa769f",
+        "uriStatus": "empty_uri",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0x69056778f3a76fef8b950e256360b9b41a2889e073d251d687fdc92e83892f9e",
+      "proof": [
+        "0xf552a4883b644985a5751e6f39c6cd3c9feb4d6e052a1c9a88850feb1d4f1bea",
+        "0xd095fb7c8994fb267563847b233525f37e2bb671e7314b66878619209442f1e2",
+        "0x6802661bf41ec57831e81d0efc4fb7664548145bd214f7ae23237e53454fc7ab",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10284,
+        "name": "Goodfor",
+        "owner": "0xf990511b5728d33dbc316f363bf5d4a926e48585",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 4,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xbbee204b90db3566ee861d0b92f66137e13b4a9f98547c796a45c2e4474986e2",
+      "proof": [
+        "0x9d73f1e164ebd2b94c8b1c10ad5b54ac6184dcdbb5fca5dc03b69c36a6cbed87",
+        "0x2931ebdc02cdfd36be07ea224a509ecd69c7e57f77c504eb3060092e0b632f41",
+        "0xb74fb8db10e49f60a87f6602001d95a71bd1682badf04ba98151fb7a3280cbfc",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10285,
+        "name": "Clear402 Gateway Agent",
+        "owner": "0xe04de30ebb6fb4c6dc22f6ef58ee0e8dd14efa98",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x030ecf5236e1a161e16f961d38a9252f42f8af5587aefd5e300afb4a8d3577d9",
+      "proof": [
+        "0x9f1c313795ea34ec2317c5bc8c6e92a86dd218d4aee5becc36e70d3a88b663f0",
+        "0x2931ebdc02cdfd36be07ea224a509ecd69c7e57f77c504eb3060092e0b632f41",
+        "0xb74fb8db10e49f60a87f6602001d95a71bd1682badf04ba98151fb7a3280cbfc",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10286,
+        "name": "Lapak Agent",
+        "owner": "0x11e8bc82fbb03936ef7fc610158d931626a4a1a5",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x9dc8f965fb7f285d0a1168ec41175c4c50333fc4dacd87d018429649f95c3e32",
+      "proof": [
+        "0x7e30a4e63782e0d32d481a20fcf24546a3f0b71f4f58fdb840a15ae4ca40d458",
+        "0xd2b150c5ec20f25b3432fd55d4073ea705986a30f7083506cf5042e557a9b283",
+        "0xb74fb8db10e49f60a87f6602001d95a71bd1682badf04ba98151fb7a3280cbfc",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10287,
+        "name": "Sentinels Prediction (retired)",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 3,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x3e9ce8539be38222e3097eee0ecdf16053d8b2eaad987e3231a3b11e99e19fd9",
+      "proof": [
+        "0x3df5e3f67fc536d8454195f6fbe25c622c524c3b6154a3042c2b13bec034b5fb",
+        "0xd2b150c5ec20f25b3432fd55d4073ea705986a30f7083506cf5042e557a9b283",
+        "0xb74fb8db10e49f60a87f6602001d95a71bd1682badf04ba98151fb7a3280cbfc",
+        "0xf37c177e03815096373cef0b28cdf07efcd2e55a76c2143fb097f439e5caf601",
+        "0xf9b15192cdb85fe22abd1ced3fe22a92da4fd37972e5f23255f25d618c99dc00",
+        "0x20ff12a6d3d84bda087c768e2f13d20eb901c73013ab9954fb93ed3e1008d15d",
+        "0xf3a11d5c832653bbaa75a1a9b885a6f714fea3f0c182fa73c20a56f41bbf980c",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10288,
+        "name": "Sentinels Security Scout",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 4,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x8d1bd3e7b39bcf5468db898aebeaea8844b933665a857868f130eddcbfb9f8a7",
+      "proof": [
+        "0x9c15cc640bc5f6ae9a7b417cdb84bfb5ac57e1a06036566a39ce8a894c3e7cfe",
+        "0x171a49d0001e7d817111c209d5f53f3e8ad9b7904591b77ef9edd0ecb423ab33",
+        "0xb1438189433fa8b26797071de79e896c089243fcf6dea7cdbdf8466de6170c99",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10289,
+        "name": "Sentinels Health Guard",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 4,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x2dcf94275ce3ca264e28ff586727da701e62452c8a33f28b0db1636798a889c5",
+      "proof": [
+        "0x13a3af33b6108d7df7e1bc5e5b272ae7813739fb2d5c755d8d58d9000bc30da7",
+        "0x171a49d0001e7d817111c209d5f53f3e8ad9b7904591b77ef9edd0ecb423ab33",
+        "0xb1438189433fa8b26797071de79e896c089243fcf6dea7cdbdf8466de6170c99",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10290,
+        "name": "Sentinels LP Rebalancer",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 4,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x6905655292e100d4069776597ea8cf8cd5ff08fe3c039a21c229d8eeb366141b",
+      "proof": [
+        "0x54bac535acce31aeb9f26a3d84928ea63d46d9a1a6a38771e87a5e6be01b2ef5",
+        "0x42d67cd1274a1a61c97c44c2ba16a708d558858541ead6fce0ff8b12cc603b03",
+        "0xb1438189433fa8b26797071de79e896c089243fcf6dea7cdbdf8466de6170c99",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10291,
+        "name": "Sentinels Grid Trader",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 4,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xc1e8a1709c824e4368aeb77dcb3945dbace4aaff36eb569d36b7d719a2b4dc4b",
+      "proof": [
+        "0x56b0e2bfb88419a26d011f44b2a18ecf55d137bc4cc8da5a3e4cb59ccc375018",
+        "0x42d67cd1274a1a61c97c44c2ba16a708d558858541ead6fce0ff8b12cc603b03",
+        "0xb1438189433fa8b26797071de79e896c089243fcf6dea7cdbdf8466de6170c99",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10292,
+        "name": "Sentinels Yield Router",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 4,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x1c3526326c8fda7a7a44125bfa0ca92ec0b972e2e8a6de32846e6971f8b6dde0",
+      "proof": [
+        "0x6e7b09253972076ec9cf7fbb2a3067c8dac582e0a49579437ee7b06be5a702c2",
+        "0x9f46c31581fdf780ebcb288f2886267b64d8e2792ccad2a3702208de3231d102",
+        "0x558590618a74bf0068c049e6bc27f6879662003a4bed62e868efb971c219ab4e",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10293,
+        "name": "NairaDrop",
+        "owner": "0xa3b0755e148a43ea1bc9aa0ad99be580bbc6a062",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x9445f3e3508dd0fbc8824a2e8b6a4b76b4f07769c3fc479e56fb732fe0811960",
+      "proof": [
+        "0xedf9cbd6b3053427bec8f91b929df430305a1aef226b38cd0e3f3c90890eff3c",
+        "0x9f46c31581fdf780ebcb288f2886267b64d8e2792ccad2a3702208de3231d102",
+        "0x558590618a74bf0068c049e6bc27f6879662003a4bed62e868efb971c219ab4e",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10294,
+        "name": "Sentinels Audit",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 5,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x35a9e5a785aef30308f7479d1eb0cdad6a7dfbd2d00ebae2bbf688c007f96db6",
+      "proof": [
+        "0x8197f8a14616209bacff1e7aa7920bd2409d84de5ae0e1126a5e88d1fca3820d",
+        "0x9fcce3cba8f0006ca8958a84c3093eab9c7a3534bfb17aaa2bcbdbc3b4d51d51",
+        "0x558590618a74bf0068c049e6bc27f6879662003a4bed62e868efb971c219ab4e",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10295,
+        "name": "AIDA — AI Medical Receptionist",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xa2000b8c973132ea2f4fbc9b31033a1cbe014ad865bc2413d2ed773d1ece891e",
+      "proof": [
+        "0x0bfb03d6f2d2f76b8587d3a8792219071267b8a2e019a6ea1d82b78ccf58c138",
+        "0x9fcce3cba8f0006ca8958a84c3093eab9c7a3534bfb17aaa2bcbdbc3b4d51d51",
+        "0x558590618a74bf0068c049e6bc27f6879662003a4bed62e868efb971c219ab4e",
+        "0xd11ae5b4a238095cccde5d336d947ad99738ffcdcc678a1745fd52b6ac871cfb",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10296,
+        "name": "Sentinels Trading Analyst",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 5,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xf253cf3800d50b51fda6dbeef3ec5ffc73510bc776399532b21bd263eb0ab311",
+      "proof": [
+        "0xcbdfc95bca37e2b577261ecb73564936bc9b52edf3e0f813437c5338976c7bef",
+        "0x58f46fc87f970824c98d00e47e7effd5c714f895050f0cc07f4aa7995f065d9e",
+        "0x0f2c7052ea8e1d777c3d6e13eb4725f75cbd36235b3a40d6fc7095beec42c4cb",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10297,
+        "name": "Sentinels Prediction",
+        "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 3,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x3baff5a57be70f49c39df14f10880cb81334792c86b6556883aff6aff2319761",
+      "proof": [
+        "0x20c0063fe4253db75ed62095ca47356019495e7df3c4866c7f6cd6a8feac6fd7",
+        "0x58f46fc87f970824c98d00e47e7effd5c714f895050f0cc07f4aa7995f065d9e",
+        "0x0f2c7052ea8e1d777c3d6e13eb4725f75cbd36235b3a40d6fc7095beec42c4cb",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10298,
+        "name": "Imprest · Francis' Giveaway Float For Community Members",
+        "owner": "0x23537a98006374fea6937606ce22e85bd19bdd33",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xec265db303592d75b15e1886b34a169296b9bb8ac6fe142d21fe870ffc475216",
+      "proof": [
+        "0x1e2e996ae05e61a3b3a35b3743862e7f07f344f72a22f6ba699d7a0588c49c97",
+        "0xea9c0798889eb8bf842f2e9e8e2b7c5417783781b7ba1404bdc3601330359b44",
+        "0x0f2c7052ea8e1d777c3d6e13eb4725f75cbd36235b3a40d6fc7095beec42c4cb",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10299,
+        "name": "CorridorQA",
+        "owner": "0x62bfead13858189e62bfe427b0f0b387eeb25450",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xf6e76cbdd3d9bedc78ab23ee52480dc895462dfe75e73517eed77744f8467324",
+      "proof": [
+        "0x6d8d39c02a34842ee67b06d31a8239a816238162f8d8f733563949ff01f8b335",
+        "0xea9c0798889eb8bf842f2e9e8e2b7c5417783781b7ba1404bdc3601330359b44",
+        "0x0f2c7052ea8e1d777c3d6e13eb4725f75cbd36235b3a40d6fc7095beec42c4cb",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10300,
+        "name": "Altana Agent",
+        "owner": "0x80e0cdbf3b1897aeaa743733086ffe51a83bfa47",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xd3a682333af10632bae874b0a0fbfa8338de69ef1cf4fe0f33718fffce8ff1b9",
+      "proof": [
+        "0x31b2e12c41f9129256d022001b5eeb5267753253aca940e954ee74bb82d63ad0",
+        "0xf2d0285cbb41397511f1441c7f9b31eed79e378384223dcd17c8c03c94fa1ea4",
+        "0x0d540ee8e60f36c71c204709ac2992240023b665db8d195803d1ed420f920a8b",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10301,
+        "name": "HumanSignal",
+        "owner": "0x6f028ad68c888845b06f70033d7797a186811f77",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xee603ff481e1255b72fbbc66bd9b73830026e4c0e45e2c0e368d5800dcc66b87",
+      "proof": [
+        "0xa827f1a72e7cf4ce6473b513af3546dee957d5810b8c91a2ed733a1b656828de",
+        "0xf2d0285cbb41397511f1441c7f9b31eed79e378384223dcd17c8c03c94fa1ea4",
+        "0x0d540ee8e60f36c71c204709ac2992240023b665db8d195803d1ed420f920a8b",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10302,
+        "name": "faceprint-service",
+        "owner": "0x245cc5c35388842454faf172172b2b4031aa9a56",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xcc17c56732608b55cf026fb029ad1bc9733738865ead2a7e71d610265ae21586",
+      "proof": [
+        "0x055f93d899a9fa139cb77cf735350aebd6d11bc9cf9186120dbee4f1f20cff6e",
+        "0x756be137e3253beabaeb23edd2a58fa5d4377a4652148af7e8b975caf5599669",
+        "0x0d540ee8e60f36c71c204709ac2992240023b665db8d195803d1ed420f920a8b",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10303,
+        "name": "brand-agent",
+        "owner": "0x68343aa0598b7fcaa102769d172e59cddfae10f2",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x95bec59baead27732d0a4010e73e538ce390b0968f0093d0feeda7c5d88198d9",
+      "proof": [
+        "0x2c824448aae8ab48aea45b0affb7a9f6e3bc094f79bbc507dcb69338051029e8",
+        "0x756be137e3253beabaeb23edd2a58fa5d4377a4652148af7e8b975caf5599669",
+        "0x0d540ee8e60f36c71c204709ac2992240023b665db8d195803d1ed420f920a8b",
+        "0x8f8666ccc3f2bf9a55258f18dd5bb899e6d9289b3571aa38dfbb4bdac6a35489",
+        "0x3e533833d4b65bd39d75309d18f0d1525467fc38da8a627df077f1e5b4ed0644",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10304,
+        "name": "Lunas",
+        "owner": "0xa436cbed0f848584e76fe32aa9e037f0c6e70741",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x2425f4deaac18022040540649819b2315ae7a0b4c59d6f1f94b66bca98be60da",
+      "proof": [
+        "0x3c4e7dbab036b49e76bc6de335d9496c7f53bef1b0119030e36647c91d6f9ba0",
+        "0xc7e6597e2808c1e88b9f78ddd373f291d59b58019608a8056c3ae4d182c224a9",
+        "0xefd79a1d091c84b97cdd2b6eceb3992c841162eb2544233229823c83cd6f89db",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10305,
+        "name": "Altana Agent",
+        "owner": "0xd10f14ccad71fae272743c83a93fb03c2116d345",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xbe36106baae13939a674a0104be6db83139fd7ab97530437d22928acd6cb2cb8",
+      "proof": [
+        "0x94e33fada93920d7220dcc005e369ae93cb7fdcd9cd4fd4bd36a4aa51db0161a",
+        "0xc7e6597e2808c1e88b9f78ddd373f291d59b58019608a8056c3ae4d182c224a9",
+        "0xefd79a1d091c84b97cdd2b6eceb3992c841162eb2544233229823c83cd6f89db",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10306,
+        "name": "AgentVTU",
+        "owner": "0xe76d0ae9632b64fea4121bf98957798fc94f304c",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": true,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xdde8fa3863a6bdc895383310667efef088e4d40b20d9a5988c8b88aa96862aa8",
+      "proof": [
+        "0xaef11cf7779dbeaf1d5fcce31580c45f346e13196770e46618aaeb1f7ee1ea1a",
+        "0x254ee1fd88720488c4bb8cb02cc0957bd02b8946f66170798965005495da122c",
+        "0xefd79a1d091c84b97cdd2b6eceb3992c841162eb2544233229823c83cd6f89db",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10307,
+        "name": "Mohar",
+        "owner": "0x2372bc99136bc7501dd1b6ce409d8e42b821b3ff",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 4,
+        "x402Support": true,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x2d7e27a92f58b1f0c3f041e56f36ca7d2f52261461ac20f44d945d9bfb6f8ac6",
+      "proof": [
+        "0xb3728f8d9f55b0b6664a442f27bb4a5d411b1704baffac12d8665bb2210da47a",
+        "0x254ee1fd88720488c4bb8cb02cc0957bd02b8946f66170798965005495da122c",
+        "0xefd79a1d091c84b97cdd2b6eceb3992c841162eb2544233229823c83cd6f89db",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10308,
+        "name": "METIQ Agent Treasury",
+        "owner": "0xb62912ce98e062218e60bf2ada88f70db6c6557a",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0xfdb4fc1511c65eb5e4076ac0d7dd0b24326c4ace787bb1f652b9d92d32d813fc",
+      "proof": [
+        "0xc7a8fdbb5b08a8d4e59c3c1eb7ef0b17224ab3c4b4cc2f29dc646699fa6f58a3",
+        "0x914ae99ffceba44a9c8c3aa413c401183dbcf7a2508098b6291bfef55da370bd",
+        "0x3554215f68049c24bef4efe8e0d28a1129eb4b6a354283ed4ac1e231cbba5890",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10309,
+        "name": "",
+        "owner": "0xab0056ab3f2666a9fe9d29c343d0b0b0c1380902",
+        "uriStatus": "non_json_200",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 4,
+        "verdict": 3
+      },
+      "digest": "0xc6baa8fe6d3064e5738f6da13d873a4875c5ee6710d32505a0919ca2724b0c67",
+      "proof": [
+        "0xd661a9296a63d78d62e5641dc01edbe6c6effd3d9fd570147870e0e09fe4044d",
+        "0x914ae99ffceba44a9c8c3aa413c401183dbcf7a2508098b6291bfef55da370bd",
+        "0x3554215f68049c24bef4efe8e0d28a1129eb4b6a354283ed4ac1e231cbba5890",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10310,
+        "name": "Kuasa",
+        "owner": "0x46fd29a2ff04ac7cd49f8ffebed296052e4c1a56",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": true,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x11db3aaf0215429db12b82a0bb516a23f562b0755b9a0fe255ea2a7934391309",
+      "proof": [
+        "0x314e418219195b72e85cbfbd692eecff36edd09effe4eb079b859ec58b64c760",
+        "0xd1ee7b5af2aa704cddf179a9d1742501fe3ab0b9abeac478b1bd227e003decd5",
+        "0x3554215f68049c24bef4efe8e0d28a1129eb4b6a354283ed4ac1e231cbba5890",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10311,
+        "name": "",
+        "owner": "0x2dfc05c07c196179ed8ed5f3d7dc14a6babd5b7a",
+        "uriStatus": "non_json_200",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 4,
+        "verdict": 3
+      },
+      "digest": "0x71549dfabbc42b29c97007c2a7199e484c9a08634dd1b315b610f9637d17270a",
+      "proof": [
+        "0x993cb5d0d1a13beec1759a5b43e37d94c41fe97f77bc5e7b9547d5579aea8a77",
+        "0xd1ee7b5af2aa704cddf179a9d1742501fe3ab0b9abeac478b1bd227e003decd5",
+        "0x3554215f68049c24bef4efe8e0d28a1129eb4b6a354283ed4ac1e231cbba5890",
+        "0x3bf8a58d32d4fd979a2eca8dd0d632540e2028cfc91b00942618f3827ffd8942",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10312,
+        "name": "PesoPulse FX Corridor Desk",
+        "owner": "0x8eb881bd803c3a629b1835a348d1c8f3e8f1ba4f",
+        "uriStatus": "ok_http",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0x4ffff0b99a1e43947b61d564ee56332f48059dcb06acc7e13703f5d94c2e5b36",
+      "proof": [
+        "0x77f3aa69cc7676ab05d9b12ceaa526c62c0726a7f2846d0e62bd2cdf8c8ff51f",
+        "0xa8ef51b7b88be3daa330b2d3e14b350de40b667884e76cd83b7fe2b3bcae98ae",
+        "0xa0c7ccb9c68d65decadc18124af4a94a61b1e8ddadc2cac815dc667e8616e0ef",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10313,
+        "name": "",
+        "owner": "0x532f967b02f2cb4021fbf9a24f641cae81be3c31",
+        "uriStatus": "http_404",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0x2c3dbc46fb1fe232ce939fba006c71d98814bdf8b77d44a9d98549a93f4fa5b6",
+      "proof": [
+        "0x96f8b7c7031897d6e09a4d724a4b84897395c1aec4f606b2d7f38bca7b601ca3",
+        "0xa8ef51b7b88be3daa330b2d3e14b350de40b667884e76cd83b7fe2b3bcae98ae",
+        "0xa0c7ccb9c68d65decadc18124af4a94a61b1e8ddadc2cac815dc667e8616e0ef",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10314,
+        "name": "Kuasa shopping agent",
+        "owner": "0xa65e861b074c512eb6ecdb328465fbb100c7072a",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": true,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x13a19c2cb7eda3e42d6a069c7a2d9629b7000b9bb6368cd59e820f8b98959145",
+      "proof": [
+        "0x9af80e36d11cf9da92cca22b849a07ff2208279b4064561271bca8255077ef25",
+        "0x1eef11e99ddb5a72a597df208061f291e18fd3b54bfa0827449767f0f9726adc",
+        "0xa0c7ccb9c68d65decadc18124af4a94a61b1e8ddadc2cac815dc667e8616e0ef",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10315,
+        "name": "CorridorPay",
+        "owner": "0x111111cab58e134a2e3ecd8d3fb72488cf01fefa",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xc39049cd07f5d2c60b5425b724f33e0886fb29a965cd42d15cca9bb91c128d39",
+      "proof": [
+        "0x528789f2ecef53bcb1482fb2387ca593da9c34fd29013e58592bcdcdd305daad",
+        "0x1eef11e99ddb5a72a597df208061f291e18fd3b54bfa0827449767f0f9726adc",
+        "0xa0c7ccb9c68d65decadc18124af4a94a61b1e8ddadc2cac815dc667e8616e0ef",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10316,
+        "name": "BD Crew — manager",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xa51af84f5481453245e077fd605376de1bb41877c9f42c7591eb2ec17d25eb44",
+      "proof": [
+        "0x458039abc0a612c753329f1049da0daadb371c34c35267557e992af8077c2304",
+        "0xacce0a7b725951cfae0b7e61ec71c55d23275e1dcf2531f5c0867689fe35573e",
+        "0x23c70343780ad6901ff96f6fb739e63657899f20e2ef35d12e0b272c0221ef68",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10317,
+        "name": "BD Crew — enrichment",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0xbc3e6a4a6f652dc4eada2d1f4b5945c1f0ba3580bf242653562ad3ac0ecb5373",
+      "proof": [
+        "0xc582743bfda807d09c390a646f80b148e6e0a880f21bd73256c113fc536a59e3",
+        "0xacce0a7b725951cfae0b7e61ec71c55d23275e1dcf2531f5c0867689fe35573e",
+        "0x23c70343780ad6901ff96f6fb739e63657899f20e2ef35d12e0b272c0221ef68",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10318,
+        "name": "BD Crew — people_finder",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0xdcb235134ab5b29ab2907c4cfa0c0b271d276406764f14b1f3b17755a894921f",
+      "proof": [
+        "0xb10811bb4ede32e4c462209c4bd33eff2930bc6bfc0438fad5401afc29d98fcc",
+        "0xdd1ed7069e52ccdbbbef7ce7c25dc4ebab866643efce64681834c9b0409f0020",
+        "0x23c70343780ad6901ff96f6fb739e63657899f20e2ef35d12e0b272c0221ef68",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10319,
+        "name": "BD Crew — messenger",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0x14119d7fdb959bbf9a5886cb3a5599c18b4594339c2af7be08f5b408ea6b6488",
+      "proof": [
+        "0x7a9b2867217409d85ddb1f6d4ec359bc3f6576d7b8bad702790ae3b43e2f6686",
+        "0xdd1ed7069e52ccdbbbef7ce7c25dc4ebab866643efce64681834c9b0409f0020",
+        "0x23c70343780ad6901ff96f6fb739e63657899f20e2ef35d12e0b272c0221ef68",
+        "0x9b38de26bbae106abc29480ce19c603a053d5d0f0018785c0b483ae4d415acee",
+        "0x3f23d4087d755f9b1ae12b2a78c530b6fe70b1cec8ee57e09364df7e7a024764",
+        "0x006d61dfd681a51f4099292aed930012a2cf0c6081c220560ee70eb694ec4702",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10320,
+        "name": "FairGate Agent",
+        "owner": "0x2052556bb02d9f363e06ee8a4eb8443e3f74d380",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x5d9c4ec48c3f7e1a6c0751c5414933ef83e256c274efa7f0f9f0aef5b1d895bf",
+      "proof": [
+        "0x1c1e861f5f65ef03dae241c60a04748bddbdef3a4673cfbb273c6319a211d40c",
+        "0xd76c380fd5d3bd34f8e0ef108d95992147a931d93cf7db54161a87bc9daf9bff",
+        "0x75c5e3fdf0bec45d22cf237ee9c143a17c70faeb0b5cacf72d93b82a8db812fa",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10321,
+        "name": "AgentBounty",
+        "owner": "0xb7c408d259dcfe41baa8b699411db796e3324625",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0x66fdc1f7ffb64e132da570089a5e7373ea81cc00ce74d9171f529f62fb59e540",
+      "proof": [
+        "0x29dbf49279adc0d8f313468e0b90c132fdd90d0bf9095b3d6cf95928523481c1",
+        "0xd76c380fd5d3bd34f8e0ef108d95992147a931d93cf7db54161a87bc9daf9bff",
+        "0x75c5e3fdf0bec45d22cf237ee9c143a17c70faeb0b5cacf72d93b82a8db812fa",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10322,
+        "name": "KirimRupiah",
+        "owner": "0xbcfe81358b53f7d9bf2a5ef6c0d03b7f447651a1",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xf9a673a0cd1bec6314180baae9b6f17b6f8e0f6ae4ed9134aa427275ad18275f",
+      "proof": [
+        "0x95310806fdf37748b7c41a81dab8a82acd9bb31bd287933dd22a98dc6bcba945",
+        "0xd5f7c5e25fdde6f2f1430953f0cde099e680e7d1e278a71d6327e6d485a169a7",
+        "0x75c5e3fdf0bec45d22cf237ee9c143a17c70faeb0b5cacf72d93b82a8db812fa",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10323,
+        "name": "ReceiptCheck Agent",
+        "owner": "0xbb6752885bc57216c0ee5e678bcceb248a55be9d",
+        "uriStatus": "ok_http",
+        "hasRegBackref": false,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x44e94e1c7025f518fe4cfeaf926f318034cef9fcad874973f90d9dfed8405242",
+      "proof": [
+        "0x9b1f09ad75d0ca3ddf3033b51133ba8c3974db69e4904d7812a4721f1d996a50",
+        "0xd5f7c5e25fdde6f2f1430953f0cde099e680e7d1e278a71d6327e6d485a169a7",
+        "0x75c5e3fdf0bec45d22cf237ee9c143a17c70faeb0b5cacf72d93b82a8db812fa",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10324,
+        "name": "Caspir — Celo invoice-financing agent",
+        "owner": "0xfae2217ed9ee42d12ba27b75d796908dd8faaa17",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xe51075cfc92d1ae56fa990436a4a8052a5d689cd90f453ecd60c44d99604cc2d",
+      "proof": [
+        "0x2ded945d4f6c9f8a1c103bee4475adc2747ea1ac3d2a8d44f8552126d6495cd0",
+        "0x3762e4754492a5ed12f661e6663b14e6c8b189dcbfcd0148bbe75d6fa4ad100e",
+        "0xb697d88ba83c159a39aa45042f15bed0e30b8ae8f76b7b35dcbb5219f173e84d",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10325,
+        "name": "",
+        "owner": "0x937b751f8cc5003674c17900d7fe47d41bd314fd",
+        "uriStatus": "http_404",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0x59e1c47b22982c97b4545bd934ec13e95a20907cc42c21c61b4f5b07dbc03f5a",
+      "proof": [
+        "0x80f8cc218fcdb4edb2e9862bf74cdd5eefd8928f19bf7dca381651bf493ed8ce",
+        "0x3762e4754492a5ed12f661e6663b14e6c8b189dcbfcd0148bbe75d6fa4ad100e",
+        "0xb697d88ba83c159a39aa45042f15bed0e30b8ae8f76b7b35dcbb5219f173e84d",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10326,
+        "name": "Oluso",
+        "owner": "0x7a327020a177a2c60c65b4dd4b3e4ee687112346",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x6316a692af1fb6d4b3992b884c8c17a3ca52f220ed6eb68f76605f8fd1acf923",
+      "proof": [
+        "0x05f6cb52af4aabb9b83d3b45428901d1fd79170d3ed11674033ccdd106071064",
+        "0xe0bb2743c09cf8174a1af87d32377bac6d20717ad8612a4d0abf7d6e3098b2d9",
+        "0xb697d88ba83c159a39aa45042f15bed0e30b8ae8f76b7b35dcbb5219f173e84d",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10327,
+        "name": "Altana Agent",
+        "owner": "0xe32403fbb031ef078bab19e3a176d2b2c93165a7",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xf38f7a13d0e6aea960dbb53a4fb083d34de1ee8d004573d9c96eb4709a75a791",
+      "proof": [
+        "0x12b5e03184c4a93b725caf394c0a439904860d24a3b74e1353b7a8585b97a77d",
+        "0xe0bb2743c09cf8174a1af87d32377bac6d20717ad8612a4d0abf7d6e3098b2d9",
+        "0xb697d88ba83c159a39aa45042f15bed0e30b8ae8f76b7b35dcbb5219f173e84d",
+        "0xa2488f4d075c5dea462d62d77f911c98549028c148971734ae6bf9643e69fbfb",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10328,
+        "name": "Vessel",
+        "owner": "0x929eb2079a5ca73d401c5906a294984dd924dc57",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x850ca01706e0ebba4d1cb5eb54cf3089e54bfabf7e750dea3818c76fb7d2b5ca",
+      "proof": [
+        "0x78773dc4d10358c3a224f8bfcaedd21af7aeaa3ad4a29d4bc1e224539af7c866",
+        "0x8fd7d4f77c970d966334ed14398e0dc4e449f9274bd567315ecec37855a134e0",
+        "0x8e1e3bb12214e84df19d54a5992d887c0595100cd15f7730e4b54945534ea390",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10329,
+        "name": "BD Crew — manager",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x817b75a76216f1d0e720de0c5915c8908599d26f28829ae0cb5bd74e03dff4c6",
+      "proof": [
+        "0x40918beeb970e6e7e7438902fd66990cbf310d4ac76446baebe4be9e43935ba5",
+        "0x8fd7d4f77c970d966334ed14398e0dc4e449f9274bd567315ecec37855a134e0",
+        "0x8e1e3bb12214e84df19d54a5992d887c0595100cd15f7730e4b54945534ea390",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10330,
+        "name": "BD Crew — enrichment",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0x5e56aa18a3f886fa2493ed6abbea56385a4e27b1aa6755bed68cfad233f623b6",
+      "proof": [
+        "0xe38452e331fe6bc42911af8f0c6bf6b3a12f8a84ff0db9fadcc416608dccc891",
+        "0xaa66fa5b6611108b2c74b986ffb3d44de718830e368be7b0cc9de2bd56212309",
+        "0x8e1e3bb12214e84df19d54a5992d887c0595100cd15f7730e4b54945534ea390",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10331,
+        "name": "BD Crew — people_finder",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0x49ccfd480785a9caf54bae84f40c4d470aede1ebdef92230b082282c69efc123",
+      "proof": [
+        "0x23c52a94571c789f18ef61fbf1854ae483f9b4fb38f8e6d7178fac3e981c7a6b",
+        "0xaa66fa5b6611108b2c74b986ffb3d44de718830e368be7b0cc9de2bd56212309",
+        "0x8e1e3bb12214e84df19d54a5992d887c0595100cd15f7730e4b54945534ea390",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10332,
+        "name": "BD Crew — messenger",
+        "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 136,
+        "verdict": 2
+      },
+      "digest": "0x31f6cf250b5b23343155c6f6a5990204127a9b16d6b4625138f246415d23a5e2",
+      "proof": [
+        "0xb6358bcc053d8bd1fb9569ab4e80f301c62a4a71bd0387e23ed86057393d196f",
+        "0x5957e7500cadf7d1c2767c8117e868fc4b880f65d740ad87e2687249d42306c3",
+        "0xfe1ef78e193252bfc1b97bea233cd66ce916306a3d74e7faeec22cb3e24bf2e2",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10333,
+        "name": "Loanbrake",
+        "owner": "0xf86c98ebcc8bc47dc591661d3707b36bbc93ea2a",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x5cae0a7af067e14afc70d0b834c99d3b35e9058a76307be766765b9216ea76b3",
+      "proof": [
+        "0xba796e1bf5b46cec361157827502a61289b5e0e95509e4933023056d1b735bae",
+        "0x5957e7500cadf7d1c2767c8117e868fc4b880f65d740ad87e2687249d42306c3",
+        "0xfe1ef78e193252bfc1b97bea233cd66ce916306a3d74e7faeec22cb3e24bf2e2",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10334,
+        "name": "ZeekPay Agent",
+        "owner": "0x433ad9469645eebbb3d0b4be26c46b980fdbb954",
+        "uriStatus": "ok_http",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x6d36104ac7e61099fc52a3f4c0668f6a80160efa6c86606f8edae3977e7cef02",
+      "proof": [
+        "0xab6b0756f68516a59ca9f86b1df17fba59f4746b804d2efada835f6cba307033",
+        "0x4a3e41c2e71c87ebf6b07a18d58c98cc99a32120c6e064477af5680a0b6f5302",
+        "0xfe1ef78e193252bfc1b97bea233cd66ce916306a3d74e7faeec22cb3e24bf2e2",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10335,
+        "name": "",
+        "owner": "0x9cc4b8e03830c5eece0992310ac530ed5f55ecaa",
+        "uriStatus": "non_json_200",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 4,
+        "verdict": 3
+      },
+      "digest": "0x5807fcf7b82ba0df75bf24b578df13345eecf3ab7158eb9b85569cf8e68eba62",
+      "proof": [
+        "0x957051e07948c35fbff569130d605bceadd9592437c6f72072501d112f51b48e",
+        "0x4a3e41c2e71c87ebf6b07a18d58c98cc99a32120c6e064477af5680a0b6f5302",
+        "0xfe1ef78e193252bfc1b97bea233cd66ce916306a3d74e7faeec22cb3e24bf2e2",
+        "0xb16eb29882eba442bebc4aa7cb1eba972c419a193b4a18094b26409e9d80014e",
+        "0xd9ecbc4fcc14f5577489e7c29a4609641737f3fbc89c1ca1fab7177b2a9944d6",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10336,
+        "name": "Imprest · Ojajuni Family Pot",
+        "owner": "0xf3e4b55847b36de60bc427a09782f07f536d2a8c",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x5ee98eb0ccd4711964db31ecab9826e63956e8e21a3ee719eeeaf63379d800d4",
+      "proof": [
+        "0x78442dee8a6216310bc3b67855c7361b7abb85c07d1c1bef44f65558720cf218",
+        "0xb7c61a873939e627c71f1f61a8a1deb0141500e8bab2ee58d7a9125fddc05e95",
+        "0x158564ab0e5d279b5b4fddeea0b03c357fbc93268d01a86255bb9655b0822fe7",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10337,
+        "name": "Kobara",
+        "owner": "0x65c59887eb38bbf77618ba889a4415015e3e872b",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x5a8d8671efb6e8d73c7fcbf9bd3a8ceef61e8b6deaae450073fe39cc27d6c8c8",
+      "proof": [
+        "0x80c0b5ea9a44d6a6a0e0904cacdc4d0c421029d5a3c6877ce2dc733cd1ba9444",
+        "0xb7c61a873939e627c71f1f61a8a1deb0141500e8bab2ee58d7a9125fddc05e95",
+        "0x158564ab0e5d279b5b4fddeea0b03c357fbc93268d01a86255bb9655b0822fe7",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10338,
+        "name": "Penny (HelloFugu)",
+        "owner": "0xf9effc6322bc7b973bb38ccede6b7eac94fac67d",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xe063d648826cdcc9984c8c27456b3170ce647e8d229e09fdc787542008c06f5c",
+      "proof": [
+        "0x24c764c4fdd82b6f8012f4439218c3c99219d644049c5e678146309f6c2d908a",
+        "0x056d43baef84f3cd5890d7492ca89461d06fe7d6843ceb148a54c28d06eb9e4c",
+        "0x158564ab0e5d279b5b4fddeea0b03c357fbc93268d01a86255bb9655b0822fe7",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10339,
+        "name": "Emporos agent for Personal buyer",
+        "owner": "0xbedd3219636a185973fc33e444c1f0cc1e27cfb6",
+        "uriStatus": "ok_http",
+        "hasRegBackref": false,
+        "serviceCount": 4,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xd72272945e80adf19e3dcc39993e71106ec74f6edb5271498c803d1476fc1be9",
+      "proof": [
+        "0xc0f5e727398f56d5d5dc992e5cfdd5090ccf0e1ba417ad91d43fce866bc5af7c",
+        "0x056d43baef84f3cd5890d7492ca89461d06fe7d6843ceb148a54c28d06eb9e4c",
+        "0x158564ab0e5d279b5b4fddeea0b03c357fbc93268d01a86255bb9655b0822fe7",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10340,
+        "name": "Autumn",
+        "owner": "0x31ec31c60ffb13c160cd732920e08cf04c7168db",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x87f71a0c2b89914e14560d03547f8df5917182c77a657a8bc3346d9b5deac25e",
+      "proof": [
+        "0x01bea6abbb27bc34fca2d2cbf6d0332e13ee5a42e38503c225a0037689afd615",
+        "0x700b6ecf25d958690ba97f90f6145883e4e779917e158f07cbe357584d6a35b3",
+        "0xfda47105d07fa124054a8e155470c9aebf264664f677413b3e0d46623a03f2eb",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10341,
+        "name": "Naira Reach",
+        "owner": "0xc777eaeee98945ecb4b11f1d9b673076dab62c0e",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0xd9254c7e415037c37387f52ffcb8e2963dd68ccfee7bf5ac213ab4683d533541",
+      "proof": [
+        "0xfb69af7592cd404484d2712a0fd79da649b6891dab635ee9964d44d53cec2738",
+        "0x700b6ecf25d958690ba97f90f6145883e4e779917e158f07cbe357584d6a35b3",
+        "0xfda47105d07fa124054a8e155470c9aebf264664f677413b3e0d46623a03f2eb",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10342,
+        "name": "payme (HelloFugu)",
+        "owner": "0xe08d9375ebd09c33d18a46f28847b481cb145ace",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x46c1782b8c99386ab8f41fea165d0ec748fd95aaa222ab45a6eb652314a4c227",
+      "proof": [
+        "0x7762c2cf9d117e9cd90326edb494cdd06cfd9b2fb93617823df8e55c1e8a0cc2",
+        "0xc714b6b7cdcdc0c335d38367baa0a49d845dcc13e58dc01c7d6dee4501af0002",
+        "0xfda47105d07fa124054a8e155470c9aebf264664f677413b3e0d46623a03f2eb",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10343,
+        "name": "KoboPilot",
+        "owner": "0x0158b9cdb6e739263dd87a685da4fbefe469a89f",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x186fd86d2449c2bd5f39cba2b6e1e090700d94e4f59dbf0eb805f3842727b8f8",
+      "proof": [
+        "0xb980d73c6f21bf4970743cd3a94c3a12545fe99b6d46ec34eb7ea58727e4b65e",
+        "0xc714b6b7cdcdc0c335d38367baa0a49d845dcc13e58dc01c7d6dee4501af0002",
+        "0xfda47105d07fa124054a8e155470c9aebf264664f677413b3e0d46623a03f2eb",
+        "0xfaf69d1c2b25b1ded906edbeba55f5363102d21dbfdc98aa9f19730dde47e182",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10344,
+        "name": "WristKey Agent",
+        "owner": "0x6b28a9cf2056b0d6d51252aa9665cbceb113199f",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xe7d55711ed2bbb8c70c1522b77285d0426eb74bf25b976f4b8b361fff9a452c4",
+      "proof": [
+        "0x778e5ebb28cd2ed515693ba96d6e68566f97efa122b4f63b8ae7fc420d9432da",
+        "0x0a1be405eb5e17c2e2177802208c9cfce3345ed82d1645484ea3216f0774dea0",
+        "0x59b13100194bee39cc02e4e126bd1de1d5b5f6c8403263dd6a8f91d558b9c4ec",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10345,
+        "name": "",
+        "owner": "0x982af8169a00335f8a193cb48b14f777e2059e36",
+        "uriStatus": "http_404",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0x24cbebf947ab258f27183aef61a3399cbdde63cacf6eb51ea19b1503ae2bb045",
+      "proof": [
+        "0xa06b1539ee56f73a70fae22a9e5afc15b8258660c54003d215a05a93bfbc2993",
+        "0x0a1be405eb5e17c2e2177802208c9cfce3345ed82d1645484ea3216f0774dea0",
+        "0x59b13100194bee39cc02e4e126bd1de1d5b5f6c8403263dd6a8f91d558b9c4ec",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10346,
+        "name": "",
+        "owner": "0x8769cb748886ecb9df0e3341839865eabf5a1f06",
+        "uriStatus": "empty_uri",
+        "hasRegBackref": false,
+        "serviceCount": 0,
+        "x402Support": false,
+        "riskFlags": 64,
+        "verdict": 3
+      },
+      "digest": "0x19e60943f6aca8aca51d7b794b2c2cd3c23d85eb9502911f06da85c539c83270",
+      "proof": [
+        "0x944f46f9ae39046909dab494b00bd46c5ca32e474a50c733ef5b1085c62e68e3",
+        "0x4661ded7fb43756e424e5b4f38045804ef2e0dbd37ac5855ff64289d3704905b",
+        "0x59b13100194bee39cc02e4e126bd1de1d5b5f6c8403263dd6a8f91d558b9c4ec",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10347,
+        "name": "sarjus-zusbzt91",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xb70b8b8ce6b4e87ea72910c92b1d7364191f628fb99dbf41f2cb9aafac14aef2",
+      "proof": [
+        "0x51d5d02d3026d50e4f16f494e63fbc09d8716f5d18912584ac2760113e43062b",
+        "0x4661ded7fb43756e424e5b4f38045804ef2e0dbd37ac5855ff64289d3704905b",
+        "0x59b13100194bee39cc02e4e126bd1de1d5b5f6c8403263dd6a8f91d558b9c4ec",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10348,
+        "name": "juspim-tekni37",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xb1e630b1f98360175cb7cc02a7ceb9dcce1e4e35c1b99fb4ca8d57ed5f4df211",
+      "proof": [
+        "0x6030392fd1a8eba07dc0bf654c58eefe6bba59137c7363678a5dc0ffae5f0e32",
+        "0xcfd84c684610c46a88e8699f59491c6d48377fe8527d46a013deace776ea4c39",
+        "0x558ffdb140aa3d482bba4c00040eee654f5561a1594b7eeac4e3db9c3ff0c146",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10349,
+        "name": "rezim-pimsar53",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xf2cf3b361d37430946638765092f05f1228eaeaa47f99b65f77baeb38e2baa45",
+      "proof": [
+        "0x44bf27e84597fd4997e7c0f1d74af5cdadac17ddfcb75502f27835e776ba068a",
+        "0xcfd84c684610c46a88e8699f59491c6d48377fe8527d46a013deace776ea4c39",
+        "0x558ffdb140aa3d482bba4c00040eee654f5561a1594b7eeac4e3db9c3ff0c146",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10350,
+        "name": "genvus-camne47",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xbe6f104e3ee9fb5b0011be5ac2c0c5bb7382c9636581c640b5b524535f08029f",
+      "proof": [
+        "0xf117936844957babfa93debdd96abd2295b95b6e7262af6e1c1614fa2ed2c4de",
+        "0x2e2a10926caddfe3c9385a90b757ed57c9219cf9e6c89f74659b92fdbde6bd7b",
+        "0x558ffdb140aa3d482bba4c00040eee654f5561a1594b7eeac4e3db9c3ff0c146",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10351,
+        "name": "helgen-foju92",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x1bc04c50671c8f8a7eb97d34b6079990e1401064ab738201db7d83f4b18a77f2",
+      "proof": [
+        "0x5d9d6f16fd87abb545e524ee1941afd7b658420b78f6bbc3256a388346da8041",
+        "0x2e2a10926caddfe3c9385a90b757ed57c9219cf9e6c89f74659b92fdbde6bd7b",
+        "0x558ffdb140aa3d482bba4c00040eee654f5561a1594b7eeac4e3db9c3ff0c146",
+        "0xe90d485c639b408a4f6a52182fedca50b6c1d6de3afece0a9ff2c1317b6ae42d",
+        "0x629a964b31113904f0cf5e72651f0a04cd4696e77c7a36c47d906478eb5022cd",
+        "0xea04d9279268f0b79edfec956ae9769af3ae7db0e22eb11cf31798102d82cea3",
+        "0x34bcac65a111252c24436611d488aa7d798e94439942ece28d3e527724a09b61",
+        "0xb1fca718baf57fbefadc3055512efa9d219982b00aa239bb5e94cc98da19e32a"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10352,
+        "name": "yanor-sustron63",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xd916cb6e424778b5c421701b2dbe43cbdfb3e8844c246e2d96aa53e01dd89026",
+      "proof": [
+        "0xbc0df214b1993ae6174205b7b58b003ffb65ba2fc81f7b7c85887f4baa91021d",
+        "0x02e0aefac72ff6e251b63c75061b1877322b1f7e5af8c2c778e9469966bea8fc",
+        "0xce96c9da0f8efe91669d5b7bc8b0b0b5f0fcd4835e30e3d0bea3fb8f8736dbce",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10353,
+        "name": "wonvu-vonyim22",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x2d9bfdaef56a708edab4cb55cebb1bdd88c7356b4cacba2e4a3ed9bae7048a56",
+      "proof": [
+        "0x1733d26bd16174046bc8368ae727748304fe7fd69d7b3d788e4a43e6cfcf4fe1",
+        "0x02e0aefac72ff6e251b63c75061b1877322b1f7e5af8c2c778e9469966bea8fc",
+        "0xce96c9da0f8efe91669d5b7bc8b0b0b5f0fcd4835e30e3d0bea3fb8f8736dbce",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10354,
+        "name": "tusben-melkzt80",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x12b2b1f2b09e8d7b9dd3ee1652c78a419e84e67527c15f80000e9312f4d586f5",
+      "proof": [
+        "0xb8898a941b7b8979edcb044ea5030f5e0429b89812b5b6f19653b230991a4c78",
+        "0x2238507ce1d1269114a259491fa8778d7825d289b329eeffb573544dd1890a89",
+        "0xce96c9da0f8efe91669d5b7bc8b0b0b5f0fcd4835e30e3d0bea3fb8f8736dbce",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10355,
+        "name": "tarbun-lannu39",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x6ab1704e704299fc15a754c27389c9c37b247e8c7fa8a0f8c8cd05a390434dce",
+      "proof": [
+        "0x08b278fb047706a8409708f3cff0380b86ffb7c9cfc41152da43cb76a2ce9346",
+        "0x2238507ce1d1269114a259491fa8778d7825d289b329eeffb573544dd1890a89",
+        "0xce96c9da0f8efe91669d5b7bc8b0b0b5f0fcd4835e30e3d0bea3fb8f8736dbce",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10356,
+        "name": "pimtel-mosa94",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xf31f9e8fc035a1a9f4c9c61f1770da7a8179e2927dbc5e6afea43d1b463cd601",
+      "proof": [
+        "0x4acb7c7fcd98c691fc28a8e5114314360a5e216b8978c586f80bf7b4bfa5f21c",
+        "0xb7f28b614efb276c7db1a6f2728cf22a744774d7af3c5a5c2aecda645ae6a926",
+        "0x66510225fde74bdac8d974cac98e07f7ae2ba14df1c563bfd9f32065039bf4d5",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10357,
+        "name": "kakel-rujel79",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x76bff71a59175a3829533b5ad14f7df598acd65cd6c72fce67f6e6b9ab9da6ec",
+      "proof": [
+        "0x7c1a03c5d810e853985d5a4e6bb756a38033ed8f470053e75cc5ce25af448c94",
+        "0xb7f28b614efb276c7db1a6f2728cf22a744774d7af3c5a5c2aecda645ae6a926",
+        "0x66510225fde74bdac8d974cac98e07f7ae2ba14df1c563bfd9f32065039bf4d5",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10358,
+        "name": "ASIN-HHC (asinhhc)",
+        "owner": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 11,
+        "x402Support": true,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0x8b1cf732315b183b1e8b41cb9b4c6d05ec4cf792c5d13b24e20c7ee59d65f554",
+      "proof": [
+        "0xa6915526d59b732f0c2bd23438793ad4e20d2a9332fe0d2b4d763cc4585c8605",
+        "0x23ae2e1c00a88b13f0e95545e93c2c302a846647531ede8db441712fa2ea3a20",
+        "0x66510225fde74bdac8d974cac98e07f7ae2ba14df1c563bfd9f32065039bf4d5",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10359,
+        "name": "agentescrow-provider-rates",
+        "owner": "0xe33dfa8706b78e9a32b461aa196846c2cfff78d7",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x7a47b924d422d4a40ac177399fc1003d313390823e1f06cf8c3076fd8242c072",
+      "proof": [
+        "0x4e6550464b6ba42ee5e4ec2f84bc2c3bc4e5728419ede98a965a9938e43edb7e",
+        "0x23ae2e1c00a88b13f0e95545e93c2c302a846647531ede8db441712fa2ea3a20",
+        "0x66510225fde74bdac8d974cac98e07f7ae2ba14df1c563bfd9f32065039bf4d5",
+        "0x0313d19c639967a137b68b64a07239eaa59028b38f5c63bc7226f1792669d480",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10360,
+        "name": "agentescrow-staged-faulty-provider",
+        "owner": "0xc1f07389febddc686b415c5a757137d8463bb319",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x4afda9d4ffeb61b911aaf452fc9b6c794287d5469cd101693ac33548e7a006f7",
+      "proof": [
+        "0x22f63f58219ae6498ac0ba72df47f0a133274419ed1c2727d4c4872067583e95",
+        "0xdf11febacd48b5feaf81d0ed7de2921aad9ad876ac5f5c22a87a676528ab052b",
+        "0xf4beeaecd5029abc3c7516b66b2f5d9e6f84c6235a47a1e68b6aeb9c1ed27aae",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10361,
+        "name": "agentescrow-staged-offline-provider",
+        "owner": "0xad0989646ffd382d6c93e5c393ec82646d3698f1",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x1153f30bf581b5de222cade789fa5d9176ac1baa0a522fd8a9f36765f58b5ecf",
+      "proof": [
+        "0x9b5155abc2b27b6c8fff6d80cebb899e16a930d85d3ff2f24505932657683bbe",
+        "0xdf11febacd48b5feaf81d0ed7de2921aad9ad876ac5f5c22a87a676528ab052b",
+        "0xf4beeaecd5029abc3c7516b66b2f5d9e6f84c6235a47a1e68b6aeb9c1ed27aae",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10362,
+        "name": "agentescrow-staged-same-human-provider",
+        "owner": "0x341237ba28958c3b8281c16fd44523619184144f",
+        "uriStatus": "ok_inline",
+        "hasRegBackref": false,
+        "serviceCount": 1,
+        "x402Support": false,
+        "riskFlags": 8,
+        "verdict": 2
+      },
+      "digest": "0x4a227e8b9b9dc48572913b0683f3f691866b9f552e082d2ceb5dcfd970b70e7b",
+      "proof": [
+        "0x0f0e3a6ee9afde2c7909936867af1eac8b6d0b04c6a3934ce9006599ceae270d",
+        "0x53710afff8ac47d9fa79ee4e0b94e9028d931ff5c614eb29425b6442b3b8a8b1",
+        "0xf4beeaecd5029abc3c7516b66b2f5d9e6f84c6235a47a1e68b6aeb9c1ed27aae",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    },
+    {
+      "record": {
+        "kind": "celo_erc8004_agent",
+        "chainId": 42220,
+        "epochId": 1,
+        "agentId": 10363,
+        "name": "rita-bipel24",
+        "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+        "uriStatus": "ok_http",
+        "hasRegBackref": true,
+        "serviceCount": 2,
+        "x402Support": false,
+        "riskFlags": 0,
+        "verdict": 1
+      },
+      "digest": "0xd7eb0cc1ca505399a3ae6061de61ae64ccbf7f38d9d8c6015351364b06fa238e",
+      "proof": [
+        "0xd87c86be631b55f20017a4b9cc88decbb9bd9ce81b2e62d9e560ed705c87e01d",
+        "0x53710afff8ac47d9fa79ee4e0b94e9028d931ff5c614eb29425b6442b3b8a8b1",
+        "0xf4beeaecd5029abc3c7516b66b2f5d9e6f84c6235a47a1e68b6aeb9c1ed27aae",
+        "0xc7ad5d0c1919902bd7ad9c2e1226635db6d2f041290393da31549c131034f53e"
+      ]
+    }
+  ]
+}
