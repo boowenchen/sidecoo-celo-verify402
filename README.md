@@ -11,6 +11,7 @@
 - **Live MCP Endpoint (Streamable HTTP, read-only)**: `https://verify402.sidecoo.com/mcp`
 - **Live Preflight HTTP API (free, no key)**: `https://verify402.sidecoo.com/api/v1/preflight?url=<x402_url>`
 - **Live Interactive Audit Dashboard**: https://boowenchen.github.io/sidecoo-celo-verify402/
+- **KarmaGAP Profile (Celo EAS)**: https://gap.karmahq.xyz/project/sidecoo-verify402
 - **Agent Discovery (`llms.txt` / `agent.json`)**: https://verify402.sidecoo.com/llms.txt · https://verify402.sidecoo.com/.well-known/agent.json
 
 ---
