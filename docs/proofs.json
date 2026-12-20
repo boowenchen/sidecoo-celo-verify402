@@ -15,6 +15,14 @@
     "erc8004RegisterTx": "0x2cb63cde51a25ace8e23ebc138e4b808b5d7b54dfc1df4f7c417d00db52391ff",
     "selfAgentId": 332,
     "selfAgentAddress": "0xF4cbE6E06dd639628F9fc37bC135f02acF9D1273",
+    "selfAgentSetUriTx": "0x67a8c403581307874181047d4eaf0650aab1550801503fa052fe20e325328931",
+    "karmaGap": {
+      "slug": "sidecoo-verify402",
+      "projectUid": "0x5330be83de76fc1202d2d54df65d085e89e8a63adb919e92a3780b8594e1243b",
+      "detailsUid": "0xf2b3729da98df0832d407213e9b534ee0db3658587005bbfe24dd47bf8b2be39",
+      "txHash": "0xa8a0124a0be0615e22c05c6136dd2c1b5258c9561641200b7bfa871eb394eddd",
+      "url": "https://gap.karmahq.xyz/project/sidecoo-verify402"
+    },
     "celoAgentVisa": {
       "success": true,
       "agentId": "332",
