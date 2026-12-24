@@ -457,3 +457,118 @@ export async function executePaidDeepAudit<TResult>(
     };
   }
 }
+
+// -----------------------------------------------------------------------------
+// Optional delivery date from vet402 (informational, never part of the verdict)
+// -----------------------------------------------------------------------------
+export type LastDeliveredStatus = "delivered" | "none_on_record" | "unavailable";
+
+export interface LastDeliveredResult {
+  source: "vet402";
+  status: LastDeliveredStatus;
+  at: string | null;
+  recordUrl: string | null;
+}
+
+export interface FetchLastDeliveredOptions {
+  apiKey: string;
+  fetchFn?: FetchLike;
+  timeoutMs?: number;
+}
+
+const VET402_DECISION_BASE = "https://vet402.com/api/v1/decision";
+const VET402_RECORD_URL_PREFIX = "https://vet402.com/";
+const VET402_CELO_NETWORK = "eip155:42220";
+
+function vet402CanonicalUrl(url: string): string {
+  const u = new URL(url);
+  return u.origin + u.pathname;
+}
+
+function parseReadableIsoDateTime(value: unknown): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const ms = Date.parse(value);
+  if (!Number.isFinite(ms)) return null;
+  return new Date(ms).toISOString();
+}
+
+export async function fetchLastDelivered(
+  url: string,
+  method: string,
+  opts: FetchLastDeliveredOptions
+): Promise<LastDeliveredResult> {
+  const unavailable: LastDeliveredResult = {
+    source: "vet402",
+    status: "unavailable",
+    at: null,
+    recordUrl: null,
+  };
+  const noneOnRecord: LastDeliveredResult = {
+    source: "vet402",
+    status: "none_on_record",
+    at: null,
+    recordUrl: null,
+  };
+
+  const apiKey = opts.apiKey.trim();
+  if (!apiKey) return unavailable;
+
+  try {
+    const params = new URLSearchParams({
+      url: vet402CanonicalUrl(url),
+      method: method.toUpperCase(),
+      network: VET402_CELO_NETWORK,
+    });
+    const fetchFn = opts.fetchFn ?? fetch;
+    // The timer also covers the body read.
+    const ac = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timedOut = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        ac.abort();
+        reject(new Error("timeout"));
+      }, opts.timeoutMs ?? 2500);
+    });
+    let body: unknown;
+    try {
+      const read = async () => {
+        const res = await fetchFn(`${VET402_DECISION_BASE}?${params.toString()}`, {
+          method: "GET",
+          headers: { Authorization: `Bearer ${apiKey}` },
+          signal: ac.signal,
+        });
+        return res.ok ? await res.json() : null;
+      };
+      body = await Promise.race([read(), timedOut]);
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) return unavailable;
+    const obj = body as Record<string, unknown>;
+
+    if (obj.not_in_catalog === true || obj.network_unmatched === true) {
+      return noneOnRecord;
+    }
+
+    const evidenceAge = obj.evidence_age;
+    if (!evidenceAge || typeof evidenceAge !== "object" || Array.isArray(evidenceAge)) {
+      return unavailable;
+    }
+
+    const lastDeliveredAt = (evidenceAge as Record<string, unknown>).last_delivered_at;
+    if (lastDeliveredAt === null) return noneOnRecord;
+
+    const at = parseReadableIsoDateTime(lastDeliveredAt);
+    if (!at) return unavailable;
+
+    let recordUrl: string | null = null;
+    if (typeof obj.record_url === "string" && obj.record_url.startsWith(VET402_RECORD_URL_PREFIX)) {
+      recordUrl = obj.record_url;
+    }
+
+    return { source: "vet402", status: "delivered", at, recordUrl };
+  } catch {
+    return unavailable;
+  }
+}

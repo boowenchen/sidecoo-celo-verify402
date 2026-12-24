@@ -120,6 +120,8 @@ npm run typecheck
 npm test
 ```
 
+Optional `VET402_API_KEY` adds a `lastDelivered` field to live x402 preflight JSON when an endpoint returns HTTP 402. Set the Worker secret with `wrangler secret put VET402_API_KEY`. Without the key the field is omitted. `lastDelivered` does not affect `verdict`. Each lookup sends vet402 the URL origin and path, the HTTP method that returned 402, and network `eip155:42220`, with the key in the `Authorization` header.
+
 ---
 
 ## Prior Track Record
