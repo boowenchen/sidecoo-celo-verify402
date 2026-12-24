@@ -1,0 +1,906 @@
+{
+  "audited_at_utc": "2026-12-24T07:55:36.486313+00:00",
+  "chain_id": 42220,
+  "agents": [
+    {
+      "agentId": 10265,
+      "owner": "0x345dae22898ce9d527d5c42d8dd620e9b75e6e43",
+      "status": "ok_inline",
+      "name": "ClipPay Verified Creator Agent (Self #266)",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10266,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Audit (retired)",
+      "has_registration_backref": false,
+      "service_count": 3,
+      "x402Support": false
+    },
+    {
+      "agentId": 10267,
+      "owner": "0xb675d67909185f5e983ec51b2aed14667ea31b33",
+      "status": "ok_http",
+      "name": "Counselor's Table — Paid War Agent",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10268,
+      "owner": "0x08ee405c877924a91d70dcf056c6af3f6283fc12",
+      "status": "ok_inline",
+      "name": "makbots agents",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10269,
+      "owner": "0xac9309a1c6c150d98111affff851d07ad650cb5e",
+      "status": "ok_http",
+      "name": "PayLadder",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10270,
+      "owner": "0x8270c894048426bde44d902156ae5c0324aa7f4e",
+      "status": "ok_http",
+      "name": "OneSeat",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10271,
+      "owner": "0xb8c564806ec9dbc3efb4b843ecc62164f14c9161",
+      "status": "ok_http",
+      "name": "Minnly",
+      "has_registration_backref": false,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10272,
+      "owner": "0xc7a2080139f83f49ae0b7728731c8e83a14c0b63",
+      "status": "http_404",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10273,
+      "owner": "0xaf63f7b980e8b5a7df8d553fa4c72a0b2c4204ae",
+      "status": "ok_http",
+      "name": "Celo Agent Open",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10274,
+      "owner": "0x6267b0aa39de12113c204ebb89fe2d77d4ebaace",
+      "status": "http_404",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10275,
+      "owner": "0x8b0eab92617b04e46f8a8a29896c65bcf3c0c399",
+      "status": "ok_http",
+      "name": "Vex",
+      "has_registration_backref": true,
+      "service_count": 4,
+      "x402Support": false
+    },
+    {
+      "agentId": 10276,
+      "owner": "0x63030539db44d5a057899ce17bc5350dc0ce1ecb",
+      "status": "ok_http",
+      "name": "Tendly",
+      "has_registration_backref": true,
+      "service_count": 3,
+      "x402Support": false
+    },
+    {
+      "agentId": 10277,
+      "owner": "0x85f64813277e86cc37669728492f1b8a80a80293",
+      "status": "ok_inline",
+      "name": "Heist bounty vault",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10278,
+      "owner": "0xce0da0948d8fa0b7f91114556402ea4fd8750162",
+      "status": "ok_http",
+      "name": "Arcanum Celo x402 Radar Agent",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10279,
+      "owner": "0x78d8eca58b17e25de49a91595edceb7edc026696",
+      "status": "ok_http",
+      "name": "Selaras",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10280,
+      "owner": "0xa814d076b5be618b783a39c9791d3b7be75ac960",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10281,
+      "owner": "0x4d6cda87aa40456122381fd85ba69c62f7bdaf58",
+      "status": "ok_inline",
+      "name": "DalloPay Corridor Agent",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10282,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Trading Analyst (retired)",
+      "has_registration_backref": false,
+      "service_count": 5,
+      "x402Support": false
+    },
+    {
+      "agentId": 10283,
+      "owner": "0x08f9abc38c6a0a9cf3ecfc14fff6a744bbaa769f",
+      "status": "empty_uri",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10284,
+      "owner": "0xf990511b5728d33dbc316f363bf5d4a926e48585",
+      "status": "ok_http",
+      "name": "Goodfor",
+      "has_registration_backref": true,
+      "service_count": 4,
+      "x402Support": true
+    },
+    {
+      "agentId": 10285,
+      "owner": "0xe04de30ebb6fb4c6dc22f6ef58ee0e8dd14efa98",
+      "status": "ok_inline",
+      "name": "Clear402 Gateway Agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10286,
+      "owner": "0x11e8bc82fbb03936ef7fc610158d931626a4a1a5",
+      "status": "ok_http",
+      "name": "Lapak Agent",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10287,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Prediction (retired)",
+      "has_registration_backref": false,
+      "service_count": 3,
+      "x402Support": false
+    },
+    {
+      "agentId": 10288,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Security Scout",
+      "has_registration_backref": false,
+      "service_count": 4,
+      "x402Support": false
+    },
+    {
+      "agentId": 10289,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Health Guard",
+      "has_registration_backref": false,
+      "service_count": 4,
+      "x402Support": false
+    },
+    {
+      "agentId": 10290,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels LP Rebalancer",
+      "has_registration_backref": false,
+      "service_count": 4,
+      "x402Support": false
+    },
+    {
+      "agentId": 10291,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Grid Trader",
+      "has_registration_backref": false,
+      "service_count": 4,
+      "x402Support": false
+    },
+    {
+      "agentId": 10292,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Yield Router",
+      "has_registration_backref": false,
+      "service_count": 4,
+      "x402Support": false
+    },
+    {
+      "agentId": 10293,
+      "owner": "0xa3b0755e148a43ea1bc9aa0ad99be580bbc6a062",
+      "status": "ok_inline",
+      "name": "NairaDrop",
+      "has_registration_backref": false,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10294,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Audit",
+      "has_registration_backref": false,
+      "service_count": 5,
+      "x402Support": false
+    },
+    {
+      "agentId": 10295,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "AIDA — AI Medical Receptionist",
+      "has_registration_backref": false,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10296,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Trading Analyst",
+      "has_registration_backref": false,
+      "service_count": 5,
+      "x402Support": false
+    },
+    {
+      "agentId": 10297,
+      "owner": "0x4e21f74143660ee576f4d2ac26bd30729a849f55",
+      "status": "ok_inline",
+      "name": "Sentinels Prediction",
+      "has_registration_backref": false,
+      "service_count": 3,
+      "x402Support": false
+    },
+    {
+      "agentId": 10298,
+      "owner": "0x23537a98006374fea6937606ce22e85bd19bdd33",
+      "status": "ok_inline",
+      "name": "Imprest · Francis' Giveaway Float For Community Members",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10299,
+      "owner": "0x62bfead13858189e62bfe427b0f0b387eeb25450",
+      "status": "ok_inline",
+      "name": "CorridorQA",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10300,
+      "owner": "0x80e0cdbf3b1897aeaa743733086ffe51a83bfa47",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10301,
+      "owner": "0x6f028ad68c888845b06f70033d7797a186811f77",
+      "status": "ok_http",
+      "name": "HumanSignal",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": true
+    },
+    {
+      "agentId": 10302,
+      "owner": "0x245cc5c35388842454faf172172b2b4031aa9a56",
+      "status": "ok_inline",
+      "name": "faceprint-service",
+      "has_registration_backref": false,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10303,
+      "owner": "0x68343aa0598b7fcaa102769d172e59cddfae10f2",
+      "status": "ok_inline",
+      "name": "brand-agent",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10304,
+      "owner": "0xa436cbed0f848584e76fe32aa9e037f0c6e70741",
+      "status": "ok_http",
+      "name": "Lunas",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10305,
+      "owner": "0xd10f14ccad71fae272743c83a93fb03c2116d345",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10306,
+      "owner": "0xe76d0ae9632b64fea4121bf98957798fc94f304c",
+      "status": "ok_inline",
+      "name": "AgentVTU",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": true
+    },
+    {
+      "agentId": 10307,
+      "owner": "0x2372bc99136bc7501dd1b6ce409d8e42b821b3ff",
+      "status": "ok_inline",
+      "name": "Mohar",
+      "has_registration_backref": false,
+      "service_count": 4,
+      "x402Support": true
+    },
+    {
+      "agentId": 10308,
+      "owner": "0xb62912ce98e062218e60bf2ada88f70db6c6557a",
+      "status": "ok_inline",
+      "name": "METIQ Agent Treasury",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10309,
+      "owner": "0xab0056ab3f2666a9fe9d29c343d0b0b0c1380902",
+      "status": "ok_http",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10310,
+      "owner": "0x46fd29a2ff04ac7cd49f8ffebed296052e4c1a56",
+      "status": "ok_inline",
+      "name": "Kuasa",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": true
+    },
+    {
+      "agentId": 10311,
+      "owner": "0x2dfc05c07c196179ed8ed5f3d7dc14a6babd5b7a",
+      "status": "ok_http",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10312,
+      "owner": "0x8eb881bd803c3a629b1835a348d1c8f3e8f1ba4f",
+      "status": "ok_http",
+      "name": "PesoPulse FX Corridor Desk",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10313,
+      "owner": "0x532f967b02f2cb4021fbf9a24f641cae81be3c31",
+      "status": "http_404",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10314,
+      "owner": "0xa65e861b074c512eb6ecdb328465fbb100c7072a",
+      "status": "ok_inline",
+      "name": "Kuasa shopping agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": true
+    },
+    {
+      "agentId": 10315,
+      "owner": "0x111111cab58e134a2e3ecd8d3fb72488cf01fefa",
+      "status": "ok_inline",
+      "name": "CorridorPay",
+      "has_registration_backref": false,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10316,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — manager",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10317,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — enrichment",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10318,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — people_finder",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10319,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — messenger",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10320,
+      "owner": "0x2052556bb02d9f363e06ee8a4eb8443e3f74d380",
+      "status": "ok_http",
+      "name": "FairGate Agent",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10321,
+      "owner": "0xb7c408d259dcfe41baa8b699411db796e3324625",
+      "status": "ok_inline",
+      "name": "AgentBounty",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10322,
+      "owner": "0xbcfe81358b53f7d9bf2a5ef6c0d03b7f447651a1",
+      "status": "ok_http",
+      "name": "KirimRupiah",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10323,
+      "owner": "0xbb6752885bc57216c0ee5e678bcceb248a55be9d",
+      "status": "ok_http",
+      "name": "ReceiptCheck Agent",
+      "has_registration_backref": false,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10324,
+      "owner": "0xfae2217ed9ee42d12ba27b75d796908dd8faaa17",
+      "status": "ok_inline",
+      "name": "Caspir — Celo invoice-financing agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10325,
+      "owner": "0x937b751f8cc5003674c17900d7fe47d41bd314fd",
+      "status": "http_404",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10326,
+      "owner": "0x7a327020a177a2c60c65b4dd4b3e4ee687112346",
+      "status": "ok_inline",
+      "name": "Oluso",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10327,
+      "owner": "0xe32403fbb031ef078bab19e3a176d2b2c93165a7",
+      "status": "ok_inline",
+      "name": "Altana Agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10328,
+      "owner": "0x929eb2079a5ca73d401c5906a294984dd924dc57",
+      "status": "ok_inline",
+      "name": "Vessel",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10329,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — manager",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10330,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — enrichment",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10331,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — people_finder",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10332,
+      "owner": "0xe4c3986c7ce8eebaaf20fdd9fc42baef5686ae07",
+      "status": "ok_inline",
+      "name": "BD Crew — messenger",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10333,
+      "owner": "0xf86c98ebcc8bc47dc591661d3707b36bbc93ea2a",
+      "status": "ok_http",
+      "name": "Loanbrake",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10334,
+      "owner": "0x433ad9469645eebbb3d0b4be26c46b980fdbb954",
+      "status": "ok_http",
+      "name": "ZeekPay Agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10335,
+      "owner": "0x9cc4b8e03830c5eece0992310ac530ed5f55ecaa",
+      "status": "non_json_200",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10336,
+      "owner": "0xf3e4b55847b36de60bc427a09782f07f536d2a8c",
+      "status": "ok_inline",
+      "name": "Imprest · Ojajuni Family Pot",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10337,
+      "owner": "0x65c59887eb38bbf77618ba889a4415015e3e872b",
+      "status": "ok_http",
+      "name": "Kobara",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": true
+    },
+    {
+      "agentId": 10338,
+      "owner": "0xf9effc6322bc7b973bb38ccede6b7eac94fac67d",
+      "status": "ok_inline",
+      "name": "Penny (HelloFugu)",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10339,
+      "owner": "0xbedd3219636a185973fc33e444c1f0cc1e27cfb6",
+      "status": "ok_http",
+      "name": "Emporos agent for Personal buyer",
+      "has_registration_backref": false,
+      "service_count": 4,
+      "x402Support": false
+    },
+    {
+      "agentId": 10340,
+      "owner": "0x31ec31c60ffb13c160cd732920e08cf04c7168db",
+      "status": "ok_inline",
+      "name": "Autumn",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10341,
+      "owner": "0xc777eaeee98945ecb4b11f1d9b673076dab62c0e",
+      "status": "ok_inline",
+      "name": "Naira Reach",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10342,
+      "owner": "0xe08d9375ebd09c33d18a46f28847b481cb145ace",
+      "status": "ok_inline",
+      "name": "payme (HelloFugu)",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10343,
+      "owner": "0x0158b9cdb6e739263dd87a685da4fbefe469a89f",
+      "status": "ok_inline",
+      "name": "KoboPilot",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10344,
+      "owner": "0x6b28a9cf2056b0d6d51252aa9665cbceb113199f",
+      "status": "ok_inline",
+      "name": "WristKey Agent",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10345,
+      "owner": "0x982af8169a00335f8a193cb48b14f777e2059e36",
+      "status": "http_404",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10346,
+      "owner": "0x8769cb748886ecb9df0e3341839865eabf5a1f06",
+      "status": "empty_uri",
+      "name": "",
+      "has_registration_backref": false,
+      "service_count": 0,
+      "x402Support": false
+    },
+    {
+      "agentId": 10347,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "sarjus-zusbzt91",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10348,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "juspim-tekni37",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10349,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "rezim-pimsar53",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10350,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "genvus-camne47",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10351,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "helgen-foju92",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10352,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "yanor-sustron63",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10353,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "wonvu-vonyim22",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10354,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "tusben-melkzt80",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10355,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "tarbun-lannu39",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10356,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "pimtel-mosa94",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10357,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "kakel-rujel79",
+      "has_registration_backref": true,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10358,
+      "owner": "0xf4a8e0815cbb0a385455b7b0ae67809839fa1ae1",
+      "status": "ok_http",
+      "name": "ASIN-HHC (asinhhc)",
+      "has_registration_backref": true,
+      "service_count": 11,
+      "x402Support": true
+    },
+    {
+      "agentId": 10359,
+      "owner": "0xe33dfa8706b78e9a32b461aa196846c2cfff78d7",
+      "status": "ok_inline",
+      "name": "agentescrow-provider-rates",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10360,
+      "owner": "0xc1f07389febddc686b415c5a757137d8463bb319",
+      "status": "ok_inline",
+      "name": "agentescrow-staged-faulty-provider",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10361,
+      "owner": "0xad0989646ffd382d6c93e5c393ec82646d3698f1",
+      "status": "ok_inline",
+      "name": "agentescrow-staged-offline-provider",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10362,
+      "owner": "0x341237ba28958c3b8281c16fd44523619184144f",
+      "status": "ok_inline",
+      "name": "agentescrow-staged-same-human-provider",
+      "has_registration_backref": false,
+      "service_count": 1,
+      "x402Support": false
+    },
+    {
+      "agentId": 10363,
+      "owner": "0x7fc0ddf4dfb61cfa5519db2a5ee7b2eb02de0140",
+      "status": "ok_http",
+      "name": "rita-bipel24",
+      "has_registration_backref": true,
+      "service_count": 2,
+      "x402Support": false
+    },
+    {
+      "agentId": 10364,
+      "owner": "0x17dcbb0be5ac525441619ee573fda02c6305ad06",
+      "status": "ok_http",
+      "name": "Sidecoo Verify402",
+      "has_registration_backref": true,
+      "service_count": 5,
+      "x402Support": true
+    }
+  ]
+}

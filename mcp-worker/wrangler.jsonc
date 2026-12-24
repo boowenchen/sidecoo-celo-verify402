@@ -6,7 +6,8 @@
   "preview_urls": false,
   "observability": { "enabled": false },
   "vars": {
-    "ERC8004_AGENT_ID": "10364"
+    "ERC8004_AGENT_ID": "10364",
+    "ATTESTATION_REGISTRY": "0xca2ebb3777f34ffF44a1428e512C2c0DfC965a41"
   },
   "routes": [
     { "pattern": "verify402.sidecoo.com", "custom_domain": true }

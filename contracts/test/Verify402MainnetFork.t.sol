@@ -2,6 +2,7 @@
 pragma solidity ^0.8.28;
 
 import {Verify402Registry} from "../src/Verify402Registry.sol";
+import {Verify402AttestationRegistry} from "../src/Verify402AttestationRegistry.sol";
 
 interface VmFork {
     function prank(address) external;
@@ -44,5 +45,24 @@ contract Verify402MainnetForkTest {
         assert(isSelf == true);
         assert(attSelfId == 332);
         assert(attNull == nullifier);
+    }
+
+    function testForkLiveCeloV11AttestationRegistry() public {
+        vm.createSelectFork("https://forno.celo.org");
+        Verify402AttestationRegistry v11 = new Verify402AttestationRegistry(CELO_ERC8004_ID, CELO_SELF_REG);
+        (bool v11Self, uint256 v11Sid, uint256 v11Null) = v11.checkSelfVerification(SELF_AGENT_332);
+        assert(v11Self == true);
+        assert(v11Sid == 332);
+        assert(v11Null != 0);
+
+        bytes32 abapayUrl = keccak256("https://agents.abapays.com/api/pay/x402");
+        uint8 vWarn = v11.VERDICT_WARN();
+        uint16 fNoSchema = v11.FLAG_MISSING_OUTPUT_SCHEMA();
+        vm.prank(SELF_AGENT_332);
+        bytes32 v11AttId = v11.submitAttestation(9687, abapayUrl, vWarn, fNoSchema, keccak256("v11-fork"), 1);
+        (,,,,,,, bool v11IsSelf, uint256 v11StoredSid, uint256 v11StoredNull) = v11.attestations(v11AttId);
+        assert(v11IsSelf == true);
+        assert(v11StoredSid == 332);
+        assert(v11StoredNull == v11Null);
     }
 }
