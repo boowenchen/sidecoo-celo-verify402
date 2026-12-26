@@ -234,6 +234,120 @@ contract Verify402AttestationRegistryTest {
         assert(st2.selfAllowCount == 2);
     }
 
+    function testV11Fix_PerAddressLimitIsolatedAndResetsAcrossEpochBoundary() public {
+        // Non-Self wallet (BOB_ANON) exercises ONLY the per-address limit path in submitAttestation.
+        uint8 vAllow = v11.VERDICT_ALLOW();
+        uint32 epoch0 = uint32(block.timestamp / 1 days);
+        uint256 nextEpochStart = (uint256(epoch0) + 1) * 1 days;
+
+        vm.prank(BOB_ANON);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/1"), vAllow, 0, keccak256("ev1"), 1);
+        assert(v11.hasAddressRatedAgentInEpoch(epoch0, TARGET_AGENT_ID, BOB_ANON) == true);
+
+        // Varying targetUrlHash in the same epoch hits the per-address limit.
+        vm.prank(BOB_ANON);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/2"), vAllow, 0, keccak256("ev2"), 2);
+
+        // One second before the UTC epoch boundary: still blocked.
+        vm.warp(nextEpochStart - 1);
+        vm.prank(BOB_ANON);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/3"), vAllow, 0, keccak256("ev3"), 3);
+
+        // Exact UTC epoch boundary (epoch0 + 1): allowed once, then re-armed for epoch0 + 1.
+        vm.warp(nextEpochStart);
+        uint32 epoch1 = uint32(block.timestamp / 1 days);
+        assert(epoch1 == epoch0 + 1);
+
+        vm.prank(BOB_ANON);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/3"), vAllow, 0, keccak256("ev3"), 3);
+        assert(v11.hasAddressRatedAgentInEpoch(epoch1, TARGET_AGENT_ID, BOB_ANON) == true);
+
+        vm.prank(BOB_ANON);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/4"), vAllow, 0, keccak256("ev4"), 4);
+    }
+
+    function testV11Fix_NullifierLimitIsolatedAndResetsAcrossEpochBoundary() public {
+        // Two distinct addresses under ALICE_NULLIFIER isolate the nullifier limit path
+        // (second address passes hasAddressRatedAgentInEpoch and reverts on hasHumanRatedAgentInEpoch).
+        uint8 vAllow = v11.VERDICT_ALLOW();
+        uint32 epoch0 = uint32(block.timestamp / 1 days);
+        uint256 nextEpochStart = (uint256(epoch0) + 1) * 1 days;
+
+        vm.prank(ALICE_AGENT_1);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/a"), vAllow, 0, keccak256("ev1"), 1);
+        assert(v11.hasAddressRatedAgentInEpoch(epoch0, TARGET_AGENT_ID, ALICE_AGENT_1) == true);
+        assert(v11.hasAddressRatedAgentInEpoch(epoch0, TARGET_AGENT_ID, ALICE_AGENT_2) == false);
+        assert(v11.hasHumanRatedAgentInEpoch(epoch0, TARGET_AGENT_ID, ALICE_NULLIFIER) == true);
+
+        // ALICE_AGENT_2 has not rated in epoch0, so only the nullifier check blocks it.
+        vm.prank(ALICE_AGENT_2);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/b"), vAllow, 0, keccak256("ev2"), 2);
+        assert(v11.hasAddressRatedAgentInEpoch(epoch0, TARGET_AGENT_ID, ALICE_AGENT_2) == false);
+
+        // One second before the UTC epoch boundary: nullifier limit still holds.
+        vm.warp(nextEpochStart - 1);
+        vm.prank(ALICE_AGENT_2);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/c"), vAllow, 0, keccak256("ev3"), 3);
+
+        // Exact UTC epoch boundary (epoch0 + 1): ALICE_AGENT_2 succeeds, then ALICE_AGENT_1
+        // (fresh address in epoch1) is blocked by the nullifier limit in epoch1.
+        vm.warp(nextEpochStart);
+        uint32 epoch1 = uint32(block.timestamp / 1 days);
+        assert(epoch1 == epoch0 + 1);
+
+        vm.prank(ALICE_AGENT_2);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/c"), vAllow, 0, keccak256("ev3"), 3);
+        assert(v11.hasHumanRatedAgentInEpoch(epoch1, TARGET_AGENT_ID, ALICE_NULLIFIER) == true);
+        assert(v11.hasAddressRatedAgentInEpoch(epoch1, TARGET_AGENT_ID, ALICE_AGENT_1) == false);
+
+        vm.prank(ALICE_AGENT_1);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://agent.example/d"), vAllow, 0, keccak256("ev4"), 4);
+    }
+
+    function testV11Fix_PerTargetIsolationAcrossBothLimitsAndEpochBoundary() public {
+        uint256 secondTargetId = 10073;
+        idReg.setAgent(secondTargetId, address(0xDEAD3), address(0xDEAD4));
+
+        uint8 vAllow = v11.VERDICT_ALLOW();
+        uint32 epoch0 = uint32(block.timestamp / 1 days);
+        uint256 nextEpochStart = (uint256(epoch0) + 1) * 1 days;
+
+        // Rating TARGET_AGENT_ID does not block rating a distinct registered agent in the same epoch.
+        vm.prank(BOB_ANON);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://t1.example"), vAllow, 0, keccak256("ev1"), 1);
+        vm.prank(BOB_ANON);
+        v11.submitAttestation(secondTargetId, keccak256("https://t2.example"), vAllow, 0, keccak256("ev2"), 2);
+
+        vm.prank(ALICE_AGENT_1);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://t1.example"), vAllow, 0, keccak256("ev3"), 3);
+        vm.prank(ALICE_AGENT_2);
+        v11.submitAttestation(secondTargetId, keccak256("https://t2.example"), vAllow, 0, keccak256("ev4"), 4);
+
+        // Both targets remain independently blocked in epoch0 even if URL hashes are swapped.
+        vm.prank(ALICE_AGENT_2);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://t2.example"), vAllow, 0, keccak256("ev5"), 5);
+
+        vm.prank(ALICE_AGENT_1);
+        vm.expectRevert(Verify402AttestationRegistry.DuplicateRatingInEpoch.selector);
+        v11.submitAttestation(secondTargetId, keccak256("https://t1.example"), vAllow, 0, keccak256("ev6"), 6);
+
+        // Crossing into epoch0 + 1 re-opens both targets while targetAgentId == 0 remains rejected.
+        vm.warp(nextEpochStart);
+        vm.prank(BOB_ANON);
+        vm.expectRevert(Verify402AttestationRegistry.EmptyTarget.selector);
+        v11.submitAttestation(0, keccak256("https://t1.example"), vAllow, 0, keccak256("ev7"), 7);
+
+        vm.prank(ALICE_AGENT_2);
+        v11.submitAttestation(TARGET_AGENT_ID, keccak256("https://t1.example/next"), vAllow, 0, keccak256("ev8"), 8);
+    }
+
     function testV11Fix_ZeroAgentIdRejected() public {
         uint8 vAllow = v11.VERDICT_ALLOW();
         vm.prank(TARGET_OWNER);

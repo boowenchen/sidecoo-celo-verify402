@@ -7,7 +7,7 @@ Verify402 uses non-custodial, zero-proxy contracts on Celo Mainnet (Chain ID `42
 | Contract | Role | Address / Status |
 |---|---|---|
 | `Verify402Registry.sol` (v1) | **Audit Epochs & Merkle Root Registry** (`publishAuditEpoch`, `verifyFinding`, `auditEpochs`). Kept permanently so Epoch 1 proofs remain valid and all historical links continue working. | `0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44` (Sourcify `exact_match` + Blockscout verified) |
-| `Verify402AttestationRegistry.sol` (v1.1) | **ERC-8004 Agent Attestations**. Contains fixes for two issues reported by `@Zealynx` on the Celo Forum plus three fail-open lookup fixes. | Tested in Foundry (`36/36` passing); ready for Celo Mainnet deployment |
+| `Verify402AttestationRegistry.sol` (v1.1) | **ERC-8004 Agent Attestations**. Contains fixes for two issues reported by `@Zealynx` on the Celo Forum plus three fail-open lookup fixes. | `0xca2ebb3777f34ffF44a1428e512C2c0DfC965a41` (Celo Mainnet, Sourcify `exact_match`; `39/39` Foundry tests passing) |
 | `contracts/examples/Verify402EscrowGuard.sol` | **Reference Consumer**. Shows how a downstream escrow contract verifies Epoch 2+ ABI-encoded Merkle leaves on-chain before releasing funds. | Example contract with full Foundry test suite |
 
 ---
