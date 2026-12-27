@@ -1,6 +1,12 @@
 """Unit tests for scanner/scan_celo.py and scanner/build_epoch.py (zero network required)."""
+from pathlib import Path
+import sys
 import unittest
 from eth_utils import keccak
+
+SCANNER_DIR = str(Path(__file__).resolve().parent)
+if SCANNER_DIR not in sys.path:
+    sys.path.insert(0, SCANNER_DIR)
 
 import build_epoch
 import scan_celo

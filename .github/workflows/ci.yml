@@ -42,4 +42,6 @@ jobs:
       - name: Verify deterministic Epoch 1 Merkle root matches Celo Mainnet
         run: python scanner/build_epoch1.py --check
       - name: Run Epoch 2 scanner & ABI Merkle builder unit tests
+        env:
+          PYTHONPATH: scanner
         run: python -m unittest -v scanner/test_epoch_builder.py
