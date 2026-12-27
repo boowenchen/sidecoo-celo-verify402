@@ -10,9 +10,12 @@ import {
   decodeFlagNames,
   executePaidDeepAudit,
   extractOutputDeclaration,
+  fetchLastDelivered,
   safeBase64Decode,
   safeBase64Encode,
 } from "../src/core.ts";
+
+const VET402_SECRET = "vet402-test-key-do-not-leak";
 
 test("header size thresholds: <=8192 clean, 8193..16384 WARN, >16384 BLOCK", () => {
   const c8192 = classifyHeaderBytes(8192);
@@ -231,4 +234,148 @@ test("humanNullifier quota is shared across wallets of the same human and resets
   const qNext = await consumeHumanNullifierQuota(store, humanA, 2, nowMs);
   assert.equal(qNext.allowed, true);
   assert.equal(qNext.remaining, 1);
+});
+
+test("fetchLastDelivered: delivered with vet402 record_url", async () => {
+  const fakeFetch = async (url, init) => {
+    assert.match(String(url), /\/api\/v1\/decision\?/);
+    assert.equal(init.headers.Authorization, `Bearer ${VET402_SECRET}`);
+    assert.match(String(url), /network=eip155%3A42220/);
+    return new Response(
+      JSON.stringify({
+        evidence_age: { last_delivered_at: "2026-10-26T00:00:00.000Z" },
+        record_url: "https://vet402.com/observatory/e/abc",
+      }),
+      { status: 200 }
+    );
+  };
+  const out = await fetchLastDelivered("https://seller.example/path", "GET", {
+    apiKey: VET402_SECRET,
+    fetchFn: fakeFetch,
+  });
+  assert.deepEqual(out, {
+    source: "vet402",
+    status: "delivered",
+    at: "2026-10-26T00:00:00.000Z",
+    recordUrl: "https://vet402.com/observatory/e/abc",
+  });
+  assert.equal(JSON.stringify(out).includes(VET402_SECRET), false);
+});
+
+test("fetchLastDelivered: none_on_record when last_delivered_at is null", async () => {
+  const fakeFetch = async () =>
+    new Response(JSON.stringify({ evidence_age: { last_delivered_at: null } }), { status: 200 });
+  const out = await fetchLastDelivered("https://seller.example/x", "POST", {
+    apiKey: VET402_SECRET,
+    fetchFn: fakeFetch,
+  });
+  assert.equal(out.status, "none_on_record");
+  assert.equal(out.at, null);
+});
+
+test("fetchLastDelivered: none_on_record for not_in_catalog and network_unmatched", async () => {
+  for (const body of [{ not_in_catalog: true }, { network_unmatched: true }]) {
+    const fakeFetch = async () => new Response(JSON.stringify(body), { status: 200 });
+    const out = await fetchLastDelivered("https://seller.example/x", "GET", {
+      apiKey: VET402_SECRET,
+      fetchFn: fakeFetch,
+    });
+    assert.equal(out.status, "none_on_record");
+  }
+});
+
+test("fetchLastDelivered: unavailable on 401, 500, bad JSON, throw, and timeout", async () => {
+  for (const [label, fakeFetch, timeoutMs] of [
+    [
+      "401",
+      async () => new Response("nope", { status: 401 }),
+      undefined,
+    ],
+    [
+      "500",
+      async () => new Response("err", { status: 500 }),
+      undefined,
+    ],
+    [
+      "bad json",
+      async () => new Response("not-json", { status: 200 }),
+      undefined,
+    ],
+    [
+      "throw",
+      async () => {
+        throw new Error("network down");
+      },
+      undefined,
+    ],
+    [
+      "timeout",
+      async (_url, init) =>
+        new Promise((_resolve, reject) => {
+          init.signal.addEventListener("abort", () => reject(new Error("AbortError")));
+        }),
+      20,
+    ],
+  ]) {
+    const out = await fetchLastDelivered("https://seller.example/x", "GET", {
+      apiKey: VET402_SECRET,
+      fetchFn: fakeFetch,
+      timeoutMs,
+    });
+    assert.equal(out.status, "unavailable", label);
+    assert.equal(out.at, null);
+    assert.equal(out.recordUrl, null);
+  }
+});
+
+test("fetchLastDelivered: strips userinfo, query and fragment from url param", async () => {
+  const seen = [];
+  const fakeFetch = async (url) => {
+    seen.push(new URL(String(url)).searchParams);
+    return new Response(JSON.stringify({ evidence_age: { last_delivered_at: null } }), { status: 200 });
+  };
+  await fetchLastDelivered("https://user:secret@seller.example/api/v1/item?foo=bar#frag", "post", {
+    apiKey: VET402_SECRET,
+    fetchFn: fakeFetch,
+  });
+  assert.equal(seen.length, 1);
+  assert.deepEqual([...seen[0].entries()], [
+    ["url", "https://seller.example/api/v1/item"],
+    ["method", "POST"],
+    ["network", "eip155:42220"],
+  ]);
+});
+
+test("fetchLastDelivered: the timeout covers a stalled body", async () => {
+  const fakeFetch = async () => ({ ok: true, json: () => new Promise(() => {}) });
+  const out = await fetchLastDelivered("https://seller.example/x", "GET", {
+    apiKey: VET402_SECRET,
+    fetchFn: fakeFetch,
+    timeoutMs: 20,
+  });
+  assert.equal(out.status, "unavailable");
+});
+
+test("fetchLastDelivered: rejects non-vet402 record_url and unreadable dates", async () => {
+  const badRecord = async () =>
+    new Response(
+      JSON.stringify({
+        evidence_age: { last_delivered_at: "2026-01-01T00:00:00Z" },
+        record_url: "https://evil.example/phish",
+      }),
+      { status: 200 }
+    );
+  const r1 = await fetchLastDelivered("https://seller.example/x", "GET", {
+    apiKey: VET402_SECRET,
+    fetchFn: badRecord,
+  });
+  assert.equal(r1.recordUrl, null);
+
+  const badDate = async () =>
+    new Response(JSON.stringify({ evidence_age: { last_delivered_at: "not-a-date" } }), { status: 200 });
+  const r2 = await fetchLastDelivered("https://seller.example/x", "GET", {
+    apiKey: VET402_SECRET,
+    fetchFn: badDate,
+  });
+  assert.equal(r2.status, "unavailable");
 });

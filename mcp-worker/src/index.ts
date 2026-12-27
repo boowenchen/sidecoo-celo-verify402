@@ -25,6 +25,7 @@ import {
   decodeFlagNames,
   executePaidDeepAudit,
   extractOutputDeclaration,
+  fetchLastDelivered,
   safeBase64Decode,
   safeBase64Encode,
   type RateLimitStore,
@@ -81,6 +82,7 @@ export interface Env {
   X402_FACILITATOR_API_KEY?: string;
   SELF_HOURLY_LIMIT?: string;
   RATE_LIMIT_KV?: KVNamespace;
+  VET402_API_KEY?: string;
 }
 
 const isolateRateLimitStore = new MemoryRateLimitStore();
@@ -167,7 +169,7 @@ function isSafePublicUrl(raw: string): { ok: boolean; url?: URL; reason?: string
   }
 }
 
-async function preflightX402(rawUrl: string) {
+async function preflightX402(rawUrl: string, env: Env = {}) {
   const check = isSafePublicUrl(rawUrl);
   if (!check.ok || !check.url) {
     return {
@@ -290,15 +292,16 @@ async function preflightX402(rawUrl: string) {
   const urlHash = keccak256(stringToBytes(check.url.toString()));
   const hdrCheck = classifyHeaderBytes(headerBytes);
   const verdict = computeX402Verdict(flags);
+  const latencyMs = Date.now() - t0;
 
-  return {
+  const result = {
     chainId: CELO_CHAIN_ID,
     epochRegistry: VERIFY402_EPOCH_REGISTRY,
     url: check.url.toString(),
     urlHash,
     method: methodUsed,
     httpStatus,
-    latencyMs: Date.now() - t0,
+    latencyMs,
     outcome,
     headerBytes,
     headerThresholds: { warnBytes: HEADER_WARN_BYTES, blockBytes: HEADER_BLOCK_BYTES },
@@ -318,6 +321,16 @@ async function preflightX402(rawUrl: string) {
     // Endpoint-only findings live in Merkle audit epochs (not agentId=0 attestations).
     endpointOnchainSource: "merkle_epoch",
   };
+
+  const vet402Key = (env.VET402_API_KEY ?? "").trim();
+  if (vet402Key && outcome === "valid_402") {
+    const lastDelivered = await fetchLastDelivered(check.url.toString(), methodUsed, {
+      apiKey: vet402Key,
+    });
+    return { ...result, lastDelivered };
+  }
+
+  return result;
 }
 
 async function auditErc8004Agent(agentIdNum: number, env: Env = {}) {
@@ -594,7 +607,7 @@ async function handleDeepAudit(req: Request, env: Env): Promise<Response> {
 
   const runBatchAudit = async () => {
     const [x402Results, ercResults] = await Promise.all([
-      Promise.all(urls.map((u) => preflightX402(u))),
+      Promise.all(urls.map((u) => preflightX402(u, env))),
       Promise.all(agentIds.map((id) => auditErc8004Agent(id, env))),
     ]);
     return [...x402Results, ...ercResults];
@@ -896,7 +909,7 @@ async function handleMcp(req: Request, env: Env): Promise<Response> {
     let out: unknown;
     try {
       if (name === "verify402_preflight_x402") {
-        out = await preflightX402(String(args.url || ""));
+        out = await preflightX402(String(args.url || ""), env);
       } else if (name === "verify402_audit_erc8004") {
         out = await auditErc8004Agent(Number(args.agentId), env);
       } else if (name === "verify402_check_self_agent") {
@@ -1099,7 +1112,7 @@ export default {
     if (path === "/api/v1/preflight" && req.method === "GET") {
       const target = url.searchParams.get("url") || "";
       if (!target) return jsonResp({ error: "Missing ?url= parameter" }, 400);
-      return jsonResp(await preflightX402(target));
+      return jsonResp(await preflightX402(target, env));
     }
     if (path.startsWith("/api/v1/agent/") && req.method === "GET") {
       const idNum = Number(path.split("/").pop());
