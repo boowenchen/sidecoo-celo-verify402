@@ -1,0 +1,38 @@
+{
+  "name": "@sidecoo/verify402",
+  "version": "0.1.0",
+  "description": "Zero-dependency pre-payment x402 & ERC-8004 silent-failure guard for Celo, Base, and multi-chain AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "verify402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/sdk.test.mjs"
+  },
+  "keywords": [
+    "x402",
+    "erc-8004",
+    "celo",
+    "base",
+    "ai-agents",
+    "mcp",
+    "preflight"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/boowenchen/sidecoo-celo-verify402.git",
+    "directory": "packages/verify402-sdk"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -96,7 +96,7 @@ test("deep-audit paid flow strictly executes verify -> runAudit -> settle -> 200
 
   const fakeFetch = async (url, init) => {
     const u = String(url);
-    assert.equal(init.headers["Authorization"], "Bearer test-key");
+    assert.equal(init.headers["X-API-Key"], "test-key");
     if (u.endsWith("/verify")) {
       trace.push("verify");
       return new Response(JSON.stringify({ isValid: true }), { status: 200 });
@@ -378,4 +378,26 @@ test("fetchLastDelivered: rejects non-vet402 record_url and unreadable dates", a
     fetchFn: badDate,
   });
   assert.equal(r2.status, "unavailable");
+});
+
+test("fetchLastDelivered: supports explicit multichain network (Base eip155:8453)", async () => {
+  const seen = [];
+  const fakeFetch = async (url) => {
+    seen.push(new URL(String(url)).searchParams.get("network"));
+    return new Response(
+      JSON.stringify({
+        evidence_age: { last_delivered_at: "2026-12-28T01:00:00Z" },
+        record_url: "https://vet402.com/observatory/e/base-1",
+      }),
+      { status: 200 }
+    );
+  };
+  const out = await fetchLastDelivered("https://base-seller.example/quote", "GET", {
+    apiKey: VET402_SECRET,
+    network: "eip155:8453",
+    fetchFn: fakeFetch,
+  });
+  assert.deepEqual(seen, ["eip155:8453"]);
+  assert.equal(out.status, "delivered");
+  assert.equal(out.recordUrl, "https://vet402.com/observatory/e/base-1");
 });

@@ -1,0 +1,62 @@
+{
+  "chain": "base",
+  "chainId": 8453,
+  "registry": "0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550",
+  "epoch": 1,
+  "generatedAtUtc": "2026-12-28T09:03:21.681305+00:00",
+  "merkleRoot": "0x815056b48d41c0b3364d732947b0cf51adc1281d2deed6cb451672f268556400",
+  "summary": {
+    "totalAudited": 50,
+    "x402Endpoints": 50,
+    "erc8004Agents": 0,
+    "uniqueX402Hosts": 39,
+    "uniqueX402PayTos": 35,
+    "reportedCdpDiscoveryTotal": 58930,
+    "issuesFound": 15,
+    "verdicts": {
+      "ALLOW": 35,
+      "WARN": 11,
+      "BLOCK": 4
+    },
+    "headerThresholds": {
+      "warnBytes": 8192,
+      "blockBytes": 16384
+    },
+    "x402Highlights": {
+      "bazaarOutputExampleCount": 40,
+      "legacyOutputSchemaCount": 0,
+      "missingOutputDeclaration": 6,
+      "headerOverflowGt16KB": 0,
+      "largeHeader8KBto16KB": 5,
+      "payToMismatch": 0,
+      "emptyOrNonJson200": 0,
+      "unreachable": 4
+    }
+  },
+  "vet402DeliveryDrift": {
+    "enabled": true,
+    "network": "eip155:8453",
+    "sampledDistinctEndpoints": 15,
+    "delivered": 5,
+    "noneOnRecord": 10,
+    "unavailable": 0,
+    "driftAllowWithoutDeliveryCount": 7,
+    "driftWarnWithDeliveryCount": 1,
+    "driftAllowWithoutDeliverySample": [
+      "https://api.agents-trust.com/recommend",
+      "https://api.agentsearchhq.com/x402/v1/news",
+      "https://api.agentsearchhq.com/x402/v1/search",
+      "https://api.clawfetch.ai/fetch",
+      "https://api.gondola-ai.com/v1/chat/completions"
+    ],
+    "driftWarnWithDeliverySample": [
+      "https://api.402rates.com/v1/ping"
+    ]
+  },
+  "onchain": {
+    "txHash": "0x1a185c24a667afd6748b8aa9191b889944522a5255ba23affe02c7cae9541deb",
+    "blockNumber": 76291226,
+    "gasUsed": 231354,
+    "publisher": "0xD784b877c45Df3658d1cFE1007ef938EE4B54B42"
+  }
+}

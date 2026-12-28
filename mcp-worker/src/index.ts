@@ -78,11 +78,81 @@ const ERC8004_ABI = parseAbi([
 export interface Env {
   ERC8004_AGENT_ID?: string;
   ATTESTATION_REGISTRY?: string;
+  BASE_EPOCH_REGISTRY?: string;
   X402_FACILITATOR_URL?: string;
   X402_FACILITATOR_API_KEY?: string;
   SELF_HOURLY_LIMIT?: string;
   RATE_LIMIT_KV?: KVNamespace;
   VET402_API_KEY?: string;
+}
+
+const VET402_CACHE_TTL_SECONDS = 600;
+const BASE_RPC_URLS = ["https://mainnet.base.org", "https://base-rpc.publicnode.com"];
+
+async function readBaseLatestEpoch(baseRegistryAddr: string | undefined): Promise<number | null> {
+  if (!baseRegistryAddr || !isAddress(baseRegistryAddr)) return null;
+  const addr = getAddress(baseRegistryAddr);
+  // latestEpochId() selector = 0x5c36b186? Let's encode via viem encodeFunctionData/client instead.
+  for (const rpcUrl of BASE_RPC_URLS) {
+    try {
+      const client = createPublicClient({
+        transport: http(rpcUrl, { timeout: 4000, retryCount: 0 }),
+      });
+      const ep = await client.readContract({
+        address: addr,
+        abi: EPOCH_REGISTRY_ABI,
+        functionName: "latestEpochId",
+      });
+      return Number(ep);
+    } catch {}
+  }
+  return null;
+}
+
+async function fetchLastDeliveredCached(
+  targetUrl: string,
+  method: string,
+  network: string,
+  apiKey: string
+) {
+  let cacheKey: Request | null = null;
+  let edgeCache: Cache | null = null;
+  try {
+    const u = new URL(targetUrl);
+    const canonical = u.origin + u.pathname;
+    const keyParams = new URLSearchParams({
+      url: canonical,
+      method: method.toUpperCase(),
+      network,
+    });
+    cacheKey = new Request(`https://verify402-edge-cache.internal/vet402?${keyParams.toString()}`, {
+      method: "GET",
+    });
+    edgeCache = (globalThis as any).caches?.default ?? null;
+    if (edgeCache) {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) {
+        return await hit.json();
+      }
+    }
+  } catch {}
+
+  const fresh = await fetchLastDelivered(targetUrl, method, { apiKey, network });
+  // Only cache definitive results (delivered / none_on_record); never cache transient unavailable errors.
+  if (edgeCache && cacheKey && fresh.status !== "unavailable") {
+    try {
+      await edgeCache.put(
+        cacheKey,
+        new Response(JSON.stringify(fresh), {
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": `public, max-age=${VET402_CACHE_TTL_SECONDS}`,
+          },
+        })
+      );
+    } catch {}
+  }
+  return fresh;
 }
 
 const isolateRateLimitStore = new MemoryRateLimitStore();
@@ -169,7 +239,7 @@ function isSafePublicUrl(raw: string): { ok: boolean; url?: URL; reason?: string
   }
 }
 
-async function preflightX402(rawUrl: string, env: Env = {}) {
+async function preflightX402(rawUrl: string, env: Env = {}, requestedNetwork?: string) {
   const check = isSafePublicUrl(rawUrl);
   if (!check.ok || !check.url) {
     return {
@@ -191,6 +261,7 @@ async function preflightX402(rawUrl: string, env: Env = {}) {
   let hasOutputSchema = false;
   let maxTimeoutSeconds = 0;
   const livePayTos: string[] = [];
+  const liveNetworks: string[] = [];
   let badUsdtDomain = false;
   let parseError: string | null = null;
   let outcome = "unreachable";
@@ -248,6 +319,7 @@ async function preflightX402(rawUrl: string, env: Env = {}) {
         if (parsed && typeof parsed === "object" && Array.isArray(parsed.accepts)) {
           for (const a of parsed.accepts) {
             if (typeof a.payTo === "string") livePayTos.push(a.payTo.toLowerCase());
+            if (typeof a.network === "string" && a.network.trim()) liveNetworks.push(a.network.trim());
             if (typeof a.maxTimeoutSeconds === "number" && a.maxTimeoutSeconds > maxTimeoutSeconds) {
               maxTimeoutSeconds = a.maxTimeoutSeconds;
             }
@@ -294,9 +366,17 @@ async function preflightX402(rawUrl: string, env: Env = {}) {
   const verdict = computeX402Verdict(flags);
   const latencyMs = Date.now() - t0;
 
+  const uniqueNetworks = Array.from(new Set(liveNetworks));
+  const resolvedNetwork =
+    (requestedNetwork && requestedNetwork.trim()) ||
+    (uniqueNetworks.includes("eip155:42220") ? "eip155:42220" : uniqueNetworks[0] || "eip155:42220");
+
   const result = {
-    chainId: CELO_CHAIN_ID,
+    chainId: resolvedNetwork === "eip155:8453" ? 8453 : CELO_CHAIN_ID,
+    network: resolvedNetwork,
+    declaredNetworks: uniqueNetworks,
     epochRegistry: VERIFY402_EPOCH_REGISTRY,
+    baseEpochRegistry: env.BASE_EPOCH_REGISTRY && isAddress(env.BASE_EPOCH_REGISTRY) ? getAddress(env.BASE_EPOCH_REGISTRY) : null,
     url: check.url.toString(),
     urlHash,
     method: methodUsed,
@@ -324,9 +404,12 @@ async function preflightX402(rawUrl: string, env: Env = {}) {
 
   const vet402Key = (env.VET402_API_KEY ?? "").trim();
   if (vet402Key && outcome === "valid_402") {
-    const lastDelivered = await fetchLastDelivered(check.url.toString(), methodUsed, {
-      apiKey: vet402Key,
-    });
+    const lastDelivered = await fetchLastDeliveredCached(
+      check.url.toString(),
+      methodUsed,
+      resolvedNetwork,
+      vet402Key
+    );
     return { ...result, lastDelivered };
   }
 
@@ -909,7 +992,11 @@ async function handleMcp(req: Request, env: Env): Promise<Response> {
     let out: unknown;
     try {
       if (name === "verify402_preflight_x402") {
-        out = await preflightX402(String(args.url || ""), env);
+        out = await preflightX402(
+          String(args.url || ""),
+          env,
+          typeof args.network === "string" ? args.network : undefined
+        );
       } else if (name === "verify402_audit_erc8004") {
         out = await auditErc8004Agent(Number(args.agentId), env);
       } else if (name === "verify402_check_self_agent") {
@@ -1077,18 +1164,24 @@ export default {
         );
         totalAttestations = ta.toString();
       } catch {}
+      const baseLatestEpoch = await readBaseLatestEpoch(env.BASE_EPOCH_REGISTRY);
       return jsonResp({
         service: "sidecoo-celo-verify402",
-        version: "1.1.0",
+        version: "1.2.0",
         status: "ok",
         chainId: CELO_CHAIN_ID,
+        supportedNetworks: ["eip155:42220", "eip155:8453"],
         blockNumber,
         verify402Registry: VERIFY402_EPOCH_REGISTRY,
         verify402AttestationRegistry: attReg.address,
+        baseEpochRegistry: env.BASE_EPOCH_REGISTRY && isAddress(env.BASE_EPOCH_REGISTRY) ? getAddress(env.BASE_EPOCH_REGISTRY) : null,
         selfAgentId: SELF_AGENT_ID,
         erc8004AgentId: Number(env.ERC8004_AGENT_ID || DEFAULT_ERC8004_AGENT_ID),
         onchainLatestEpoch: latestEpoch,
+        baseOnchainLatestEpoch: baseLatestEpoch,
         onchainTotalAttestations: totalAttestations,
+        facilitatorKeyConfigured: Boolean((env.X402_FACILITATOR_API_KEY ?? "").trim()),
+        vet402Enabled: Boolean((env.VET402_API_KEY ?? "").trim()),
         epoch1MerkleRoot: epoch1Data.merkleRoot,
         headerThresholds: { warnBytes: HEADER_WARN_BYTES, blockBytes: HEADER_BLOCK_BYTES },
         correctionsUrl: `${REPO_URL}/blob/main/CORRECTIONS.md`,
@@ -1111,8 +1204,9 @@ export default {
     }
     if (path === "/api/v1/preflight" && req.method === "GET") {
       const target = url.searchParams.get("url") || "";
+      const network = url.searchParams.get("network") || undefined;
       if (!target) return jsonResp({ error: "Missing ?url= parameter" }, 400);
-      return jsonResp(await preflightX402(target, env));
+      return jsonResp(await preflightX402(target, env, network));
     }
     if (path.startsWith("/api/v1/agent/") && req.method === "GET") {
       const idNum = Number(path.split("/").pop());

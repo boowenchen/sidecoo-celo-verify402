@@ -337,7 +337,7 @@ export async function executePaidDeepAudit<TResult>(
   const base = opts.facilitatorUrl.replace(/\/+$/, "");
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (opts.facilitatorApiKey) {
-    headers["Authorization"] = `Bearer ${opts.facilitatorApiKey}`;
+    headers["X-API-Key"] = opts.facilitatorApiKey;
   }
 
   let paymentPayload: unknown;
@@ -472,6 +472,7 @@ export interface LastDeliveredResult {
 
 export interface FetchLastDeliveredOptions {
   apiKey: string;
+  network?: string;
   fetchFn?: FetchLike;
   timeoutMs?: number;
 }
@@ -514,10 +515,11 @@ export async function fetchLastDelivered(
   if (!apiKey) return unavailable;
 
   try {
+    const network = (opts.network ?? VET402_CELO_NETWORK).trim() || VET402_CELO_NETWORK;
     const params = new URLSearchParams({
       url: vet402CanonicalUrl(url),
       method: method.toUpperCase(),
-      network: VET402_CELO_NETWORK,
+      network,
     });
     const fetchFn = opts.fetchFn ?? fetch;
     // The timer also covers the body read.

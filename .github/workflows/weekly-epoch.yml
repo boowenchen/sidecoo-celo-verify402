@@ -1,0 +1,55 @@
+name: Weekly Celo Mainnet Audit Epoch
+
+on:
+  schedule:
+    # Every Monday 06:00 UTC (14:00 Taipei) — zero LLM quota, Public Repo free tier
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run scan & build without broadcasting on-chain"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-celo-epoch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal Python dependencies
+        run: pip install eth-utils eth-abi eth-account "eth-hash[pycryptodome]"
+
+      - name: Scan Celo Mainnet, build deterministic Merkle epoch, and anchor on-chain
+        env:
+          CELO_EPOCH_PUBLISHER_KEY: ${{ secrets.CELO_EPOCH_PUBLISHER_KEY }}
+          VET402_API_KEY: ${{ secrets.VET402_API_KEY }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scanner/publish_epoch_ci.py --chain celo --dry-run
+          else
+            python scanner/publish_epoch_ci.py --chain celo
+          fi
+
+      - name: Commit updated epoch artifacts and dashboard index
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "boowenchen"
+          git config user.email "hackou.com@gmail.com"
+          git add data/ docs/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          LATEST_EP=$(python -c "import json; print(json.load(open('docs/epoch-latest.json'))['epoch'])")
+          git commit -m "chore(epoch): publish Celo Mainnet audit Epoch ${LATEST_EP} (automated)"
+          git push origin HEAD:main

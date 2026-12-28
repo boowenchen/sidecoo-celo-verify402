@@ -48,8 +48,9 @@ On Celo Mainnet (Chain ID `42220`), `ERC-8004 Identity` had `27,833+` transactio
 
 | Component | Address / Identifier | Role & Status |
 |---|---|---|
-| **Verify402Registry.sol (v1)** | [`0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44`](https://celo.blockscout.com/address/0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44) | **Audit Epochs (permanent)**: Epoch 1 + Epoch 2+ roots stay here so historical proofs never break. Sourcify `exact_match` + Blockscout verified. |
-| **Verify402AttestationRegistry.sol (v1.1)** | [`0xca2ebb3777f34ffF44a1428e512C2c0DfC965a41`](https://celo.blockscout.com/address/0xca2ebb3777f34ffF44a1428e512C2c0DfC965a41) | **Agent Attestations**: deployed on Celo Mainnet (Sourcify `exact_match`, tx `0xc309cefd…d012`); fixes two issues reported by `@Zealynx` on the Celo Forum plus 3 fail-open lookup fixes. |
+| **Verify402Registry.sol (v1 · Celo)** | [`0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44`](https://celo.blockscout.com/address/0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44) | **Audit Epochs (permanent)**: Epoch 1 + Epoch 2+ roots stay here so historical proofs never break. Sourcify `exact_match` + Blockscout verified. Automated weekly CI publisher: `0x9fbC9E738D44eC2b735Dcafb0918673D4FfF9746` (minimal-privilege, revocable). |
+| **Verify402AttestationRegistry.sol (v1.1 · Celo)** | [`0xca2ebb3777f34ffF44a1428e512C2c0DfC965a41`](https://celo.blockscout.com/address/0xca2ebb3777f34ffF44a1428e512C2c0DfC965a41) | **Agent Attestations**: deployed on Celo Mainnet (Sourcify `exact_match`, tx `0xc309cefd…d012`); fixes two issues reported by `@Zealynx` on the Celo Forum plus 3 fail-open lookup fixes. |
+| **Verify402BaseEpochRegistry.sol (Base 8453)** | [`0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550`](https://basescan.org/address/0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550) | **Base Mainnet x402 Audit Epochs**: non-custodial Merkle audit registry anchoring CDP x402 discovery scans (`eip155:8453`), Sourcify verified, ABI-compatible with `Verify402EscrowGuard`. |
 | **Verify402EscrowGuard.sol** | `contracts/examples/Verify402EscrowGuard.sol` | **Reference Consumer**: verifies Epoch 2+ ABI-encoded Merkle leaves (`chainId`, `kind`, `targetHash`, `verdict`, `maxEpochAge`) on-chain before releasing escrow funds. |
 | **ERC-8004 Identity** | **`#10364`** on `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` | TX [`0x2cb63cde…52391ff`](https://celo.blockscout.com/tx/0x2cb63cde51a25ace8e23ebc138e4b808b5d7b54dfc1df4f7c417d00db52391ff) |
 | **Self Protocol Agent ID** | **`#332`** (`0xF4cbE6E06dd639628F9fc37bC135f02acF9D1273`) | Passport ZK proof, `olderThan: 18`, `ofac: [true,true,true]`, Block `85,890,709` |
@@ -100,12 +101,26 @@ Available read-only tools:
 - `verify402_verify_proof`
 - `verify402_ecosystem_report`
 
+### 5. Drop-In SDK & GitHub Action (Zero Dependencies)
+Install directly from GitHub:
+```bash
+npm install github:boowenchen/sidecoo-celo-verify402
+```
+Or gate x402 endpoints & ERC-8004 agent cards in any repository's CI:
+```yaml
+- uses: boowenchen/sidecoo-celo-verify402@main
+  with:
+    urls: https://agentguard-brief.onrender.com/market-brief
+    agent-cards: https://verify402.sidecoo.com/.well-known/agent.json
+    fail-on: BLOCK
+```
+
 ---
 
 ## Local Development & Tests
 
 ```bash
-# Run Foundry unit, v1 bug-repro, v1.1 security regression, EscrowGuard, and fuzz tests
+# Run Foundry unit, v1 bug-repro, v1.1 security regression, Base registry, EscrowGuard, and fuzz tests
 cd contracts
 forge test --no-match-path test/Verify402MainnetFork.t.sol -vv
 
@@ -113,14 +128,18 @@ forge test --no-match-path test/Verify402MainnetFork.t.sol -vv
 python scanner/build_epoch1.py --check
 python -m unittest -v scanner/test_epoch_builder.py
 
+# Test zero-dependency @sidecoo/verify402 SDK
+cd packages/verify402-sdk
+npm test
+
 # Typecheck & unit-test Cloudflare Worker MCP server
-cd mcp-worker
+cd ../../mcp-worker
 npm install
 npm run typecheck
 npm test
 ```
 
-Optional `VET402_API_KEY` adds a `lastDelivered` field to live x402 preflight JSON when an endpoint returns HTTP 402. Set the Worker secret with `wrangler secret put VET402_API_KEY`. Without the key the field is omitted. `lastDelivered` does not affect `verdict`. Each lookup sends vet402 the URL origin and path, the HTTP method that returned 402, and network `eip155:42220`, with the key in the `Authorization` header.
+Optional `VET402_API_KEY` adds a `lastDelivered` field to live x402 preflight JSON when an endpoint returns HTTP 402 (cached 10 min on Cloudflare Edge Cache to protect free-tier quota). Set the Worker secret with `wrangler secret put VET402_API_KEY`. Without the key the field is omitted. `lastDelivered` does not affect `verdict`. Each lookup sends vet402 the URL origin and path, the HTTP method that returned 402, and the declared CAIP-2 network (e.g. `eip155:42220` or `eip155:8453`), with the key in the `Authorization` header.
 
 ---
 

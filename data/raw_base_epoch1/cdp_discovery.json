@@ -1,0 +1,512 @@
+{
+  "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+  "network": "eip155:8453",
+  "reportedGlobalTotal": 58930,
+  "pagesFetched": 1,
+  "sampledCount": 50,
+  "uniqueHosts": 39,
+  "items": [
+    {
+      "resource": "https://console.ax1.vc/api/dashboard/q-verdict/resource",
+      "description": "Any agent can buy a Token Verdict over x402: AI grade, roast and live onchain metrics for any Base, Solana or Robinhood token. $0.02 in USDC, no account.\n\nCheck",
+      "basePayTos": [
+        "0x7284d41b5b852f2bd4c99bdf95043d84452d299c"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://keyring-agent.blockchhub.link/api/send-native",
+      "description": "Pay the send-native execution fee (native coin transfer)",
+      "basePayTos": [
+        "0x17cd53c04d707ef0dd615ef56c633f02915a7905"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://www.api-xpay.com/x402/quote",
+      "description": "Payment quote with amount, asset, and merchant wallet",
+      "basePayTos": [
+        "0x589a2314a2e05f45e40c4823da3ba58d421db3d8"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://keyring-agent.blockchhub.link/api/send-token",
+      "description": "Pay the send-token execution fee (ERC-20 transfer)",
+      "basePayTos": [
+        "0x17cd53c04d707ef0dd615ef56c633f02915a7905"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://x402.clashofcoins.com/shop/x402/buy",
+      "description": "Agentic checkout for Clash of Coins",
+      "basePayTos": [
+        "0x8b29dabd6fbb5a09dacbc7978eaed66a8540721d"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://ax1-new.vercel.app/api/dashboard/q-verdict/resource",
+      "description": "Any agent can buy a Token Verdict over x402: AI grade, roast and live onchain metrics for any Base, Solana or Robinhood token. $0.02 in USDC, no account.\n\nCheck",
+      "basePayTos": [
+        "0x7284d41b5b852f2bd4c99bdf95043d84452d299c"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://www.api-xpay.com/x402/ping",
+      "description": "Health check ping",
+      "basePayTos": [
+        "0x589a2314a2e05f45e40c4823da3ba58d421db3d8"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://www.api-xpay.com/x402/payment",
+      "description": "Payment receipt with transaction details",
+      "basePayTos": [
+        "0x589a2314a2e05f45e40c4823da3ba58d421db3d8"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.vapinetwork.ai/shim/lifi/chains",
+      "description": "Hosted by vAPI for LI.FI: Fetches the supported chains.",
+      "basePayTos": [
+        "0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.mrscraper.com/v1/cdp/web-search",
+      "description": "Search the web and return titles, URLs, descriptions, and sources. Errors are never charged: 400 invalid input, 502 search failed, 504 timed out.",
+      "basePayTos": [
+        "0x7697d53c3b8afa641794ac4cb56ed375798a0502"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.mrscraper.com/v1/cdp/scrape-html",
+      "description": "Retrieve the raw HTML of a page. Browser rendering is optional. Errors are never charged: 400 invalid input, 502 scrape failed, 504 timed out.",
+      "basePayTos": [
+        "0x7697d53c3b8afa641794ac4cb56ed375798a0502"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.mrscraper.com/v1/cdp/scrape-brand",
+      "description": "Extract a website's colors, typography, logos, and social links as JSON. Errors are never charged: 400 invalid input, 502 extraction failed, 504 timed out.",
+      "basePayTos": [
+        "0x7697d53c3b8afa641794ac4cb56ed375798a0502"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.exa.ai/search",
+      "description": "Exa's web search API returns ranked URLs and titles for a natural language query, with optional highlights or full text.",
+      "basePayTos": [
+        "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+        "0xb98ef29eb2be19ae646a8fc0248255b90a332dbc"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://x402.tbs-digital.com/weather/current",
+      "description": "Weather forecast by city name or coordinates: current temperature, feels-like, conditions, humidity, wind and gusts, pressure, UV, precipitation, plus 24-hour h",
+      "basePayTos": [
+        "0xd6fce15298fc9d60f867d9455d497177da9bfb0a"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://www.blockchainiq.co/api/x402/v1/brief",
+      "description": "Market brief in one parameter-free call: BTC, ETH, SOL and XRP on Blockchain IQ's own BIQ Price, with 24h, 7d and 30d moves and rank, scheduled macro and crypto",
+      "basePayTos": [
+        "0x617da9383fba67e86137bc4924b8b7e400fb7c9e"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://tariffmonkee.com/paid/ping",
+      "description": "Health and payment-path check. Returns server time and confirms the x402 payment settled. The cheapest endpoint in the catalog at $0.001, intended for testing a",
+      "basePayTos": [
+        "0x0fad15c9f4c38f439fd56c4d4e4bc8fc71c42767"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.402rates.com/v1/ping",
+      "description": "Paid GET /v1/ping with no query parameters or request body. Costs 0.001 USDC. Returns time, rail, mode and capabilities. HTTP payment options can include Base, ",
+      "basePayTos": [
+        "0xf567cfe0fdb87a1d6ca330e3f30f0d3da0f7cb98"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.bitrefill.com/x402/gift-cards/search",
+      "description": "Search 10,000+ gift card & voucher brands across 180+ countries by name and country. Pay in USDC via x402, no account.",
+      "basePayTos": [
+        "0x480cd46e6fade651a0437deadda53d5c8e7d846a"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://blockrun.ai/api/v1/chat/completions",
+      "description": "AI chat completions API - pay per request with USDC on Base",
+      "basePayTos": [
+        "0xe9030014f5dae217d0a152f02a043567b16c1abf"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://crypto.apitoll.cloud/v1/crypto/price",
+      "description": "Latest crypto token prices by ticker (BTC, ETH, SOL and most of the 1,000 largest coins), CoinGecko id (coingecko:<id>), or chain:address (base:0x…): current sp",
+      "basePayTos": [
+        "0x3da40a9ad36640a2c0f533bac368490095574664"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://x402.clashofcoins.com/x402/cheap-health",
+      "description": "Low-cost gateway health probe for real x402 settlement checks",
+      "basePayTos": [
+        "0x8b29dabd6fbb5a09dacbc7978eaed66a8540721d"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.exa.ai/contents",
+      "description": "Exa Contents extracts clean text from web pages by URL or document ID. It can also return highlights and summaries for each page.",
+      "basePayTos": [
+        "0x6d6e695b09861467c7d462f5aaf31cf3540b9192",
+        "0xb98ef29eb2be19ae646a8fc0248255b90a332dbc"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.agents-trust.com/recommend",
+      "description": "API recommendation and x402 discovery for your task. Required query: need. Which API should I call? Recommends which x402 API to use for any task, with evidence",
+      "basePayTos": [
+        "0x96368628b679a459fe69815bacca5cb0232ac397"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+      "description": "Search onchain DEX pools and token, by contract address, name, or token symbol.",
+      "basePayTos": [
+        "0x110cdbba7fe6434ec4ce3464cc523942ad6fb784"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.kadec0.xyz/v1/token-price",
+      "description": "Crypto token price and market data. Returns the live price of one or many tokens by coin id or ticker symbol, in USD, with market cap, 24-hour volume, and 24-ho",
+      "basePayTos": [
+        "0x4df66b6c140778fe0717880a7c6dde5ea53acdea"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://proxy.aproxpay.com/v1/session",
+      "description": "HTTPS CONNECT proxy pass for Playwright, browser-use & WebSockets: sticky residential exit IP for 30 min + 15MB. Returns HTTPS forward-proxy credentials (scheme",
+      "basePayTos": [
+        "0xce48d4c2914c9e22a920883622cc04b1f6a5856c"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://x402.telnyx.com/v1/chat/completions/_t/deepseek-v4.1-flash",
+      "description": "Chat completions via Telnyx Inference (deepseek-ai/DeepSeek-V4.1-Flash-1017). OpenAI-compatible. Up to $0.013389 USDC per call, quoted to your request (input + ",
+      "basePayTos": [
+        "0x19a78b27a28ed93c3c914878bde7f2f843afaea8"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://stableupload.dev/api/upload",
+      "description": "Buy an upload slot. Agent uploads file via returned URL.",
+      "basePayTos": [
+        "0x06dff3c8380b5d1799874ada903fc3422882fd6f"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://glim.sh/api/v1/twitter/search",
+      "description": "Search tweets with advanced operators (recommended). Body param is `query` (not q), e.g. {\"query\":\"from:elonmusk AI min_faves:100\"}",
+      "basePayTos": [
+        "0xc751344ee09b5159160173f77d4a1169bcd386a1"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.stablecoingateways.com/v1/fx/rates",
+      "description": "ECB euro reference rates: currency exchange rates (euro foreign exchange reference rates) from the European Central Bank for 29 currencies plus EUR (USD, GBP, J",
+      "basePayTos": [
+        "0x39bf4378b74f9e19c5113b00b01f57d94537bad1"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+      "description": "Apify is the largest and most trusted marketplace of tools for web scraping, crawling, data extraction, and automation. Use these tools, called Actors, to extra",
+      "basePayTos": [
+        "0x4aabe17c239ef71c3a26ba7c2b3e0aebbfc1df26"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.gondola-ai.com/v1/chat/completions",
+      "description": "OpenAI-compatible chat completions across the Venice AI model catalog. Pay per request in USDC on Base via x402, with no account and no API key. Overpayment is ",
+      "basePayTos": [
+        "0x8180a3cb090815d50de7d786fa98f4a908e70cd0"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.vapinetwork.ai/shim/lifi/quote",
+      "description": "Hosted by vAPI for LI.FI: Builds a transfer quote for the originating wallet.",
+      "basePayTos": [
+        "0x29a57013bbf3fdbe2ccd6d3612fd45fd7ef27984"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.anchor-x402.com/v1/price/token",
+      "description": "USD token price (POST wrapper, body: {symbol} or {chain, contract}) — $0.001 USDC",
+      "basePayTos": [
+        "0x127462e296fac1a7f5cf33ba57bb2f0fff5cd0b6"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://stableenrich.dev/api/fullenrich/people-search",
+      "description": "FullEnrich People Search — filter by company domain/name/LinkedIn URL, seniority, title, location, skills, and 20+ FullEnrich filters. Default lean roster: comp",
+      "basePayTos": [
+        "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.clawfetch.ai/fetch",
+      "description": "Web page to markdown: scrape any URL and return clean, LLM-ready markdown text (URL to markdown web scraper and page reader). Strips boilerplate, ads, and navig",
+      "basePayTos": [
+        "0xc2afb91833f4de19542a025872c6085cc29185eb"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://glyphcall.com/weather/forecast",
+      "description": "Weather forecast by city name or coordinates, all in one call: current temperature, feels-like, conditions, rain chance, wind, humidity and UV, hourly up to 48 ",
+      "basePayTos": [
+        "0x6293ded2684f1a76e26becef87c137d691fbf800"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://gas.apitoll.cloud/v1/base/gas",
+      "description": "Base gas oracle / gas price API for AI agents and bots — get the gas price for a transaction on Base in one x402 call. Real-time slow/standard/fast EIP-1559 fee",
+      "basePayTos": [
+        "0xcc69d619e6053f88a4845066518f465bd06fc96c"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.agentsearchhq.com/x402/v1/news",
+      "description": "News search: latest news, breaking news articles and headlines for any topic, company or event as clean JSON (headline, URL, snippet, source domain, publish dat",
+      "basePayTos": [
+        "0xc49b157887e51c21cb655f39cf65d6a4c2a4c337"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://mimirapi.com/v1/ping",
+      "description": "Paid liveness probe for the MimirAPI counter. Returns pong, the SKU id, and a server timestamp. One tenth of a cent buys a complete challenge, sign, settle, ser",
+      "basePayTos": [
+        "0x40e5a6647803c2dd686049dcdc5f9c34817d7a7f"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.kadec0.xyz/v1/domain-info",
+      "description": "Domain WHOIS and DNS lookup. Registrar, creation and expiry dates, nameservers, and full DNS records (A, AAAA, MX, NS, TXT, CNAME) for a domain.",
+      "basePayTos": [
+        "0x4df66b6c140778fe0717880a7c6dde5ea53acdea"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.vapinetwork.ai/native/evm/encode-call",
+      "description": "Build the calldata for one contract function from its ABI or a human-readable signature and JSON arguments. Integers may be decimal strings.",
+      "basePayTos": [
+        "0x6b7b3cb62a2d7d232bf5e0d030676bfb4f9ba4e5"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://laso.finance/auth",
+      "description": "Get a Firebase ID token for authenticating with the callable APIs",
+      "basePayTos": [
+        "0x3291e96b3bff7ed56e3ca8364273c5b4654b2b37"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://api.agentsearchhq.com/x402/v1/search",
+      "description": "Web search: live web search API and SERP API for AI agents. Search the web and get ranked results as clean JSON (title, URL, snippet, score, domain, publish dat",
+      "basePayTos": [
+        "0xc49b157887e51c21cb655f39cf65d6a4c2a4c337"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://wallet-services-poc-clean-mainnet.3hz-services.workers.dev/fx-rate",
+      "description": "Daily reference foreign-exchange rate for any supported fiat currency pair using Frankfurter/ECB reference data. Query base and quote ISO 4217 codes. For conver",
+      "basePayTos": [
+        "0xeb0f642c1b71ec3b3594303de1d09ea2532b0f5e"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://web.cyberwarex.com/fetch",
+      "description": "Read any live web page as clean markdown, text or HTML, rendered in our own headless browser so JavaScript apps come out full, not blank. You get the page conte",
+      "basePayTos": [
+        "0x058d0cc5cc97e61e8a9f38d6d6365bce525921b2"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://news.apitoll.cloud/v1/cointelegraph/news",
+      "description": "Latest crypto news and breaking headlines, real-time from Cointelegraph. Search any topic (bitcoin, ethereum, DeFi, regulation, market sentiment) or pull the li",
+      "basePayTos": [
+        "0xcc69d619e6053f88a4845066518f465bd06fc96c"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://x402.klimalabs.com/api/catalog",
+      "description": "Entry point to the x402 Carbon Retirement API on Base. Returns every endpoint you need plus a live snapshot of the top 3 carbon classes and marketplace listings",
+      "basePayTos": [
+        "0xf624f9fe1d3165c5ca32c7fbdbf82f4a5b1d2d0e"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://ontarioprotocol.com/api/x402/base/gas",
+      "description": "Base gas price: base fee, priority fee p25/p50/p90 over the last 20 blocks, ready-to-sign maxFeePerGas and maxPriorityFeePerGas for slow, normal and fast inclus",
+      "basePayTos": [
+        "0xa2d72abf2c5e939fddca4156b74de482e03ca3ec"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    },
+    {
+      "resource": "https://kushbitx.com/api/agentproof-quick-check",
+      "description": "Fast pre-payment sanity check for agents on Base: confirms the RPC reports Base mainnet (chain ID 8453) and that the official USDC contract has deployed code. N",
+      "basePayTos": [
+        "0x0d68028d06af13379c872fee032568b4be712f22"
+      ],
+      "assets": [
+        "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+      ]
+    }
+  ]
+}

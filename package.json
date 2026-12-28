@@ -1,0 +1,31 @@
+{
+  "name": "@sidecoo/verify402",
+  "version": "0.1.0",
+  "description": "Zero-dependency x402 & ERC-8004 pre-payment verification SDK, CLI, and GitHub Action for Celo, Base, and multi-chain AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./packages/verify402-sdk/src/index.mjs",
+  "types": "./packages/verify402-sdk/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./packages/verify402-sdk/src/index.d.ts",
+      "import": "./packages/verify402-sdk/src/index.mjs"
+    }
+  },
+  "bin": {
+    "verify402": "./packages/verify402-sdk/bin/cli.mjs"
+  },
+  "files": [
+    "packages/verify402-sdk/",
+    "action/",
+    "action.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test packages/verify402-sdk/test/sdk.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

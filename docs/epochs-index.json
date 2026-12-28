@@ -1,0 +1,22 @@
+{
+  "updatedAtUtc": "2026-12-28T09:03:44.922645+00:00",
+  "epochs": [
+    {
+      "chain": "base",
+      "chainId": 8453,
+      "epoch": 1,
+      "generatedAtUtc": "2026-12-28T09:03:21.681305+00:00",
+      "merkleRoot": "0x815056b48d41c0b3364d732947b0cf51adc1281d2deed6cb451672f268556400",
+      "totalAudited": 50,
+      "issuesFound": 15,
+      "verdicts": {
+        "ALLOW": 35,
+        "WARN": 11,
+        "BLOCK": 4
+      },
+      "txHash": "0x1a185c24a667afd6748b8aa9191b889944522a5255ba23affe02c7cae9541deb",
+      "blockNumber": 76291226,
+      "vet402Delivered": 5
+    }
+  ]
+}

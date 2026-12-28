@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": "verify402.epoch.v2",
+  "chain": "base",
+  "chainId": 8453,
+  "network": "eip155:8453",
+  "registry": "0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550",
+  "epoch": 1,
+  "generatedAtUtc": "2026-12-28T09:03:21.681305+00:00",
+  "merkleRoot": "0x815056b48d41c0b3364d732947b0cf51adc1281d2deed6cb451672f268556400",
+  "summary": {
+    "totalAudited": 50,
+    "x402Endpoints": 50,
+    "erc8004Agents": 0,
+    "uniqueX402Hosts": 39,
+    "uniqueX402PayTos": 35,
+    "reportedCdpDiscoveryTotal": 58930,
+    "issuesFound": 15,
+    "verdicts": {
+      "ALLOW": 35,
+      "WARN": 11,
+      "BLOCK": 4
+    },
+    "headerThresholds": {
+      "warnBytes": 8192,
+      "blockBytes": 16384
+    },
+    "x402Highlights": {
+      "bazaarOutputExampleCount": 40,
+      "legacyOutputSchemaCount": 0,
+      "missingOutputDeclaration": 6,
+      "headerOverflowGt16KB": 0,
+      "largeHeader8KBto16KB": 5,
+      "payToMismatch": 0,
+      "emptyOrNonJson200": 0,
+      "unreachable": 4
+    }
+  },
+  "entries": [
+    {
+      "digest": "0xbea9507aac71ac369b03838b3352aa774fecc13ab77fe60079c90357ffd1ffe1",
+      "targetHash": "0x4b6d58685d11cc630c890b75e44400853ec8ce9ff399bf3b14f33a1702c1057e",
+      "evidenceHash": "0x72c3d4176219d117ddf1ab52c4fa2adfa05fa602cf786c0098a53f31870c6b51",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://agi.apify.com/protocols/x402/prepaid-tokens",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 4432,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xe18e46d447e7e0143084c140737e43b731b178b707738cb61f01923e89ad8722",
+        "0x8110cc077d9ac96268be2c3d40c6c7e561f12cae8c0999e2a5b1a15312d33232",
+        "0x3071f955b0342447b4c8ac1a042b2288aab9dd1cdcc8da8bf356fa27ee364db1",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x768e0e50da1b5abb7c823c158cf636bdfe30d4dc9054285a591c0f9f64dd97c3",
+      "targetHash": "0x53fcc3f9d88f11adf79ab86f944fa8c1447f115a8f7483cff9852bc600d2b707",
+      "evidenceHash": "0xcf9b2f40f1a55f4d432e6170217a4062c0105a29c8d0f667b29859b3c187d9af",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.402rates.com/v1/ping",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 8588,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 256,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0xeede91c6352a02da0cb5e147e84896b8fe88f147e592d0a83ceacbe782eee7cf",
+        "0x8110cc077d9ac96268be2c3d40c6c7e561f12cae8c0999e2a5b1a15312d33232",
+        "0x3071f955b0342447b4c8ac1a042b2288aab9dd1cdcc8da8bf356fa27ee364db1",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x19155c14402d76897c91e91ab760f2de0d48b036aed9963c4fc0a8022cc5e86e",
+      "targetHash": "0xac8dc7e6566a227f236fd4b31e5c5e0ca97579d41fe49d8cef461ff856a9a473",
+      "evidenceHash": "0xc50e63f30afc07d6578f975d04442c403257007ca41fb647bf2d9a7d125951c2",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.agents-trust.com/recommend",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 6180,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xc0a278263d78eb4ceb66b133ef7ff144f22f46dcc6bcdc9443e57f03679cf70f",
+        "0x0218aaa12284f1f6396aa11435e936c1b20cc4917e7d09f63a7670e1ebcbcd7a",
+        "0x3071f955b0342447b4c8ac1a042b2288aab9dd1cdcc8da8bf356fa27ee364db1",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xe0ce038a46d1deb09d59fdb2aab6c2baee65fc1efca57ec7868a73a02809d198",
+      "targetHash": "0x706a98e224e6a186f0485a55e6477ce330358831ce2551370a29d9c6db59af13",
+      "evidenceHash": "0x5477178c62375690f0e05022339fbd940286805ec65547bcf08b892a7888f6d0",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.agentsearchhq.com/x402/v1/news",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 6084,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x9a34c0f68d314afe4ba5f22d5ba09f8a609459e5ea38f1d120d6536c77b01a5b",
+        "0x0218aaa12284f1f6396aa11435e936c1b20cc4917e7d09f63a7670e1ebcbcd7a",
+        "0x3071f955b0342447b4c8ac1a042b2288aab9dd1cdcc8da8bf356fa27ee364db1",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xc165ad06b8ce46c45199dab308b2fd44af39844295a1c847e2e5ed830ac29b5d",
+      "targetHash": "0x10eb034864554b6d6ffc1abd3b86b71a83512898840c9773ac9fa8d422fb33fc",
+      "evidenceHash": "0x0fb9a31d64778532de7246cca7d743a42841541a86ec7b28a3b87315adc49262",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.agentsearchhq.com/x402/v1/search",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 5008,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x0b5c4133f7d81f00d2d6cdc59780949a9d906409a1f7cc3d7179fff4012608ae",
+        "0x7b697f29b2ac31d946d085b524c86ed7a0cc0225ec71afe6bb5a20870c4b74d6",
+        "0x944d7105eeed190a7aa7092c5f02f43e7874ce1ac895d929a3995393f5f1acca",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xda125b794dc4a1a61e65b945305011915e28b015eb7a33bb68cc158249d76ede",
+      "targetHash": "0xe97526dca325f94b22be9d6d685fee3bb46824380086fe4cb2ee06140685c081",
+      "evidenceHash": "0x374c0758ed5731bde82eb9ae7d1115d9ff5f9d8fe5dc5e4ee9c2d8def06ccc1f",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.anchor-x402.com/v1/price/token",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 3100,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0x2933f2d83cc8d3b266523164c919665df915e2b5bb0e2bfabcbe58f1e65ab84a",
+        "0x7b697f29b2ac31d946d085b524c86ed7a0cc0225ec71afe6bb5a20870c4b74d6",
+        "0x944d7105eeed190a7aa7092c5f02f43e7874ce1ac895d929a3995393f5f1acca",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x0e326de489185d9af8fdfe43ed30cbb244a30c245d42d2d07a254050972500cc",
+      "targetHash": "0xc0d5b53761657d5c9f7f962fdb0438668e7c8ccd0d9da2dae9059109d060fdd8",
+      "evidenceHash": "0x11900737367cec1385e72d16a5bf165dc82ae53351a5c9fcd55e1cb78a3e1438",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.bitrefill.com/x402/gift-cards/search",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 5932,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x258a9c698a0d4809837986761082ffb509f7af1c9748e92041788d88846b34a7",
+        "0x1311ab49223759972a734c883dccca39befcde474e3a5599e10e9b4265ad3409",
+        "0x944d7105eeed190a7aa7092c5f02f43e7874ce1ac895d929a3995393f5f1acca",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xec8b8dd9e2b41f5f2368f325492e006dcbc10c1f67ad8519f50eacb2b96def50",
+      "targetHash": "0x6737b73191e0d2bd079c92dc8d64b70acdae63dadfc5ff9e686012327e2d3936",
+      "evidenceHash": "0xcb9f162d8810e9bee4632d77c0e7478ad17c336117b524674e9ac3f491ce3b1b",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.clawfetch.ai/fetch",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2596,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x37ce46e207ba03c102d0de105137527fdcc505b06d0a39ea647d2422a1e98b3e",
+        "0x1311ab49223759972a734c883dccca39befcde474e3a5599e10e9b4265ad3409",
+        "0x944d7105eeed190a7aa7092c5f02f43e7874ce1ac895d929a3995393f5f1acca",
+        "0x50aeb366108c02f0a76f456424d2ffbf77fc87667796a0c810b39a4528fbd62c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xd97518e89cdcf879ff1058862dbfe34e1bdb47bb0ebbd7e1fe81261574a871c8",
+      "targetHash": "0xbaa270e94e282ef0c39037946ba94c285ae43226fffbe55fe8bec525e062686f",
+      "evidenceHash": "0x5eefd3adbcf08c5a718178e85f9f58ccfe7e350b61e4dfd8142546e334613cef",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.exa.ai/contents",
+        "httpStatus": 404,
+        "outcome": "http_404",
+        "headerBytes": 0,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 0,
+        "payToMismatch": false,
+        "riskFlags": 64,
+        "verdict": 3,
+        "verdictName": "BLOCK"
+      },
+      "proof": [
+        "0x0f1e3ecd5240b56476ff876c246b024baa896247c8ad35f8f85d09da951c4040",
+        "0xa3ca0b936defaadc431b800750c2e14b4182d77657b7ff00041f043a78d2505f",
+        "0xf384aa708537e200a336d706f5a572a396ed7cfd8e6b305d9c5c45c046c5db65",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xae6605fcfc9d41d851c942f363af658d79f0d872cbec53bcb5de4d7ecd9fef6e",
+      "targetHash": "0xc26d25dd2b35722ec9c21620ecfdf211f0a60d869ff1f18eea0591ac1348c138",
+      "evidenceHash": "0x935da9ba24af8fc206457a0b98742a6ce1996b5aba069a0907f6b8a977fb3d8b",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.exa.ai/search",
+        "httpStatus": 404,
+        "outcome": "http_404",
+        "headerBytes": 0,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 0,
+        "payToMismatch": false,
+        "riskFlags": 64,
+        "verdict": 3,
+        "verdictName": "BLOCK"
+      },
+      "proof": [
+        "0xacab9c0dc1f35d7534e87def0a967ecfacfbb6a106b8c7c1ff5f2e345fe9d6f2",
+        "0xa3ca0b936defaadc431b800750c2e14b4182d77657b7ff00041f043a78d2505f",
+        "0xf384aa708537e200a336d706f5a572a396ed7cfd8e6b305d9c5c45c046c5db65",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xd0cb167c2ce7249c02521878a08acffaa38e920fbfe002dcc295f2ec70484deb",
+      "targetHash": "0x9a80cb239c8f9d8c8379f2997a73e32b87099e801926bd025dfff1349a1bc67c",
+      "evidenceHash": "0xe58db830155cadeab30d165d606692fed42c9fe5bac6baee3625d7100cf37df0",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.gondola-ai.com/v1/chat/completions",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 3496,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 120,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x69b5baf530a333c0ff297bfc5d2f07a373ab6ab04127a9f4b6218b7dced89a85",
+        "0x0d8177edc64580304c45bbb51b265eb2894155929e4b6256dc55901b12bf0009",
+        "0xf384aa708537e200a336d706f5a572a396ed7cfd8e6b305d9c5c45c046c5db65",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xeeafc4d3950bf9b456ae7fdab8254911df3d78f4d994160ae34785171b6e2e8c",
+      "targetHash": "0xbe4be9485c6542786707638bac9f8e0c527cafc21b4a6a3ad2ac4cc64e368f38",
+      "evidenceHash": "0x4706e587e07c4effdc97d442e1876c6f8581d5ac88e677443fcb9e92321c8e9a",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.kadec0.xyz/v1/domain-info",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 1920,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xbc7c888e2a9b75b4c822c1fadfdf44fefa4b1e5aadb957eca5e14ddeb6b7f055",
+        "0x0d8177edc64580304c45bbb51b265eb2894155929e4b6256dc55901b12bf0009",
+        "0xf384aa708537e200a336d706f5a572a396ed7cfd8e6b305d9c5c45c046c5db65",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xb41b974f0b51fb6889f7daf798531035f1649d0164a9f21a6dc9ea97b87da4fb",
+      "targetHash": "0x371e027128bf0d3dbb552927336ca3eb2f584219a2ddf0afd2f2141ba53133d6",
+      "evidenceHash": "0xa8560c5b31f7520ce067cbe48e4b29e0b80673d5ae314edd83f499a94593bcd9",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.kadec0.xyz/v1/token-price",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2584,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xbfe83b1263087e713ee680e10146203b25438de6bdeb0a339dff13f047ebf7fd",
+        "0x3e0ef50c0b135f936510841ba9e0b9f0cbd6ed091ea5c90c6d33cb9c3c5e1cb0",
+        "0xd232f3c70b0f5b6f538e952e9ed6f79ff922fc188beea2b0bc392914bab8855b",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x5d467dc43da446c94df077bfc3d0ffffb0c66aa97701478dd97db40a366924a7",
+      "targetHash": "0x98ea4fb94dfe7a8c04381666e2ec1005c71ace0c993ac040c0d54e9473ad96fe",
+      "evidenceHash": "0x8b92c0860ff8d1bcad59ba93b9a24f7b107355fdea12ac1b8c94c58cc584b2ba",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.mrscraper.com/v1/cdp/scrape-brand",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 4964,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 420,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x6745e153b64447c4f708fba9a06099141d668bca2a62867d653020a38bc382c4",
+        "0x3e0ef50c0b135f936510841ba9e0b9f0cbd6ed091ea5c90c6d33cb9c3c5e1cb0",
+        "0xd232f3c70b0f5b6f538e952e9ed6f79ff922fc188beea2b0bc392914bab8855b",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x061de5728ec42fc76cdcc156408ecf93e0f9537fadaa7bcd59dbaa24dbb2e469",
+      "targetHash": "0xefdc6b6e4fb2e1f666f638c238c6aacaa5285788dc68480edcf5c8088156f50a",
+      "evidenceHash": "0x94c391eda43875afd3a2475852b8f9b56054f9974fb5b974fef38fd92c098b10",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.mrscraper.com/v1/cdp/scrape-html",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 6524,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 420,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x8977268aa4a2aca984d03909cbbaf8f6ee5c29e8826b4aca18bd4bb034272d21",
+        "0x9f37b8f90fdee4cf789dec8112e3e9cb9f83738c26b050187742292040e644bf",
+        "0xd232f3c70b0f5b6f538e952e9ed6f79ff922fc188beea2b0bc392914bab8855b",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x9a1ff642cb147869e3743e076f958294a1d2b79ee39baea3ec2f415231cc21a9",
+      "targetHash": "0x02bab0f3282c4c31d68cc3e42adf0fbe78cf50e57eebda96d31f1a74794df88b",
+      "evidenceHash": "0xfee763635208a9ed3af25b9832af63ef0bac6daaebd37ca5a5e0fc34da94be3b",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.mrscraper.com/v1/cdp/web-search",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 5088,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 420,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xb86db50d1401e0e5982d694174f80feb53dfa14f391b50fae916fdaa5d3c0ad2",
+        "0x9f37b8f90fdee4cf789dec8112e3e9cb9f83738c26b050187742292040e644bf",
+        "0xd232f3c70b0f5b6f538e952e9ed6f79ff922fc188beea2b0bc392914bab8855b",
+        "0x55161becaf13b84ea8864fe691ca9d3e088ac8ec3030ef0df097d412c0f6828c",
+        "0xdfcfb07b01a63446c3590d2aaffab2d75dd97bead224b6643885761ca230a77d",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xcaf2af34617d76d03f5548277381377d1e24fcecb282476fbd2ca94623cf72bc",
+      "targetHash": "0x42d30c585db90736fd82a01ea16855e014a83564710662205bcc6fdee1c330f1",
+      "evidenceHash": "0xf0a3de13a0711e6c80b299014c4fd28133c6eacd0ae5ce34e7890f555ee5a9c4",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.stablecoingateways.com/v1/fx/rates",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 4524,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 600,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x5745d6bd8f8a79c1eb3da60b8dce6ed6146f53e16ee017f5e15ee4206f4d43a5",
+        "0xd61a1217df8ac79208137ae234a55f6e2f812003c3859b4e69992532f1661e6c",
+        "0x982487a5a63d02f01adb8c16045998736ee081b15d0bec672aafede5e8f854b8",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xefb07a3e108043e202e39f50226bf4b79a7bbce3e2a56c136f01856cc164ef5f",
+      "targetHash": "0x05cd5aedb2ff8da86da2a3cc0f2327bf30641206e0e59fa4a96a1ded174fac6f",
+      "evidenceHash": "0x2460106e3b748a1edc319a18e4531eaf3ac6962b703f27ca470e6cb398000e81",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.vapinetwork.ai/native/evm/encode-call",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 3432,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 120,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0xe63dcf44bb07ee2c594103ac2b4d365d57d25a46276cb909d3ca3471b65982c8",
+        "0xd61a1217df8ac79208137ae234a55f6e2f812003c3859b4e69992532f1661e6c",
+        "0x982487a5a63d02f01adb8c16045998736ee081b15d0bec672aafede5e8f854b8",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xb1168110685966bf773b9dfba8de3f0eab02485e8a41c5caabc97a8ca40f0847",
+      "targetHash": "0xbee504711bb1944b55896291bcae005c82c4a17eb482dc4deb44e098552ee4d3",
+      "evidenceHash": "0xfe31fb7fd447baa8101e93c7091a6f4e5eb379d4cb62afa686a09c0132b9acb0",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.vapinetwork.ai/shim/lifi/chains",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2896,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 120,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0xa988ab8c294097118e53538e8ea36923ad259f0d365b2241593febe60d979a07",
+        "0xbeb19806bb19c76db83b16a6970ca1d033dbf3b858ba109c4a8d86c005a20043",
+        "0x982487a5a63d02f01adb8c16045998736ee081b15d0bec672aafede5e8f854b8",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x0391008c43289025d52af62d8f4d1b42c26c2da4129743c7e3705b9e86310d6c",
+      "targetHash": "0x55062644f9c6a6b41a07033ef0a09af8b0c15ed4b9cd666004062cb3f7d78ec0",
+      "evidenceHash": "0xa3cc9b8b9171c5b1100f8053e74c338fbc7f06ecc97ad086e8a4c9db873c4b8f",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://api.vapinetwork.ai/shim/lifi/quote",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 7004,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 120,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0xf2db7446f0f19923ebe197b6541f1cbc10b6e5cae9f4e055e4f00657f33f5438",
+        "0xbeb19806bb19c76db83b16a6970ca1d033dbf3b858ba109c4a8d86c005a20043",
+        "0x982487a5a63d02f01adb8c16045998736ee081b15d0bec672aafede5e8f854b8",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x23600ac3735a96835e16091e34bdbd28436a47bf67a86fcf68b4bc668871f5a7",
+      "targetHash": "0x47ad50c45c196b0175d0567949536326ee4f2f20227dd1c31fb49726c4d34f6a",
+      "evidenceHash": "0x23250c95448c93d8df3f4d3e00224fd91ae14fecbfde9dbc1746ca9c372256b0",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://ax1-new.vercel.app/api/dashboard/q-verdict/resource",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 9940,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 256,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0x45709536136477242ccdc3d22a078584095cce290cea3fd999525d86da089d2e",
+        "0x9514266fdceb4503975a438dea63ab10414548c7b450a9803bfc8333221663de",
+        "0x1d0256e1a7f6b0b835afdeb3b9219bcdbb22e0e3c87639ebb026e0c5d219663a",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x8acc4db86e92c11b634f2c47dbfc707e39ba5a5a2818fef415f59962620897b9",
+      "targetHash": "0x38c930a6b2cf74367c29689b0b341c72b4e27891bf7090ff5b6e8de6be7f0403",
+      "evidenceHash": "0xd9a9494aa677c98a885ecc60267a8947b0982b5c9b936ea8b63da3480f8f8976",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://blockrun.ai/api/v1/chat/completions",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2392,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xfba2b9f107c22e0668f76eb64cb4169622428fcb3eadec3098daefdd69b57a11",
+        "0x9514266fdceb4503975a438dea63ab10414548c7b450a9803bfc8333221663de",
+        "0x1d0256e1a7f6b0b835afdeb3b9219bcdbb22e0e3c87639ebb026e0c5d219663a",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x4ae0e72e8531a502b47dc19e61eadacd955bcf85834d4961646dcf6e2f5a00b5",
+      "targetHash": "0x9df0112da9d0f5c4743dc673557811457dd94eb50766951f7ba89ed84c79de3a",
+      "evidenceHash": "0x37fa949a47c7774cdf6b7d529a667b72dec415fb5d5a04bce11eb1d1c3948b11",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://console.ax1.vc/api/dashboard/q-verdict/resource",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 9912,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 256,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0xa50f6d517c8b9de5fb11703e6ae97b1bb2fc63faf17dc6e2d5c8e711c50126b5",
+        "0x51243b9e48218ccd69caed1d4b5f7b288bcf6344aa5533ee913e8a1d2a63bd03",
+        "0x1d0256e1a7f6b0b835afdeb3b9219bcdbb22e0e3c87639ebb026e0c5d219663a",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x41a3bfc395c849763660b5c70df12d7788e73435c6fba4f4975a0aef75b017c7",
+      "targetHash": "0x8aee63860349a48476f9312f1642a611fa4decc5c3f7da7d983d938f673e2cc7",
+      "evidenceHash": "0x683d6708bd8d2df8e06eed25306afde51c25e10174cb58977c36c7d300174c29",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://crypto.apitoll.cloud/v1/crypto/price",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 6400,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x7b8114862b0fca8d40d191b53eebc0a3eb335614c5c1f23b917e641c937e055f",
+        "0x51243b9e48218ccd69caed1d4b5f7b288bcf6344aa5533ee913e8a1d2a63bd03",
+        "0x1d0256e1a7f6b0b835afdeb3b9219bcdbb22e0e3c87639ebb026e0c5d219663a",
+        "0x8c1f4cadd3168140f0084f4136195985c9012ec6cb180076e6192bb41cadad5f",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x3d8ccba13deef6c7565be360f9c88cdc2ea4c55f31eec9e2384618b44fab29e8",
+      "targetHash": "0x23b927ec83e60a1cc229604432783e3c79af778ce961ed36dbb1a722bd53f2bc",
+      "evidenceHash": "0x10ae62c4fa17fefc9885aefa60e19d9b725bb8624c489c1ad7bd3007bfd830aa",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://gas.apitoll.cloud/v1/base/gas",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 7784,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x23a474fefd82cf23982927dc0682bdcc108a5239b9869cd1e03d7e699ac86c9f",
+        "0xf11f281e442e2676e06fa04518525162c1df9ecc74d132839c91959ac271d2c4",
+        "0xea8d6a90d5a236fd69ed00c5dd2a9f6e60a88f566d742a464593e9a445f5ebbc",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x0ba2fbcce5a446ae135a9e0d60aec6e219dd6278c6d1384a6144ea319b30b740",
+      "targetHash": "0x379b62c60e628d6f302c17e8c339a17155b98f44f90701e3197de3ae2968c46b",
+      "evidenceHash": "0x42415139e39dec2c293fb04b6e6cbcdad65a6ee94581d6fb6fff751e7189e87c",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://glim.sh/api/v1/twitter/search",
+        "httpStatus": 404,
+        "outcome": "http_404",
+        "headerBytes": 0,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 0,
+        "payToMismatch": false,
+        "riskFlags": 64,
+        "verdict": 3,
+        "verdictName": "BLOCK"
+      },
+      "proof": [
+        "0x0b2c7e3c536794b3bfef02663df1bce487da9f207e230e9bf672beecbdfdf9f4",
+        "0xf11f281e442e2676e06fa04518525162c1df9ecc74d132839c91959ac271d2c4",
+        "0xea8d6a90d5a236fd69ed00c5dd2a9f6e60a88f566d742a464593e9a445f5ebbc",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x2833cb034b048c0ecc8dbb7812afeae1bcf42c5d64d9c6664dfef18aed539644",
+      "targetHash": "0xcfb9e5c8f5d7d291e691716a74503b530fecc39b37d4c616296bb7c42796e516",
+      "evidenceHash": "0x213c73ef0c1e8896205f49c49219bc600401db995a8f5ea4fe8687c379746302",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://glyphcall.com/weather/forecast",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 7596,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x9fd132269e73ed88baa949e956864068a68db33b6a411a4a1bab12a1bc041070",
+        "0x526d733dcb395d3adde4484c500ccfd0d3c055dd3ae3349d76406645f2bb27fa",
+        "0xea8d6a90d5a236fd69ed00c5dd2a9f6e60a88f566d742a464593e9a445f5ebbc",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xa0d8d2067c4e1ade5849911a6eba28d04610e051a288e1c227471120213f6f52",
+      "targetHash": "0x5d3e9830b9bb16ebd74dc6425c7658f17e6fc4a3054a0c69e4be4b9601d8e81d",
+      "evidenceHash": "0x8584720eecf12ce97b169aec0ad4d298b8b726fbe163efd43610cb817855bc13",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://keyring-agent.blockchhub.link/api/send-native",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 1760,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 3600,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x2d40f90c455f689090b507fc5bf9fd16c69c7eb75ffe25a72e22864f1fc61786",
+        "0x526d733dcb395d3adde4484c500ccfd0d3c055dd3ae3349d76406645f2bb27fa",
+        "0xea8d6a90d5a236fd69ed00c5dd2a9f6e60a88f566d742a464593e9a445f5ebbc",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x3afaeb8c59ac11007c0cd10127199283aeb5df635508798f146913c2124c37f1",
+      "targetHash": "0x4d03b38edee1133f82be6fedfebdc4771aaa6b0b3fa18aed3f03a955d14af67f",
+      "evidenceHash": "0x3983559ba74bc680ff26a6a6997dbdcdf986c7adec867767ce0f57888346fed4",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://keyring-agent.blockchhub.link/api/send-token",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 1748,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 3600,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x2573cddece6796e0ad339c8bafd06ff1227a853a685c7900e161a79cb2cc639f",
+        "0xb67acdbd9598ae537b751c7198e45e2ec87f1ee0d9a8dc60a9baa39c7abfc6a3",
+        "0xd85a09dd870bfaf36fc186334d04a004d31417b04f4f6d96576f4f482f9e7119",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x54458abdea3e29a0af53978c9bedd3e1587d54aaefe5b789e0a441a6fb46006e",
+      "targetHash": "0xa51874891cbb54dfd79158e333b3767c6565ecbfa21871db83f9bf581755faaa",
+      "evidenceHash": "0xf157af08fd33f1c33e5342a651b0c787bb84fcdccc99fb8af3d992f3ab282dbb",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://kushbitx.com/api/agentproof-quick-check",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 3892,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x89eb40dc8cc5b11fb445727d4e24a8621d542f4e11eabf93468ea1f957cb5576",
+        "0xb67acdbd9598ae537b751c7198e45e2ec87f1ee0d9a8dc60a9baa39c7abfc6a3",
+        "0xd85a09dd870bfaf36fc186334d04a004d31417b04f4f6d96576f4f482f9e7119",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x23be860c48e5710e31af0186b0ea390eb150737b14098c945bcc34e1fe33f4a8",
+      "targetHash": "0xd585ad84aa7a7fa060013036fc07a0ec94e8b86d5549d4b208ed36b02e7ae9e1",
+      "evidenceHash": "0x900547d09b58cd0c788ca7cc1a562ae579a9db3c9b975a3583db4ddae9700db1",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://laso.finance/auth",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 4016,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x4a932ce027d5f6d3c924158cdee7e3b3e0e01e7dfc3b3b9563f4c4b5ed3aa891",
+        "0xa3855b0e2bb8225b3f4edcf97eb2b26ce40a2a8315457ebdfe095e82ad31ada7",
+        "0xd85a09dd870bfaf36fc186334d04a004d31417b04f4f6d96576f4f482f9e7119",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0xd2c5350d6d0614f93276882b0018837cc1b6f7e18757ac683ef71771be661387",
+      "targetHash": "0xf2f99c07e25905fd26922f891519e5cec079839f1e593f5df009d20677bede3c",
+      "evidenceHash": "0x94c1f95db18f328ac60047ef146acaf33a2f056eb2d728be14a79ef49242e89c",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://mimirapi.com/v1/ping",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2148,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xa5214a5d134862381c4086ea86859fae140d3b472de5d5d860897e6d24da189c",
+        "0xa3855b0e2bb8225b3f4edcf97eb2b26ce40a2a8315457ebdfe095e82ad31ada7",
+        "0xd85a09dd870bfaf36fc186334d04a004d31417b04f4f6d96576f4f482f9e7119",
+        "0x493b3afdccbebd37195d8ddd878996936a0e5c2b54ccee0fb2a06d492f63b610",
+        "0x26e45a7e5631355526b2c408753db321f21d3cd411f51fda76ff398e42bd5815",
+        "0x7ebd248feeb30d60903d4e7641aaaa21af3ad8ce4bfbf7eed149bf14aa94c4b2"
+      ]
+    },
+    {
+      "digest": "0x458faf16c295193361a3e2265532b5d16355a693fd406d40497ba30c612c459b",
+      "targetHash": "0xc2bf2dbcc987912aee76023e6854f060820288830d8aa2c03447f8e2f1fa4953",
+      "evidenceHash": "0xf1238f80105601164b99f65571b02eee19f85aa4ca9db0e75e77aac062ccb2d2",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://news.apitoll.cloud/v1/cointelegraph/news",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 7444,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x9b2731b3ea424627bfe1c4c7dadddde4c4b1f04639de95146932f6bdb19396f8",
+        "0x2219cb1ba7871684aea63c7999f17e20f7e9c10aa81daef5e257943064dd12f7",
+        "0x564ebe227722fa5834d54d4f726e4791913f6643a705598261fda54e4491b97b",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x105dbba4f4ddcd95fe02a08921fb7524b6817e467874842265de7c5478a07f23",
+      "targetHash": "0x3666a718b68740f49644eb1751fb873d71720b1038a8fc7aa4bee408917c8b3e",
+      "evidenceHash": "0x41e9209e2bf20fb6acf2e45fbf12de957c5179ec66717662aa6d7242c265e8fa",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://ontarioprotocol.com/api/x402/base/gas",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 4016,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x1b3d93c90727706e513f0e10b82278bbb6ae697812deed14d3defc333503491a",
+        "0x2219cb1ba7871684aea63c7999f17e20f7e9c10aa81daef5e257943064dd12f7",
+        "0x564ebe227722fa5834d54d4f726e4791913f6643a705598261fda54e4491b97b",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x429f8c024a6ab3cf0a32294e2d83877713f8b703ff0b426f70bf95d6a2ce643b",
+      "targetHash": "0x63654f02a3b2179c52b78dae9197d2217bab82027fa6b492ccea62b78f4881b7",
+      "evidenceHash": "0x1377a7cf6e854336d73d1741830eb9bd1d2eb833b381537fa84ece3dbbe5b427",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 6644,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x91c839360a604caead92c6df339eff5f95f96652e6462d599c696e055ea8260d",
+        "0x9ddbaacba2008202d97eeb89c9aa97c395069d7698d9145f9cb03b26bd1e7e48",
+        "0x564ebe227722fa5834d54d4f726e4791913f6643a705598261fda54e4491b97b",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x4a76cfb8c2602fbafd84265488a09cd433af4f2542b2c899eb9146dda5e82b33",
+      "targetHash": "0x8af2519d47289e58fb6442c1189c51a8ff958dce52ab280a71d482573e2d9f61",
+      "evidenceHash": "0x9ff372873361862bfda31af8473f0bab94ce3641bc7cbbd9c7ae022e4e702707",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://proxy.aproxpay.com/v1/session",
+        "httpStatus": 404,
+        "outcome": "http_404",
+        "headerBytes": 0,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 0,
+        "payToMismatch": false,
+        "riskFlags": 64,
+        "verdict": 3,
+        "verdictName": "BLOCK"
+      },
+      "proof": [
+        "0xfde5dc0ad7bdabf361910a7f9204791458fb32de7f39d9d44c7249339886f05f",
+        "0x9ddbaacba2008202d97eeb89c9aa97c395069d7698d9145f9cb03b26bd1e7e48",
+        "0x564ebe227722fa5834d54d4f726e4791913f6643a705598261fda54e4491b97b",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x3abf2626dc70164bcd766d0bb6c38be4aba373a2c32d0e4a8ad9135bd0dc2da7",
+      "targetHash": "0x6ccf11c06dd49c000fd77ee173d5d8a1f836a429719ad598d8442199c50d47b5",
+      "evidenceHash": "0xc2874556ea2a7cd84d00c7e6814da8df2a1b6363213835fc5da973d8a534d970",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://stableenrich.dev/api/fullenrich/people-search",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 12824,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 256,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0xf06583d92df9aeee0fe615fc85123f4d5f0d4504978181aede93450cad297486",
+        "0x25e907ebf45f4f1231ae1a2cdf72ad46ee50684e87762377ea8d4f230dc01746",
+        "0x037afe4d213a5eadfe7894d6090cb11123dfe7781a6cb121981946a5a84ff9ec",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x0d88cd2767d8a541ea88b4ad920ad920d165df86c4f899c29dfa6c2b776f847c",
+      "targetHash": "0xb6fd22ba578942199312cb8422a037d550f259ea4bc2433d778f6f9ed980d100",
+      "evidenceHash": "0xdec0097a3051eb21831f84285d00b212cc7ec0dd77ced4f5dc1afa4b573fbc2b",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://stableupload.dev/api/upload",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 5724,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xd6d905066e6b9f47744ffd3ece350f9c3f1c20cb263a75935db09c4cc343af24",
+        "0x25e907ebf45f4f1231ae1a2cdf72ad46ee50684e87762377ea8d4f230dc01746",
+        "0x037afe4d213a5eadfe7894d6090cb11123dfe7781a6cb121981946a5a84ff9ec",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xc3d78fda7aafe4db4cba7ea78c23f6ffac3cda65b1d06fdf68d58c53dbca83a0",
+      "targetHash": "0xed265a6f548ffe60772bb349469363ff2c35c3cddbb568fb574c36a1d279af58",
+      "evidenceHash": "0x50a537320ab3f161fee3343779026ab92f536ce7e7fa8eb79ebe73ffd6e5889b",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://tariffmonkee.com/paid/ping",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 3100,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xfaa321f1bbfa3526cdfe74f3086983b24c1761bf3922e634daaf2c979e50390d",
+        "0x93ea065086a3bf3bb98b7d8855717452901fa18690042ab38be671e74cc8f0ae",
+        "0x037afe4d213a5eadfe7894d6090cb11123dfe7781a6cb121981946a5a84ff9ec",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xafb560e20b5e04673586bba03360cf04bfcf50898bc43e6bf08c35b118c28ecf",
+      "targetHash": "0x46861da1209ef3446a2dd0e334cfb68e6a8f7478d37b36b36ba264c990d44a5d",
+      "evidenceHash": "0x2102931a34da3a52fb2c71aec24816bca034c9591196ea12d20b7984848f1e48",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://wallet-services-poc-clean-mainnet.3hz-services.workers.dev/fx-rate",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 3036,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x9a4eff863473dfc7a07372152512d0d376aed34eb99b09bee56886b0a30c7054",
+        "0x93ea065086a3bf3bb98b7d8855717452901fa18690042ab38be671e74cc8f0ae",
+        "0x037afe4d213a5eadfe7894d6090cb11123dfe7781a6cb121981946a5a84ff9ec",
+        "0xa0c6cfad0ae82ebae8b3ad5f44c29a1981cea7e7039840cc465257c8578ec30a",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x32448fe6cb7bdabde92ce81791e7d4b2362f045d826b7b4283a3af44f6d2d03e",
+      "targetHash": "0xda424a3582eb8cc1918dea3bd105c23315b555b1561e647f3159312308c77a2e",
+      "evidenceHash": "0xd7a84402cf4f2729731d60815376da0c36a0a2ec3eefe9e21fb8697e78a79d9a",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://web.cyberwarex.com/fetch",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 4252,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x81cafc409f4d8e72d8e5b5b82ba028de4cc98b2d54ce675f2edddff887f06d7e",
+        "0x46e26d05f528ee8a8103458206c1a75d9f57552fad604c776c2f30ab51ac57b7",
+        "0xea2c6fad5eafafa9a3145d959dfd22a3ce0220d405da3983da6e193e9ec141bc",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x05e08de569e3835b3d4dbaebe7f853e4ac237c7bb8196004f891962052cf2c99",
+      "targetHash": "0xd4f253f29b1f145df2c5667acc90b949cc4fe0548a65366a53ae4e040af76f1d",
+      "evidenceHash": "0xae2bafbb247d7f08ca7b5bc05ce10cd7383a60b66c53c31fa5b4efeba3cbd5c6",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://www.api-xpay.com/x402/payment",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2180,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x6549c83a495e4d04b8759a02275d5a5bac69a8e7b4bd5f1444072d3432f162ce",
+        "0x46e26d05f528ee8a8103458206c1a75d9f57552fad604c776c2f30ab51ac57b7",
+        "0xea2c6fad5eafafa9a3145d959dfd22a3ce0220d405da3983da6e193e9ec141bc",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xe0374bbaa6541c96232406ec645c0eb0cb0742a42f079e32c9aacb5660aec043",
+      "targetHash": "0xd6e1fb54b194ff088d1555df082a12afa9d9c847c03b05813018c3ca276b9d35",
+      "evidenceHash": "0x74ddef226048aee089281d4c60676be7edb9567876846443c07b11dea049ded9",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://www.api-xpay.com/x402/ping",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 1824,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x3b2188d25669d0ab3071110ffab7568df5d368771bfa72aa10a8bb76369c0cee",
+        "0x8997848e621bb56d3dc9d245ef3b2b2f068fba5fd668912823951419f5c011ac",
+        "0xea2c6fad5eafafa9a3145d959dfd22a3ce0220d405da3983da6e193e9ec141bc",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x9adba7c2c92728b2890827cbd1c680d12300ba691baf842bf84191b41fd5735f",
+      "targetHash": "0x80d3732edff604a278b2f12353182c3047ea88afe35cb79034660725f96c5e66",
+      "evidenceHash": "0x618e9542c2885e7d7eb2340e8c520b84e0368ddd314cdcf26a7dd2b5eb5b2ba2",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://www.api-xpay.com/x402/quote",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2016,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 60,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x380ff97c463eb92a504b883ff7a55e154b7691f5e55ff8e88b80a713e83c187e",
+        "0x8997848e621bb56d3dc9d245ef3b2b2f068fba5fd668912823951419f5c011ac",
+        "0xea2c6fad5eafafa9a3145d959dfd22a3ce0220d405da3983da6e193e9ec141bc",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xa47263185d0238d0cf08cf9343c169c01d399639fd57ed472fb446a776a0b845",
+      "targetHash": "0x26eedeaf3eaeb00b10c6629a9a3ba28b69a41f3c61b30870956099c7b71dfb63",
+      "evidenceHash": "0x6cab80c31fb6c7355f8caede9ccd6dc8432905d0896d12998473cbd9d9da3045",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://www.blockchainiq.co/api/x402/v1/brief",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 3712,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x11b99bc2dbd21bc22947ceefc1c4a6e15db77eee0ee14d15820a4986a13c828d",
+        "0xdf022dc7e9bc527ce3e6c26a378ebb8cc7465f7492651ffa54be69d90bab935c",
+        "0xe0050bdfa8beffea02cb0bb5ec1db2c70c13f2c2a073b6a4280a1a03bd52603a",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xc406203f7635ee8036f40425b5672f37e372ecc097968f821e45ab4cc5636399",
+      "targetHash": "0x5411c45edf1f373cd6bdb3076dc10a10208d0adaaf75c102bf5e9116aebe0661",
+      "evidenceHash": "0x60189c2c14b88f9747633451162b3c55e05daec659e8daaab12e0f10acae2419",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://x402.clashofcoins.com/shop/x402/buy",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2236,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0x8c79b660fba1fd1e44d71468a4b0bb9a1bad4acb592a829455bd8001423721f3",
+        "0xdf022dc7e9bc527ce3e6c26a378ebb8cc7465f7492651ffa54be69d90bab935c",
+        "0xe0050bdfa8beffea02cb0bb5ec1db2c70c13f2c2a073b6a4280a1a03bd52603a",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0x46477d56e32ba8bcdcd1fa5d394173a7b328a0b24519d5a19a5b92c259b984b5",
+      "targetHash": "0x6be647670c444e8fd2f6a7af02f31118e2e02c5f6a4e91cec9b4c2bfd2ebb179",
+      "evidenceHash": "0x36e003948e6c82ff2ece68aafe465259430dcbf5cb0eccf1bc84ebd007bf2dcb",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://x402.clashofcoins.com/x402/cheap-health",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 2160,
+        "hasBazaarOutputExample": false,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 1,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0x2a22529d0e8c6360846350e5909d5719e3679a1f517b3b560fd6b6995d6a5665",
+        "0x2e3713c09804656f64c5392f057e30961f39de15908f5bc466807b7cac7ce7b1",
+        "0xe0050bdfa8beffea02cb0bb5ec1db2c70c13f2c2a073b6a4280a1a03bd52603a",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xc1c7901a76e0de9eb7cc6a58c888c553c695513cf9f1a9b13c6ece94c7eaa082",
+      "targetHash": "0xa636c2ff7f47fcebee2f8fdbecba97526b8bc1f7464bd498de541698cab89253",
+      "evidenceHash": "0x2a285b59edc96d6710a75f462648ed200df987fd27a03957b0b446d746909685",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://x402.klimalabs.com/api/catalog",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 11560,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 256,
+        "verdict": 2,
+        "verdictName": "WARN"
+      },
+      "proof": [
+        "0x56c1cc358244c21340d7c67f8f717c09b4f9f472bf3de4f744c37ddc69ef9173",
+        "0x2e3713c09804656f64c5392f057e30961f39de15908f5bc466807b7cac7ce7b1",
+        "0xe0050bdfa8beffea02cb0bb5ec1db2c70c13f2c2a073b6a4280a1a03bd52603a",
+        "0x58158202838943133d92b92668fd7437d951ce56216591afb626901c98cc8613",
+        "0x140d0cf5be863fe45d71916be8517d5264328d31a250f130bb4eee9976f51e42",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xbd918cd33f50f0a32d6986ec8fee3b64d10c062cb09414e863dc8255d4d87805",
+      "targetHash": "0x0f5c10bea9055b6ce677acb6615b6b1c1d733ae71c068045f527ba1f0330b2b9",
+      "evidenceHash": "0x46fdae4df0fb989a53472b4b451812e92f859b58c16050bf3b93dde399bd4c98",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://x402.tbs-digital.com/weather/current",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 6952,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0xdd6e8d3df58c1609f17a792b8e0650aa2be0ef4519ba71f267c996384e94351a",
+        "0x2e898fa684778306c754edcff19228453be8dd48634a643bb1025d0dcc32d3fd",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    },
+    {
+      "digest": "0xb0bd8006158eeddfaadabb095def29a5b8dacaca6056d35d040cde0add83d628",
+      "targetHash": "0xc7d68fafdfc6a4a715ca0700cc68159b3b1cc0b698a641757ebfdae35d75b1de",
+      "evidenceHash": "0x2f4bd36946056ad9dd385dc83985a8761beb8a0c4e1e4de53d8f2bee6fccb042",
+      "record": {
+        "kind": "x402_endpoint",
+        "chainId": 8453,
+        "network": "eip155:8453",
+        "target": "https://x402.telnyx.com/v1/chat/completions/_t/deepseek-v4.1-flash",
+        "httpStatus": 402,
+        "outcome": "valid_402",
+        "headerBytes": 6196,
+        "hasBazaarOutputExample": true,
+        "hasLegacyOutputSchema": false,
+        "maxTimeoutSeconds": 300,
+        "payToMismatch": false,
+        "riskFlags": 0,
+        "verdict": 1,
+        "verdictName": "ALLOW"
+      },
+      "proof": [
+        "0x157af7197002fda10be724445011454e3436d2a486a3650f87fb3051666cafc8",
+        "0x2e898fa684778306c754edcff19228453be8dd48634a643bb1025d0dcc32d3fd",
+        "0xddb0bbca13044115183892339be6f896e3b2004758012eb8424b8ed1bcf85d73"
+      ]
+    }
+  ]
+}

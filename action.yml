@@ -1,0 +1,57 @@
+name: "Sidecoo Verify402 Preflight Gate"
+description: "Check x402 payment endpoints (>16KB overflow, bazaar v2 schema, empty_200, payTo) and ERC-8004 agent cards in CI."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  urls:
+    description: "Newline- or comma-separated list of x402 endpoint URLs to preflight."
+    required: false
+    default: ""
+  agent-cards:
+    description: "Newline- or comma-separated list of ERC-8004 agent.json URLs to validate."
+    required: false
+    default: ""
+  fail-on:
+    description: "Minimum severity that fails the workflow: BLOCK (default) or WARN."
+    required: false
+    default: "BLOCK"
+  hosted:
+    description: "If true, query https://verify402.sidecoo.com/api/v1/preflight (includes vet402 lastDelivered)."
+    required: false
+    default: "false"
+  network:
+    description: "Optional CAIP-2 network override (e.g. eip155:42220 or eip155:8453)."
+    required: false
+    default: ""
+  timeout-ms:
+    description: "Per-request timeout in milliseconds."
+    required: false
+    default: "10000"
+
+outputs:
+  verdict:
+    description: "Worst verdict across all checked targets: ALLOW, WARN, or BLOCK."
+    value: ${{ steps.verify402.outputs.verdict }}
+  passed:
+    description: "true if all checks satisfied fail-on threshold, false otherwise."
+    value: ${{ steps.verify402.outputs.passed }}
+  summary-json:
+    description: "Compact JSON array of check results."
+    value: ${{ steps.verify402.outputs.summary_json }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Verify402 preflight checks
+      id: verify402
+      shell: bash
+      env:
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_AGENT_CARDS: ${{ inputs.agent-cards }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_HOSTED: ${{ inputs.hosted }}
+        INPUT_NETWORK: ${{ inputs.network }}
+        INPUT_TIMEOUT_MS: ${{ inputs.timeout-ms }}
+      run: node "${{ github.action_path }}/action/run.mjs"
