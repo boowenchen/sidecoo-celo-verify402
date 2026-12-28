@@ -88,7 +88,7 @@ def compute_vet402_drift(epoch_doc: dict[str, Any], network: str, api_key: str, 
     sample_targets: list[dict[str, Any]] = []
     for e in entries:
         rec = e.get('record') or {}
-        if rec.get('kind') != 'x402_endpoint':
+        if not str(rec.get('kind') or '').endswith('x402_endpoint'):
             continue
         url = str(rec.get('target') or '')
         if not url.startswith(('http://', 'https://')):
@@ -237,6 +237,7 @@ def verify_onchain_merkle(rpc_url: str, registry: str, epoch_id: int, epoch_doc:
 
 def update_docs_index(
     chain_key: str,
+    registry: str,
     epoch_id: int,
     epoch_doc: dict[str, Any],
     tx_info: dict[str, Any] | None,
@@ -249,7 +250,7 @@ def update_docs_index(
     summary_doc = {
         'chain': chain_key,
         'chainId': epoch_doc.get('chainId'),
-        'registry': epoch_doc.get('registry'),
+        'registry': epoch_doc.get('registry') or registry,
         'epoch': epoch_id,
         'generatedAtUtc': epoch_doc.get('generatedAtUtc'),
         'merkleRoot': epoch_doc.get('merkleRoot'),
@@ -355,7 +356,7 @@ def main() -> None:
         assert ok, 'Post-publish on-chain Merkle verification failed!'
         print('ONCHAIN_MERKLE_VERIFIED: True')
 
-    update_docs_index(args.chain, next_epoch, epoch_doc, tx_info, drift)
+    update_docs_index(args.chain, registry, next_epoch, epoch_doc, tx_info, drift)
     print(f'UPDATED DOCS INDEX for {args.chain} epoch {next_epoch}')
 
 
