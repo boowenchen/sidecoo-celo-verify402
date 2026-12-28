@@ -114,7 +114,7 @@ async function readBaseLatestEpoch(baseRegistryAddr: string | undefined): Promis
   let cacheKey: Request | null = null;
   let edgeCache: Cache | null = null;
   try {
-    cacheKey = new Request(`https://verify402-edge-cache.internal/base-epoch?addr=${addr}`, { method: "GET" });
+    cacheKey = new Request(`${BASE_URL}/__edge_cache/base-epoch?addr=${addr}`, { method: "GET" });
     edgeCache = (globalThis as any).caches?.default ?? null;
     if (edgeCache) {
       const hit = await edgeCache.match(cacheKey);
@@ -157,7 +157,7 @@ async function fetchCachedJson(url: string, ttlSeconds = EPOCH_CACHE_TTL_SECONDS
   let cacheKey: Request | null = null;
   let edgeCache: Cache | null = null;
   try {
-    cacheKey = new Request(`https://verify402-edge-cache.internal/json?url=${encodeURIComponent(url)}`, {
+    cacheKey = new Request(`${BASE_URL}/__edge_cache/json?url=${encodeURIComponent(url)}`, {
       method: "GET",
     });
     edgeCache = (globalThis as any).caches?.default ?? null;
@@ -221,7 +221,7 @@ async function fetchLastDeliveredCached(
       method: method.toUpperCase(),
       network,
     });
-    cacheKey = new Request(`https://verify402-edge-cache.internal/vet402?${keyParams.toString()}`, {
+    cacheKey = new Request(`${BASE_URL}/__edge_cache/vet402?${keyParams.toString()}`, {
       method: "GET",
     });
     edgeCache = (globalThis as any).caches?.default ?? null;
