@@ -79,7 +79,8 @@ def read_latest_epoch_id(rpc_url: str, registry: str) -> int:
 
 def compute_vet402_drift(epoch_doc: dict[str, Any], network: str, api_key: str, max_sample: int = 25) -> dict[str, Any]:
     """Cross-check live preflight verdicts against vet402 L1 delivery history (capped for free-tier safety)."""
-    if not api_key.strip():
+    api_key = api_key.lstrip('\ufeff').strip()
+    if not api_key:
         return {'enabled': False}
 
     entries = epoch_doc.get('entries') or []
@@ -324,7 +325,7 @@ def main() -> None:
         )
         epoch_doc = json.loads(epoch_path.read_text(encoding='utf-8'))
 
-    vet_key = os.environ.get('VET402_API_KEY', '')
+    vet_key = os.environ.get('VET402_API_KEY', '').lstrip('\ufeff').strip()
     drift = compute_vet402_drift(epoch_doc, cfg['network'], vet_key, max_sample=args.vet402_sample)
     print('VET402_DRIFT:', json.dumps(drift))
 
@@ -333,7 +334,7 @@ def main() -> None:
 
     tx_info = None
     if not args.dry_run:
-        pk = os.environ.get(cfg['key_env'], '').strip()
+        pk = os.environ.get(cfg['key_env'], '').lstrip('\ufeff').strip()
         if not pk:
             raise SystemExit(f'Missing {cfg["key_env"]} environment variable')
         tx_info = send_publish_tx(
