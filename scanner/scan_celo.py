@@ -210,12 +210,14 @@ def probe_x402(
     url: str,
     declared_paytos: Optional[list[str]] = None,
     timeout: int = 12,
+    preferred_method: Optional[str] = None,
 ) -> dict[str, Any]:
-    """Probe a single x402 endpoint, preserving raw PAYMENT-REQUIRED header & decoded JSON."""
+    """Probe a single x402 endpoint with GET -> POST fallback on any non-402 status."""
     declared_set = {p.lower() for p in (declared_paytos or []) if isinstance(p, str) and p.strip()}
-    last_result: Optional[dict[str, Any]] = None
+    best_non402: Optional[dict[str, Any]] = None
+    methods: tuple[str, ...] = ('POST', 'GET') if (preferred_method or '').upper() == 'POST' else ('GET', 'POST')
 
-    for method in ('GET', 'POST'):
+    for method in methods:
         headers = {'Accept': 'application/json', 'User-Agent': USER_AGENT}
         data = None
         if method == 'POST':
@@ -228,7 +230,7 @@ def probe_x402(
                 body = r.read(16384)
                 trimmed = body.decode('utf-8', errors='replace').strip()
                 is_empty = trimmed in ('', '{}', '[]', 'null', '{"data":[]}', '{"items":[]}')
-                return {
+                cand = {
                     'url': url,
                     'method': method,
                     'http_status': r.status,
@@ -243,13 +245,42 @@ def probe_x402(
                     'has_legacy_output_schema': False,
                     'has_live_schema': False,
                     'max_timeout_seconds': 0,
+                    'valid_accept_count': 0,
+                    'bad_usdt_domain': False,
                     'declared_payTos': sorted(declared_set),
                     'live_payTos': [],
                     'payto_mismatch': False,
                 }
-        except urllib.error.HTTPError as e:
-            if e.code == 405 and method == 'GET':
+                if best_non402 is None or best_non402['http_status'] in (404, 405):
+                    best_non402 = cand
                 continue
+        except urllib.error.HTTPError as e:
+            if e.code != 402:
+                cand = {
+                    'url': url,
+                    'method': method,
+                    'http_status': e.code,
+                    'outcome': f'http_{e.code}',
+                    'header_bytes': 0,
+                    'header_overflow_16kb': False,
+                    'large_header_8kb': False,
+                    'raw_payment_required_header': '',
+                    'decoded_payment_required': None,
+                    'parse_err': None,
+                    'has_bazaar_output_example': False,
+                    'has_legacy_output_schema': False,
+                    'has_live_schema': False,
+                    'max_timeout_seconds': 0,
+                    'valid_accept_count': 0,
+                    'bad_usdt_domain': False,
+                    'declared_payTos': sorted(declared_set),
+                    'live_payTos': [],
+                    'payto_mismatch': False,
+                }
+                if best_non402 is None or (best_non402['http_status'] in (404, 405) and e.code not in (404, 405)):
+                    best_non402 = cand
+                continue
+
             hdr = (
                 e.headers.get('PAYMENT-REQUIRED')
                 or e.headers.get('payment-required')
@@ -259,7 +290,7 @@ def probe_x402(
             )
             hdr_bytes = len(hdr.encode('utf-8'))
             decoded, parse_err = decode_payment_required_header(hdr)
-            if decoded is None and e.code == 402:
+            if decoded is None:
                 try:
                     body_txt = e.read(16384).decode('utf-8', errors='replace').strip()
                     if body_txt:
@@ -271,23 +302,31 @@ def probe_x402(
                     pass
 
             decl = extract_output_declaration(decoded)
+            accepts_list = decoded.get('accepts') if isinstance(decoded, dict) and isinstance(decoded.get('accepts'), list) else []
+            valid_accept_count = sum(1 for a in accepts_list if isinstance(a, dict))
             live_paytos, payto_mismatch = has_payto_mismatch(
                 declared_paytos,
-                decoded.get('accepts') if isinstance(decoded, dict) else [],
+                accepts_list,
                 network='eip155:42220',
             )
             max_timeout = 0
-            if isinstance(decoded, dict) and isinstance(decoded.get('accepts'), list):
-                for acc in decoded['accepts']:
-                    if isinstance(acc, dict) and isinstance(acc.get('maxTimeoutSeconds'), (int, float)):
-                        if int(acc['maxTimeoutSeconds']) > max_timeout:
-                            max_timeout = int(acc['maxTimeoutSeconds'])
+            bad_usdt_domain = False
+            for acc in accepts_list:
+                if not isinstance(acc, dict):
+                    continue
+                if isinstance(acc.get('maxTimeoutSeconds'), (int, float)):
+                    if int(acc['maxTimeoutSeconds']) > max_timeout:
+                        max_timeout = int(acc['maxTimeoutSeconds'])
+                if str(acc.get('asset') or '').lower() == '0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e':
+                    extra = acc.get('extra') if isinstance(acc.get('extra'), dict) else {}
+                    if extra.get('name') != 'Tether USD' or str(extra.get('version')) != '1':
+                        bad_usdt_domain = True
 
             return {
                 'url': url,
                 'method': method,
-                'http_status': e.code,
-                'outcome': 'valid_402' if e.code == 402 else f'http_{e.code}',
+                'http_status': 402,
+                'outcome': 'valid_402' if valid_accept_count > 0 else 'invalid_402_no_accepts',
                 'header_bytes': hdr_bytes,
                 'header_overflow_16kb': hdr_bytes > HEADER_BLOCK_BYTES,
                 'large_header_8kb': HEADER_WARN_BYTES < hdr_bytes <= HEADER_BLOCK_BYTES,
@@ -298,34 +337,39 @@ def probe_x402(
                 'has_legacy_output_schema': decl['has_legacy_output_schema'],
                 'has_live_schema': decl['has_output_declaration'],
                 'max_timeout_seconds': max_timeout,
+                'valid_accept_count': valid_accept_count,
+                'bad_usdt_domain': bad_usdt_domain,
                 'declared_payTos': sorted(declared_set),
                 'live_payTos': live_paytos,
                 'payto_mismatch': payto_mismatch,
             }
         except Exception as exc:
-            last_result = {
-                'url': url,
-                'method': method,
-                'http_status': 0,
-                'outcome': 'unreachable',
-                'header_bytes': 0,
-                'header_overflow_16kb': False,
-                'large_header_8kb': False,
-                'raw_payment_required_header': '',
-                'decoded_payment_required': None,
-                'parse_err': str(exc)[:160],
-                'has_bazaar_output_example': False,
-                'has_legacy_output_schema': False,
-                'has_live_schema': False,
-                'max_timeout_seconds': 0,
-                'declared_payTos': sorted(declared_set),
-                'live_payTos': [],
-                'payto_mismatch': False,
-            }
+            if best_non402 is None:
+                best_non402 = {
+                    'url': url,
+                    'method': method,
+                    'http_status': 0,
+                    'outcome': 'unreachable',
+                    'header_bytes': 0,
+                    'header_overflow_16kb': False,
+                    'large_header_8kb': False,
+                    'raw_payment_required_header': '',
+                    'decoded_payment_required': None,
+                    'parse_err': str(exc)[:160],
+                    'has_bazaar_output_example': False,
+                    'has_legacy_output_schema': False,
+                    'has_live_schema': False,
+                    'max_timeout_seconds': 0,
+                    'valid_accept_count': 0,
+                    'bad_usdt_domain': False,
+                    'declared_payTos': sorted(declared_set),
+                    'live_payTos': [],
+                    'payto_mismatch': False,
+                }
             break
 
-    assert last_result is not None
-    return last_result
+    assert best_non402 is not None
+    return best_non402
 
 
 def summarize_operators(results: list[dict[str, Any]]) -> dict[str, Any]:
@@ -459,32 +503,74 @@ def audit_erc8004_agent(agent_id: int) -> dict[str, Any]:
     }
 
 
+def discover_latest_erc8004_agent_id(known_min: int = 10364) -> int:
+    """Find the latest minted ERC-8004 agentId on Celo via exponential + binary search on ownerOf()."""
+    sel_owner = keccak(text='ownerOf(uint256)')[:4]
+
+    def exists(aid: int) -> bool:
+        try:
+            rpc_call(ERC8004_ID, '0x' + (sel_owner + abi_encode(['uint256'], [aid])).hex())
+            return True
+        except Exception:
+            return False
+
+    if not exists(known_min):
+        return known_min
+    lo = known_min
+    step = 64
+    hi = lo + step
+    while exists(hi) and step < 1_000_000:
+        lo = hi
+        step *= 2
+        hi = lo + step
+    while lo + 1 < hi:
+        mid = (lo + hi) // 2
+        if exists(mid):
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description='Live Celo x402 (paginated) + ERC-8004 scanner (v2)')
     parser.add_argument('--out-dir', default=str(Path(__file__).resolve().parent.parent / 'data' / 'raw_epoch2'))
     parser.add_argument('--page-limit', type=int, default=100)
     parser.add_argument('--workers', type=int, default=12)
-    parser.add_argument('--agent-start', type=int, default=10265)
-    parser.add_argument('--agent-end', type=int, default=10364)
+    parser.add_argument('--agent-start', type=int, default=0, help='Start agentId (0 = auto latest-window)')
+    parser.add_argument('--agent-end', type=int, default=0, help='End agentId (0 = auto latest minted)')
+    parser.add_argument('--agent-window', type=int, default=100, help='Rolling window size when auto-discovering latest agentId')
     args = parser.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
 
+    agent_end = args.agent_end
+    agent_start = args.agent_start
+    if agent_end <= 0:
+        agent_end = discover_latest_erc8004_agent_id(10364)
+    if agent_start <= 0:
+        agent_start = max(1, agent_end - max(1, args.agent_window) + 1)
+    print(f'ERC-8004 rolling audit window: {agent_start}..{agent_end}')
+
     disc = fetch_all_discovery_resources(DISCOVERY_URL, page_limit=args.page_limit)
-    targets: list[tuple[str, list[str]]] = []
+    targets: list[tuple[str, list[str], Optional[str]]] = []
     for it in disc.get('items', []):
         u = it.get('resource')
         if u:
-            targets.append((u, extract_paytos_from_accepts(it.get('accepts'))))
+            pref_method = None
+            meta = it.get('metadata') if isinstance(it.get('metadata'), dict) else {}
+            if isinstance(meta.get('method'), str):
+                pref_method = meta['method'].upper()
+            targets.append((u, extract_paytos_from_accepts(it.get('accepts')), pref_method))
 
     x402_res: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futs = [pool.submit(probe_x402, u, paytos) for u, paytos in targets]
+        futs = [pool.submit(probe_x402, u, paytos, 12, pm) for u, paytos, pm in targets]
         for fut in as_completed(futs):
             x402_res.append(fut.result())
     x402_res.sort(key=lambda x: x['url'])
 
     agents: list[dict[str, Any]] = []
-    for aid in range(args.agent_start, args.agent_end + 1):
+    for aid in range(agent_start, agent_end + 1):
         try:
             agents.append(audit_erc8004_agent(aid))
         except Exception as e:

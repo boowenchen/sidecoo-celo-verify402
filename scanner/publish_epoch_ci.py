@@ -98,7 +98,13 @@ def compute_vet402_drift(epoch_doc: dict[str, Any], network: str, api_key: str, 
         if canonical in seen_canonical:
             continue
         seen_canonical.add(canonical)
-        sample_targets.append({'url': canonical, 'verdict': rec.get('verdict'), 'verdictName': rec.get('verdictName')})
+        method = str(rec.get('method') or 'GET').upper()
+        sample_targets.append({
+            'url': canonical,
+            'method': method,
+            'verdict': rec.get('verdict'),
+            'verdictName': rec.get('verdictName'),
+        })
         if len(sample_targets) >= max_sample:
             break
 
@@ -109,7 +115,7 @@ def compute_vet402_drift(epoch_doc: dict[str, Any], network: str, api_key: str, 
     warn_but_delivered: list[str] = []
 
     for item in sample_targets:
-        params = urllib.parse.urlencode({'url': item['url'], 'method': 'GET', 'network': network})
+        params = urllib.parse.urlencode({'url': item['url'], 'method': item['method'], 'network': network})
         req = urllib.request.Request(
             f'https://vet402.com/api/v1/decision?{params}',
             headers={'Authorization': f'Bearer {api_key.strip()}', 'User-Agent': 'Verify402-CI/1.2'},
@@ -286,6 +292,34 @@ def update_docs_index(
     index_path.write_text(json.dumps(index_doc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+def check_anomaly_guard(chain_key: str, epoch_doc: dict[str, Any]) -> None:
+    """Abort before broadcasting on-chain if RPC/network outages produce an obviously degraded scan."""
+    summary = epoch_doc.get('summary') or {}
+    total = int(summary.get('totalAudited') or 0)
+    verdicts = summary.get('verdicts') or {}
+    block_cnt = int(verdicts.get('BLOCK') or 0)
+    if total < 10:
+        raise RuntimeError(f'Anomaly guard: totalAudited={total} (< 10); refusing to anchor degraded epoch on-chain.')
+    block_ratio = block_cnt / total if total else 1.0
+    if block_ratio > 0.60:
+        raise RuntimeError(
+            f'Anomaly guard: BLOCK ratio {block_cnt}/{total} ({block_ratio:.0%}) > 60%; likely RPC/network outage.'
+        )
+    prefix = '' if chain_key == 'celo' else f'{chain_key}-'
+    prev_path = REPO_ROOT / 'docs' / f'{prefix}epoch-latest.json'
+    if prev_path.exists():
+        try:
+            prev_total = int((json.loads(prev_path.read_text(encoding='utf-8')).get('summary') or {}).get('totalAudited') or 0)
+            if prev_total >= 20 and total < prev_total * 0.5:
+                raise RuntimeError(
+                    f'Anomaly guard: totalAudited dropped from {prev_total} to {total} (>50% drop); refusing to anchor.'
+                )
+        except RuntimeError:
+            raise
+        except Exception:
+            pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description='Automated Verify402 epoch scan, build & on-chain anchor.')
     parser.add_argument('--chain', choices=['celo', 'base'], default='celo')
@@ -294,6 +328,7 @@ def main() -> None:
     parser.add_argument('--epoch-json', default='', help='Use pre-built epoch JSON instead of running scanner')
     parser.add_argument('--vet402-sample', type=int, default=25, help='Max distinct endpoints to cross-check with vet402')
     parser.add_argument('--dry-run', action='store_true', help='Skip on-chain broadcast')
+    parser.add_argument('--allow-anomaly', action='store_true', help='Bypass anomaly guard')
     args = parser.parse_args()
 
     cfg = CHAIN_CONFIGS[args.chain]
@@ -310,7 +345,8 @@ def main() -> None:
     if args.epoch_json:
         epoch_path = Path(args.epoch_json)
         epoch_doc = json.loads(epoch_path.read_text(encoding='utf-8'))
-        assert int(epoch_doc['epoch']) == next_epoch, f'Expected epoch {next_epoch}, got {epoch_doc["epoch"]}'
+        ep_num = int(epoch_doc.get('epoch') or epoch_doc.get('epochId') or 0)
+        assert ep_num == next_epoch, f'Expected epoch {next_epoch}, got {ep_num}'
     else:
         if args.chain != 'celo':
             raise SystemExit('For base chain, run scanner/scan_base.py first and pass --epoch-json')
@@ -332,6 +368,9 @@ def main() -> None:
 
     report_name = f'epoch-{next_epoch}.json' if args.chain == 'celo' else f'base-epoch-{next_epoch}.json'
     report_uri = f'https://raw.githubusercontent.com/boowenchen/sidecoo-celo-verify402/main/data/{report_name}'
+
+    if not args.allow_anomaly:
+        check_anomaly_guard(args.chain, epoch_doc)
 
     tx_info = None
     if not args.dry_run:

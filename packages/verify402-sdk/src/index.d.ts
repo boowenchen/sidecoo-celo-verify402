@@ -12,6 +12,9 @@ export declare const FLAGS: {
   readonly UNREACHABLE_ENDPOINT: number;
   readonly ZERO_SERVICES: number;
   readonly LARGE_HEADER_8KB: number;
+  readonly NOT_PAYABLE: number;
+  readonly NETWORK_MISMATCH: number;
+  readonly BAD_USDT_DOMAIN: number;
 };
 
 export type Verdict = "ALLOW" | "WARN" | "BLOCK";
@@ -20,6 +23,7 @@ export interface PreflightOptions {
   hosted?: boolean;
   hostedApiUrl?: string;
   network?: string;
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   expectedPayTo?: string;
   timeoutMs?: number;
   fetchFn?: typeof fetch;
@@ -67,6 +71,7 @@ export interface AgentCardReport {
 
 export interface GuardedFetchOptions extends PreflightOptions {
   blockOnWarn?: boolean;
+  skipWhenPaymentHeaderPresent?: boolean;
   preflightFetchFn?: typeof fetch;
 }
 
@@ -76,6 +81,8 @@ export declare class Verify402BlockedError extends Error {
 }
 
 export declare function decodeFlagNames(mask: number): string[];
+export declare function normalizeNetworkId(raw: string): string;
+export declare function networkMatches(declaredNetworks: string[], requestedNetwork: string): boolean;
 export declare function classifyHeaderBytes(headerBytes: number): {
   overflow16KB: boolean;
   largeWarn8KB: boolean;

@@ -12,6 +12,9 @@ export const FLAGS = {
   UNREACHABLE_ENDPOINT: 1 << 6,
   ZERO_SERVICES: 1 << 7,
   LARGE_HEADER_8KB: 1 << 8, // 8,193..16,384 B -> WARN only (does not crash default Node.js)
+  NOT_PAYABLE: 1 << 9, // Non-402 response or 402 without valid non-empty accepts[] -> BLOCK
+  NETWORK_MISMATCH: 1 << 10, // Requested network not offered in live accepts[] -> BLOCK
+  BAD_USDT_DOMAIN: 1 << 11, // Celo USDT EIP-712 domain mismatch (causes EIP-3009 rejection) -> BLOCK
 } as const;
 
 export function decodeFlagNames(mask: number): string[] {
@@ -25,7 +28,23 @@ export function decodeFlagNames(mask: number): string[] {
   if (mask & FLAGS.UNREACHABLE_ENDPOINT) names.push("UNREACHABLE_ENDPOINT");
   if (mask & FLAGS.ZERO_SERVICES) names.push("ZERO_SERVICES");
   if (mask & FLAGS.LARGE_HEADER_8KB) names.push("LARGE_HEADER_8KB");
+  if (mask & FLAGS.NOT_PAYABLE) names.push("NOT_PAYABLE");
+  if (mask & FLAGS.NETWORK_MISMATCH) names.push("NETWORK_MISMATCH");
+  if (mask & FLAGS.BAD_USDT_DOMAIN) names.push("BAD_USDT_DOMAIN");
   return names;
+}
+
+export function normalizeNetworkId(raw: string): string {
+  const v = raw.trim().toLowerCase();
+  if (v === "base" || v === "base-mainnet") return "eip155:8453";
+  if (v === "celo" || v === "celo-mainnet") return "eip155:42220";
+  return v;
+}
+
+export function networkMatches(declaredNetworks: string[], requestedNetwork: string): boolean {
+  const want = normalizeNetworkId(requestedNetwork);
+  if (!want) return true;
+  return declaredNetworks.some((n) => normalizeNetworkId(n) === want);
 }
 
 export function safeBase64Decode(b64: string): string {
@@ -117,7 +136,10 @@ export function computeX402Verdict(flags: number): "ALLOW" | "WARN" | "BLOCK" {
     (FLAGS.HEADER_OVERFLOW_16KB |
       FLAGS.EMPTY_OR_NON_JSON_200 |
       FLAGS.PAYTO_MISMATCH |
-      FLAGS.UNREACHABLE_ENDPOINT)
+      FLAGS.UNREACHABLE_ENDPOINT |
+      FLAGS.NOT_PAYABLE |
+      FLAGS.NETWORK_MISMATCH |
+      FLAGS.BAD_USDT_DOMAIN)
   ) {
     return "BLOCK";
   }
@@ -351,6 +373,17 @@ export async function executePaidDeepAudit<TResult>(
     };
   }
 
+  const x402Version =
+    paymentPayload && typeof paymentPayload === "object" && typeof (paymentPayload as Record<string, unknown>).x402Version === "number"
+      ? Number((paymentPayload as Record<string, unknown>).x402Version)
+      : 2;
+
+  const facilitatorBody = JSON.stringify({
+    x402Version,
+    paymentPayload,
+    paymentRequirements: opts.paymentRequirements,
+  });
+
   // Step 1: Verify payment authorization before doing work
   try {
     const verifyRes = await fetchWithTimeout(
@@ -359,26 +392,33 @@ export async function executePaidDeepAudit<TResult>(
       {
         method: "POST",
         headers,
-        body: JSON.stringify({
-          paymentPayload,
-          paymentRequirements: opts.paymentRequirements,
-        }),
+        body: facilitatorBody,
       },
       opts.verifyTimeoutMs ?? 10_000
     );
+    let vr: { isValid?: boolean; invalidReason?: string; error?: string; errorReason?: string } | null = null;
+    let rawVerifyText = "";
+    try {
+      rawVerifyText = await verifyRes.text();
+      if (rawVerifyText.trim()) vr = JSON.parse(rawVerifyText);
+    } catch {
+      vr = null;
+    }
     if (!verifyRes.ok) {
+      const detail = vr?.invalidReason || vr?.errorReason || vr?.error || rawVerifyText.trim().slice(0, 180);
       return {
         status: 402,
         settlementStatus: "verify_failed",
-        error: `Facilitator /verify returned HTTP ${verifyRes.status}`,
+        error: detail
+          ? `Facilitator /verify rejected (HTTP ${verifyRes.status}): ${detail}`
+          : `Facilitator /verify returned HTTP ${verifyRes.status}`,
       };
     }
-    const vr = (await verifyRes.json()) as { isValid?: boolean; invalidReason?: string };
     if (vr?.isValid !== true) {
       return {
         status: 402,
         settlementStatus: "verify_failed",
-        error: vr?.invalidReason || "Facilitator rejected payment verification",
+        error: vr?.invalidReason || vr?.errorReason || vr?.error || "Facilitator rejected payment verification",
       };
     }
   } catch (e: any) {
@@ -409,17 +449,16 @@ export async function executePaidDeepAudit<TResult>(
       {
         method: "POST",
         headers,
-        body: JSON.stringify({
-          paymentPayload,
-          paymentRequirements: opts.paymentRequirements,
-        }),
+        body: facilitatorBody,
       },
       opts.settleTimeoutMs ?? 15_000
     );
 
     let sr: Record<string, any> | null = null;
+    let rawSettleText = "";
     try {
-      sr = (await settleRes.json()) as Record<string, any>;
+      rawSettleText = await settleRes.text();
+      if (rawSettleText.trim()) sr = JSON.parse(rawSettleText) as Record<string, any>;
     } catch {
       sr = null;
     }
@@ -446,7 +485,13 @@ export async function executePaidDeepAudit<TResult>(
     return {
       status: 402,
       settlementStatus: "settle_rejected",
-      error: String(sr?.errorReason || sr?.error || `Facilitator /settle rejected payment (HTTP ${settleRes.status})`),
+      error: String(
+        sr?.errorReason ||
+          sr?.invalidReason ||
+          sr?.error ||
+          rawSettleText.trim().slice(0, 180) ||
+          `Facilitator /settle rejected payment (HTTP ${settleRes.status})`
+      ),
     };
   } catch (e: any) {
     // Timeout or transport drop during /settle: outcome is unknown -> MUST return 503, NEVER 402.

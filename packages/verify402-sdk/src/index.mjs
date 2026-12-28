@@ -17,6 +17,9 @@ export const FLAGS = {
   UNREACHABLE_ENDPOINT: 1 << 6,
   ZERO_SERVICES: 1 << 7,
   LARGE_HEADER_8KB: 1 << 8,
+  NOT_PAYABLE: 1 << 9,
+  NETWORK_MISMATCH: 1 << 10,
+  BAD_USDT_DOMAIN: 1 << 11,
 };
 
 export function decodeFlagNames(mask) {
@@ -30,7 +33,23 @@ export function decodeFlagNames(mask) {
   if (mask & FLAGS.UNREACHABLE_ENDPOINT) out.push("UNREACHABLE_ENDPOINT");
   if (mask & FLAGS.ZERO_SERVICES) out.push("ZERO_SERVICES");
   if (mask & FLAGS.LARGE_HEADER_8KB) out.push("LARGE_HEADER_8KB");
+  if (mask & FLAGS.NOT_PAYABLE) out.push("NOT_PAYABLE");
+  if (mask & FLAGS.NETWORK_MISMATCH) out.push("NETWORK_MISMATCH");
+  if (mask & FLAGS.BAD_USDT_DOMAIN) out.push("BAD_USDT_DOMAIN");
   return out;
+}
+
+export function normalizeNetworkId(raw) {
+  const v = String(raw || "").trim().toLowerCase();
+  if (v === "base" || v === "base-mainnet") return "eip155:8453";
+  if (v === "celo" || v === "celo-mainnet") return "eip155:42220";
+  return v;
+}
+
+export function networkMatches(declaredNetworks, requestedNetwork) {
+  const want = normalizeNetworkId(requestedNetwork);
+  if (!want) return true;
+  return declaredNetworks.some((n) => normalizeNetworkId(n) === want);
 }
 
 export function classifyHeaderBytes(headerBytes) {
@@ -89,7 +108,10 @@ export function computeVerdict(flags) {
     FLAGS.HEADER_OVERFLOW_16KB |
     FLAGS.EMPTY_OR_NON_JSON_200 |
     FLAGS.PAYTO_MISMATCH |
-    FLAGS.UNREACHABLE_ENDPOINT;
+    FLAGS.UNREACHABLE_ENDPOINT |
+    FLAGS.NOT_PAYABLE |
+    FLAGS.NETWORK_MISMATCH |
+    FLAGS.BAD_USDT_DOMAIN;
   if ((flags & blockMask) !== 0) return "BLOCK";
   if (flags !== 0) return "WARN";
   return "ALLOW";
@@ -143,6 +165,8 @@ export async function preflightX402(rawUrl, opts = {}) {
     const base = (opts.hostedApiUrl || DEFAULT_HOSTED_API).replace(/\/+$/, "");
     const params = new URLSearchParams({ url: parsedUrl.toString() });
     if (opts.network) params.set("network", opts.network);
+    if (opts.method) params.set("method", String(opts.method).toUpperCase());
+    if (opts.expectedPayTo) params.set("expectedPayTo", opts.expectedPayTo);
     const res = await fetchWithTimeout(
       fetchFn,
       `${base}/api/v1/preflight?${params.toString()}`,
@@ -156,23 +180,13 @@ export async function preflightX402(rawUrl, opts = {}) {
   }
 
   const t0 = Date.now();
-  let httpStatus = 0;
-  let methodUsed = "GET";
-  let headerBytes = 0;
-  let bodyBytes = 0;
-  let hasBazaarOutputExample = false;
-  let hasLegacyOutputSchema = false;
-  let hasOutputSchema = false;
-  let maxTimeoutSeconds = 0;
-  const livePayTos = [];
-  const declaredNetworks = [];
-  let badUsdtDomain = false;
-  let parseError = null;
-  let outcome = "unreachable";
-  let flags = 0;
+  const explicitMethod = opts.method ? String(opts.method).toUpperCase() : null;
+  const methodsToTry = explicitMethod ? [explicitMethod] : ["GET", "POST"];
 
-  for (const method of ["GET", "POST"]) {
-    methodUsed = method;
+  let bestNon402 = null;
+  let finalResult = null;
+
+  for (const method of methodsToTry) {
     try {
       const res = await fetchWithTimeout(
         fetchFn,
@@ -180,27 +194,28 @@ export async function preflightX402(rawUrl, opts = {}) {
         {
           method,
           headers: {
-            "User-Agent": "Verify402-SDK/0.1",
+            "User-Agent": "SidecooVerify402-SDK/0.2",
             Accept: "application/json",
-            ...(method === "POST" ? { "Content-Type": "application/json" } : {}),
+            ...(method === "POST" || method === "PUT" || method === "PATCH"
+              ? { "Content-Type": "application/json" }
+              : {}),
           },
-          body: method === "POST" ? "{}" : undefined,
+          body: method === "POST" || method === "PUT" || method === "PATCH" ? "{}" : undefined,
         },
         timeoutMs
       );
-      httpStatus = res.status;
-      if (httpStatus === 405 && method === "GET") continue;
-
+      const httpStatus = res.status;
       const bodyText = await res.text();
-      bodyBytes = new TextEncoder().encode(bodyText).length;
+      const bodyBytes = new TextEncoder().encode(bodyText).length;
 
       if (httpStatus === 402) {
-        outcome = "valid_402";
+        let flags = 0;
         const pr = res.headers.get("payment-required") || res.headers.get("x-payment-required") || "";
-        headerBytes = new TextEncoder().encode(pr).length;
+        const headerBytes = new TextEncoder().encode(pr).length;
         flags |= classifyHeaderBytes(headerBytes).flag;
 
         let parsed = null;
+        let parseError = null;
         try {
           if (pr) parsed = JSON.parse(decodeBase64Utf8(pr));
           else if (bodyText.trim()) parsed = JSON.parse(bodyText);
@@ -209,14 +224,17 @@ export async function preflightX402(rawUrl, opts = {}) {
         }
 
         const decl = extractOutputDeclaration(parsed);
-        hasBazaarOutputExample = decl.hasBazaarOutputExample;
-        hasLegacyOutputSchema = decl.hasLegacyOutputSchema;
-        hasOutputSchema = decl.hasOutputSchema;
+        const livePayTos = [];
+        const declaredNetworks = [];
+        let maxTimeoutSeconds = 0;
+        let badUsdtDomain = false;
+        let validAcceptCount = 0;
 
         if (parsed && typeof parsed === "object" && Array.isArray(parsed.accepts)) {
           for (const a of parsed.accepts) {
             if (!a || typeof a !== "object") continue;
-            if (typeof a.payTo === "string") livePayTos.push(a.payTo.toLowerCase());
+            validAcceptCount += 1;
+            if (typeof a.payTo === "string" && a.payTo.trim()) livePayTos.push(a.payTo.trim().toLowerCase());
             if (typeof a.network === "string" && a.network.trim()) declaredNetworks.push(a.network.trim());
             if (typeof a.maxTimeoutSeconds === "number" && a.maxTimeoutSeconds > maxTimeoutSeconds) {
               maxTimeoutSeconds = a.maxTimeoutSeconds;
@@ -232,17 +250,54 @@ export async function preflightX402(rawUrl, opts = {}) {
           }
         }
 
-        if (!hasOutputSchema) flags |= FLAGS.MISSING_OUTPUT_SCHEMA;
-        if (maxTimeoutSeconds > 3600) flags |= FLAGS.LONG_REPLAY_TIMEOUT;
+        const uniqueNetworks = Array.from(new Set(declaredNetworks));
+        const uniquePayTos = Array.from(new Set(livePayTos));
 
-        if (opts.expectedPayTo) {
-          const expected = opts.expectedPayTo.toLowerCase();
-          if (livePayTos.length > 0 && !livePayTos.includes(expected)) {
-            flags |= FLAGS.PAYTO_MISMATCH;
+        if (validAcceptCount === 0) {
+          flags |= FLAGS.NOT_PAYABLE;
+        } else {
+          if (!decl.hasOutputSchema) flags |= FLAGS.MISSING_OUTPUT_SCHEMA;
+          if (maxTimeoutSeconds > 3600) flags |= FLAGS.LONG_REPLAY_TIMEOUT;
+          if (badUsdtDomain) flags |= FLAGS.BAD_USDT_DOMAIN;
+          if (opts.network && !networkMatches(uniqueNetworks, opts.network)) {
+            flags |= FLAGS.NETWORK_MISMATCH;
+          }
+          if (opts.expectedPayTo) {
+            const expected = opts.expectedPayTo.trim().toLowerCase();
+            if (uniquePayTos.length === 0 || !uniquePayTos.includes(expected)) {
+              flags |= FLAGS.PAYTO_MISMATCH;
+            }
           }
         }
+
+        finalResult = {
+          url: parsedUrl.toString(),
+          method,
+          httpStatus,
+          latencyMs: Date.now() - t0,
+          outcome: validAcceptCount > 0 ? "valid_402" : "invalid_402_no_accepts",
+          headerBytes,
+          headerThresholds: { warnBytes: HEADER_WARN_BYTES, blockBytes: HEADER_BLOCK_BYTES },
+          bodyBytes,
+          hasBazaarOutputExample: decl.hasBazaarOutputExample,
+          hasLegacyOutputSchema: decl.hasLegacyOutputSchema,
+          hasOutputSchema: decl.hasOutputSchema,
+          maxTimeoutSeconds,
+          badUsdtDomain,
+          declaredNetworks: uniqueNetworks,
+          livePayTos: uniquePayTos,
+          parseError,
+          riskFlags: flags,
+          flags: decodeFlagNames(flags),
+          verdict: computeVerdict(flags),
+        };
         break;
-      } else if (httpStatus >= 200 && httpStatus < 300) {
+      }
+
+      // Non-402 response: record candidate and try next method (e.g. POST) if available
+      let flags = FLAGS.NOT_PAYABLE;
+      let outcome;
+      if (httpStatus >= 200 && httpStatus < 300) {
         const trimmed = bodyText.trim();
         const isEmpty =
           trimmed.length === 0 ||
@@ -253,41 +308,67 @@ export async function preflightX402(rawUrl, opts = {}) {
           trimmed === '{"items":[]}';
         outcome = isEmpty ? "empty_200" : "unexpected_200";
         if (isEmpty) flags |= FLAGS.EMPTY_OR_NON_JSON_200;
-        break;
       } else {
         outcome = `http_${httpStatus}`;
         if (httpStatus >= 500 || httpStatus === 404) flags |= FLAGS.UNREACHABLE_ENDPOINT;
-        break;
+      }
+
+      const candidate = {
+        url: parsedUrl.toString(),
+        method,
+        httpStatus,
+        latencyMs: Date.now() - t0,
+        outcome,
+        headerBytes: 0,
+        headerThresholds: { warnBytes: HEADER_WARN_BYTES, blockBytes: HEADER_BLOCK_BYTES },
+        bodyBytes,
+        hasBazaarOutputExample: false,
+        hasLegacyOutputSchema: false,
+        hasOutputSchema: false,
+        maxTimeoutSeconds: 0,
+        badUsdtDomain: false,
+        declaredNetworks: [],
+        livePayTos: [],
+        parseError: null,
+        riskFlags: flags,
+        flags: decodeFlagNames(flags),
+        verdict: computeVerdict(flags),
+      };
+
+      // Prefer a non-405/404 candidate if the first attempt was 404/405
+      if (!bestNon402 || ((bestNon402.httpStatus === 404 || bestNon402.httpStatus === 405) && httpStatus !== 404 && httpStatus !== 405)) {
+        bestNon402 = candidate;
       }
     } catch (err) {
-      outcome = "unreachable";
-      flags |= FLAGS.UNREACHABLE_ENDPOINT;
-      parseError = String(err?.message || err).slice(0, 120);
+      if (!bestNon402) {
+        const flags = FLAGS.UNREACHABLE_ENDPOINT | FLAGS.NOT_PAYABLE;
+        bestNon402 = {
+          url: parsedUrl.toString(),
+          method,
+          httpStatus: 0,
+          latencyMs: Date.now() - t0,
+          outcome: "unreachable",
+          headerBytes: 0,
+          headerThresholds: { warnBytes: HEADER_WARN_BYTES, blockBytes: HEADER_BLOCK_BYTES },
+          bodyBytes: 0,
+          hasBazaarOutputExample: false,
+          hasLegacyOutputSchema: false,
+          hasOutputSchema: false,
+          maxTimeoutSeconds: 0,
+          badUsdtDomain: false,
+          declaredNetworks: [],
+          livePayTos: [],
+          parseError: String(err?.message || err).slice(0, 120),
+          riskFlags: flags,
+          flags: decodeFlagNames(flags),
+          verdict: computeVerdict(flags),
+        };
+      }
       break;
     }
   }
 
-  return {
-    url: parsedUrl.toString(),
-    method: methodUsed,
-    httpStatus,
-    latencyMs: Date.now() - t0,
-    outcome,
-    headerBytes,
-    headerThresholds: { warnBytes: HEADER_WARN_BYTES, blockBytes: HEADER_BLOCK_BYTES },
-    bodyBytes,
-    hasBazaarOutputExample,
-    hasLegacyOutputSchema,
-    hasOutputSchema,
-    maxTimeoutSeconds,
-    badUsdtDomain,
-    declaredNetworks: Array.from(new Set(declaredNetworks)),
-    livePayTos: Array.from(new Set(livePayTos)),
-    parseError,
-    riskFlags: flags,
-    flags: decodeFlagNames(flags),
-    verdict: computeVerdict(flags),
-  };
+  return finalResult || bestNon402;
 }
 
 /**
@@ -383,16 +464,47 @@ export class Verify402BlockedError extends Error {
   }
 }
 
+function hasPaymentHeader(input, init) {
+  const check = (h) => {
+    if (!h) return false;
+    if (typeof Headers !== "undefined" && h instanceof Headers) {
+      return Boolean(h.get("payment-signature") || h.get("x-payment"));
+    }
+    if (Array.isArray(h)) {
+      return h.some(([k]) => /^(payment-signature|x-payment)$/i.test(String(k)));
+    }
+    if (typeof h === "object") {
+      return Object.keys(h).some((k) => /^(payment-signature|x-payment)$/i.test(k));
+    }
+    return false;
+  };
+  if (check(init?.headers)) return true;
+  if (typeof Request !== "undefined" && input instanceof Request && check(input.headers)) return true;
+  return false;
+}
+
 /**
- * Drop-in fetch wrapper that runs Verify402 preflight before executing a paid request.
+ * Drop-in fetch wrapper that runs Verify402 preflight before executing an unpaid/initial x402 request.
+ * Uses the actual request method and skips duplicate preflight when a PAYMENT-SIGNATURE / X-PAYMENT retry header is already attached.
  */
 export function createGuardedFetch(opts = {}) {
   const baseFetch = opts.fetchFn ?? fetch;
   const blockOnWarn = Boolean(opts.blockOnWarn);
+  const skipWhenPaymentHeaderPresent = opts.skipWhenPaymentHeaderPresent !== false;
   return async function guardedFetch(input, init) {
+    if (skipWhenPaymentHeaderPresent && hasPaymentHeader(input, init)) {
+      return await baseFetch(input, init);
+    }
     const targetUrl = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+    const reqMethod = (
+      init?.method ||
+      (typeof Request !== "undefined" && input instanceof Request ? input.method : undefined) ||
+      opts.method ||
+      "GET"
+    ).toUpperCase();
     const report = await preflightX402(targetUrl, {
       ...opts,
+      method: reqMethod,
       fetchFn: opts.preflightFetchFn ?? baseFetch,
     });
     if (report.verdict === "BLOCK" || (blockOnWarn && report.verdict === "WARN")) {

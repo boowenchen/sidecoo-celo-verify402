@@ -97,6 +97,10 @@ test("deep-audit paid flow strictly executes verify -> runAudit -> settle -> 200
   const fakeFetch = async (url, init) => {
     const u = String(url);
     assert.equal(init.headers["X-API-Key"], "test-key");
+    const parsedBody = JSON.parse(init.body);
+    assert.equal(parsedBody.x402Version, 2, `facilitator ${u} must include top-level x402Version: 2`);
+    assert.ok(parsedBody.paymentPayload, "must include paymentPayload");
+    assert.ok(parsedBody.paymentRequirements, "must include paymentRequirements");
     if (u.endsWith("/verify")) {
       trace.push("verify");
       return new Response(JSON.stringify({ isValid: true }), { status: 200 });
@@ -400,4 +404,34 @@ test("fetchLastDelivered: supports explicit multichain network (Base eip155:8453
   assert.deepEqual(seen, ["eip155:8453"]);
   assert.equal(out.status, "delivered");
   assert.equal(out.recordUrl, "https://vet402.com/observatory/e/base-1");
+});
+
+test("deep-audit paid flow surfaces invalidReason when facilitator /verify returns HTTP 400", async () => {
+  const payHeader = safeBase64Encode(JSON.stringify({ x402Version: 2, payload: { sig: "0xbad" } }));
+  const fakeFetch = async (url, init) => {
+    assert.equal(JSON.parse(init.body).x402Version, 2);
+    return new Response(JSON.stringify({ isValid: false, invalidReason: "expired_authorization" }), { status: 400 });
+  };
+  const out = await executePaidDeepAudit({
+    paymentSignatureHeader: payHeader,
+    paymentRequirements: { amount: "1000" },
+    facilitatorUrl: "https://api.x402.celo.org",
+    facilitatorApiKey: "test-key",
+    fetchFn: fakeFetch,
+    runAudit: async () => [{ ok: true }],
+  });
+  assert.equal(out.status, 402);
+  assert.equal(out.settlementStatus, "verify_failed");
+  assert.match(out.error, /expired_authorization/);
+});
+
+test("NOT_PAYABLE, NETWORK_MISMATCH, and BAD_USDT_DOMAIN all map to BLOCK verdict", () => {
+  for (const [flag, name] of [
+    [FLAGS.NOT_PAYABLE, "NOT_PAYABLE"],
+    [FLAGS.NETWORK_MISMATCH, "NETWORK_MISMATCH"],
+    [FLAGS.BAD_USDT_DOMAIN, "BAD_USDT_DOMAIN"],
+  ]) {
+    assert.equal(computeX402Verdict(flag), "BLOCK");
+    assert.deepEqual(decodeFlagNames(flag), [name]);
+  }
 });

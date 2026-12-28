@@ -79,8 +79,19 @@ def fetch_base_discovery_sample(max_endpoints: int = 60, max_pages: int = 8, pag
                 continue
             seen_urls.add(res_url)
             host_counts[host] += 1
+            declared_method = None
+            meta = it.get('metadata') if isinstance(it.get('metadata'), dict) else {}
+            if isinstance(meta.get('method'), str) and meta['method'].strip():
+                declared_method = meta['method'].strip().upper()
+            if not declared_method:
+                for a in base_accepts:
+                    os_in = ((a.get('outputSchema') or {}).get('input') if isinstance(a.get('outputSchema'), dict) else None)
+                    if isinstance(os_in, dict) and isinstance(os_in.get('method'), str) and os_in['method'].strip():
+                        declared_method = os_in['method'].strip().upper()
+                        break
             selected.append({
                 'resource': res_url,
+                'method': declared_method,
                 'description': str(it.get('description') or '')[:160],
                 'basePayTos': sorted({str(a.get('payTo', '')).lower() for a in base_accepts if a.get('payTo')}),
                 'assets': sorted({str(a.get('asset', '')).lower() for a in base_accepts if a.get('asset')}),
@@ -101,113 +112,159 @@ def fetch_base_discovery_sample(max_endpoints: int = 60, max_pages: int = 8, pag
     }
 
 
-def probe_base_endpoint(item: dict[str, Any], timeout: int = 10) -> dict[str, Any]:
+def probe_base_endpoint(item: dict[str, Any], timeout: int = 15) -> dict[str, Any]:
     url = item['resource']
     decl_paytos = set(item.get('basePayTos') or [])
-    method_used = 'GET'
-    http_status = 0
-    header_bytes = 0
-    body_bytes = 0
-    raw_header = ''
-    has_bazaar = False
-    has_legacy = False
-    has_schema = False
-    max_timeout = 0
-    live_paytos: list[str] = []
-    payto_mismatch = False
-    outcome = 'unreachable'
-    parse_error = None
+    pref = str(item.get('method') or '').upper()
+    methods = ('POST', 'GET') if pref == 'POST' else ('GET', 'POST')
+    best_non402: dict[str, Any] | None = None
 
-    for method in ('GET', 'POST'):
-        method_used = method
-        try:
-            body_data = b'{}' if method == 'POST' else None
-            headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json'}
-            if method == 'POST':
-                headers['Content-Type'] = 'application/json'
+    for method in methods:
+        body_data = b'{}' if method == 'POST' else None
+        headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json'}
+        if method == 'POST':
+            headers['Content-Type'] = 'application/json'
+        http_status = 0
+        resp_headers: dict[str, str] = {}
+        raw_body = b''
+        last_exc: Exception | None = None
+        for attempt in range(2):
+            last_exc = None
             req = urllib.request.Request(url, data=body_data, headers=headers, method=method)
             try:
                 with urllib.request.urlopen(req, timeout=timeout) as r:
                     http_status = r.status
                     resp_headers = dict(r.headers.items())
                     raw_body = r.read(65536)
+                break
             except urllib.error.HTTPError as e:
                 http_status = e.code
                 resp_headers = dict(e.headers.items()) if e.headers else {}
                 raw_body = e.read(65536) if e.fp else b''
-
-            if http_status == 405 and method == 'GET':
-                continue
-
-            body_bytes = len(raw_body)
-            body_text = raw_body.decode('utf-8', errors='replace')
-
-            if http_status == 402:
-                outcome = 'valid_402'
-                pr = ''
-                for k, v in resp_headers.items():
-                    if k.lower() in ('payment-required', 'x-payment-required'):
-                        pr = v
-                        break
-                raw_header = pr
-                header_bytes = len(pr.encode('utf-8'))
-                parsed = None
-                try:
-                    if pr:
-                        pad = '=' * ((4 - len(pr) % 4) % 4)
-                        parsed = json.loads(base64.b64decode(pr + pad).decode('utf-8', errors='replace'))
-                    elif body_text.strip():
-                        parsed = json.loads(body_text)
-                except Exception as exc:
-                    parse_error = str(exc)[:120]
-
-                decl = scan_celo.extract_output_declaration(parsed)
-                has_bazaar = decl['has_bazaar_output_example']
-                has_legacy = decl['has_legacy_output_schema']
-                has_schema = decl['has_output_declaration']
-
-                if isinstance(parsed, dict) and isinstance(parsed.get('accepts'), list):
-                    for a in parsed['accepts']:
-                        if not isinstance(a, dict):
-                            continue
-                        net = str(a.get('network', '')).strip().lower()
-                        if net in (BASE_NETWORK, 'base', '') and isinstance(a.get('payTo'), str):
-                            live_paytos.append(a['payTo'].lower())
-                        mt = a.get('maxTimeoutSeconds')
-                        if isinstance(mt, (int, float)) and mt > max_timeout:
-                            max_timeout = int(mt)
-                    live_set = set(live_paytos)
-                    if decl_paytos and live_set and not (decl_paytos & live_set):
-                        payto_mismatch = True
                 break
-            elif 200 <= http_status < 300:
-                t = body_text.strip()
-                outcome = 'empty_200' if t in ('', '{}', '[]', 'null', '{"data":[]}', '{"items":[]}') else 'unexpected_200'
-                break
-            else:
-                outcome = f'http_{http_status}'
-                break
-        except Exception as exc:
-            outcome = 'unreachable'
-            parse_error = str(exc)[:120]
-            break
+            except Exception as exc:
+                last_exc = exc
+                if attempt == 0:
+                    continue
 
-    return {
-        'url': url,
-        'method': method_used,
-        'http_status': http_status,
-        'outcome': outcome,
-        'header_bytes': header_bytes,
-        'body_bytes': body_bytes,
-        'raw_payment_required_header': raw_header,
-        'has_bazaar_output_example': has_bazaar,
-        'has_legacy_output_schema': has_legacy,
-        'has_live_schema': has_schema,
-        'max_timeout_seconds': max_timeout,
-        'live_payTos': sorted(set(live_paytos)),
-        'payto_mismatch': payto_mismatch,
-        'parse_error': parse_error,
-    }
+        if last_exc is not None:
+            if best_non402 is None:
+                best_non402 = {
+                    'url': url,
+                    'method': method,
+                    'http_status': 0,
+                    'outcome': 'unreachable',
+                    'header_bytes': 0,
+                    'body_bytes': 0,
+                    'raw_payment_required_header': '',
+                    'has_bazaar_output_example': False,
+                    'has_legacy_output_schema': False,
+                    'has_live_schema': False,
+                    'max_timeout_seconds': 0,
+                    'valid_accept_count': 0,
+                    'has_base_network': False,
+                    'live_networks': [],
+                    'live_payTos': [],
+                    'payto_mismatch': False,
+                    'parse_error': str(last_exc)[:120],
+                }
+            continue
+
+        body_bytes = len(raw_body)
+        body_text = raw_body.decode('utf-8', errors='replace')
+
+        if http_status == 402:
+            pr = ''
+            for k, v in resp_headers.items():
+                if k.lower() in ('payment-required', 'x-payment-required'):
+                    pr = v
+                    break
+            raw_header = pr
+            header_bytes = len(pr.encode('utf-8'))
+            parsed = None
+            parse_error = None
+            try:
+                if pr:
+                    norm = pr.replace('-', '+').replace('_', '/')
+                    pad = '=' * ((4 - len(norm) % 4) % 4)
+                    parsed = json.loads(base64.b64decode(norm + pad).decode('utf-8', errors='replace'))
+                elif body_text.strip():
+                    parsed = json.loads(body_text)
+            except Exception as exc:
+                parse_error = str(exc)[:120]
+
+            decl = scan_celo.extract_output_declaration(parsed)
+            accepts = parsed.get('accepts') if isinstance(parsed, dict) and isinstance(parsed.get('accepts'), list) else []
+            valid_accept_count = sum(1 for a in accepts if isinstance(a, dict))
+            live_paytos: list[str] = []
+            live_networks: list[str] = []
+            max_timeout = 0
+            for a in accepts:
+                if not isinstance(a, dict):
+                    continue
+                net = str(a.get('network', '')).strip().lower()
+                if net:
+                    live_networks.append(net)
+                if net in (BASE_NETWORK, 'base', '') and isinstance(a.get('payTo'), str):
+                    live_paytos.append(a['payTo'].lower())
+                mt = a.get('maxTimeoutSeconds')
+                if isinstance(mt, (int, float)) and mt > max_timeout:
+                    max_timeout = int(mt)
+
+            has_base_network = any(n in (BASE_NETWORK, 'base', 'base-mainnet') for n in live_networks) if live_networks else False
+            live_set = set(live_paytos)
+            payto_mismatch = bool(decl_paytos and live_set and not (decl_paytos & live_set))
+
+            return {
+                'url': url,
+                'method': method,
+                'http_status': 402,
+                'outcome': 'valid_402' if valid_accept_count > 0 else 'invalid_402_no_accepts',
+                'header_bytes': header_bytes,
+                'body_bytes': body_bytes,
+                'raw_payment_required_header': raw_header,
+                'has_bazaar_output_example': decl['has_bazaar_output_example'],
+                'has_legacy_output_schema': decl['has_legacy_output_schema'],
+                'has_live_schema': decl['has_output_declaration'],
+                'max_timeout_seconds': max_timeout,
+                'valid_accept_count': valid_accept_count,
+                'has_base_network': has_base_network,
+                'live_networks': sorted(set(live_networks)),
+                'live_payTos': sorted(live_set),
+                'payto_mismatch': payto_mismatch,
+                'parse_error': parse_error,
+            }
+
+        if 200 <= http_status < 300:
+            t = body_text.strip()
+            outcome = 'empty_200' if t in ('', '{}', '[]', 'null', '{"data":[]}', '{"items":[]}') else 'unexpected_200'
+        else:
+            outcome = f'http_{http_status}'
+
+        cand = {
+            'url': url,
+            'method': method,
+            'http_status': http_status,
+            'outcome': outcome,
+            'header_bytes': 0,
+            'body_bytes': body_bytes,
+            'raw_payment_required_header': '',
+            'has_bazaar_output_example': False,
+            'has_legacy_output_schema': False,
+            'has_live_schema': False,
+            'max_timeout_seconds': 0,
+            'valid_accept_count': 0,
+            'has_base_network': False,
+            'live_networks': [],
+            'live_payTos': [],
+            'payto_mismatch': False,
+            'parse_error': None,
+        }
+        if best_non402 is None or (best_non402['http_status'] in (404, 405, 0) and http_status not in (404, 405, 0)):
+            best_non402 = cand
+
+    assert best_non402 is not None
+    return best_non402
 
 
 def build_base_epoch(epoch_id: int, probe_results: list[dict[str, Any]], discovery_meta: dict[str, Any], registry_addr: str) -> dict[str, Any]:
@@ -223,26 +280,36 @@ def build_base_epoch(epoch_id: int, probe_results: list[dict[str, Any]], discove
 
         flags = 0
         if r['outcome'] == 'valid_402':
-            if not r['has_live_schema']:
-                flags |= build_epoch.FLAG_MISSING_OUTPUT_SCHEMA
-            if r['header_bytes'] > build_epoch.HEADER_BLOCK_BYTES:
-                flags |= build_epoch.FLAG_HEADER_OVERFLOW_16KB
-            elif r['header_bytes'] > build_epoch.HEADER_WARN_BYTES:
-                flags |= build_epoch.FLAG_LARGE_HEADER_8KB
-            if r['max_timeout_seconds'] > 3600:
-                flags |= build_epoch.FLAG_LONG_REPLAY_TIMEOUT
-            if r['payto_mismatch']:
-                flags |= build_epoch.FLAG_PAYTO_MISMATCH
-        elif r['outcome'] == 'empty_200':
-            flags |= build_epoch.FLAG_EMPTY_OR_NON_JSON_200
-        elif r['outcome'] == 'unreachable' or r['http_status'] >= 500 or r['http_status'] == 404:
-            flags |= build_epoch.FLAG_UNREACHABLE_ENDPOINT
+            if r.get('valid_accept_count', 1) == 0:
+                flags |= build_epoch.FLAG_NOT_PAYABLE
+            else:
+                if not r['has_live_schema']:
+                    flags |= build_epoch.FLAG_MISSING_OUTPUT_SCHEMA
+                if r['header_bytes'] > build_epoch.HEADER_BLOCK_BYTES:
+                    flags |= build_epoch.FLAG_HEADER_OVERFLOW_16KB
+                elif r['header_bytes'] > build_epoch.HEADER_WARN_BYTES:
+                    flags |= build_epoch.FLAG_LARGE_HEADER_8KB
+                if r['max_timeout_seconds'] > 3600:
+                    flags |= build_epoch.FLAG_LONG_REPLAY_TIMEOUT
+                if r['payto_mismatch']:
+                    flags |= build_epoch.FLAG_PAYTO_MISMATCH
+                if r.get('has_base_network') is False:
+                    flags |= build_epoch.FLAG_NETWORK_MISMATCH
+        else:
+            flags |= build_epoch.FLAG_NOT_PAYABLE
+            if r['outcome'] == 'empty_200':
+                flags |= build_epoch.FLAG_EMPTY_OR_NON_JSON_200
+            if r['outcome'] == 'unreachable' or r['http_status'] >= 500 or r['http_status'] == 404:
+                flags |= build_epoch.FLAG_UNREACHABLE_ENDPOINT
 
         block_mask = (
             build_epoch.FLAG_HEADER_OVERFLOW_16KB
             | build_epoch.FLAG_EMPTY_OR_NON_JSON_200
             | build_epoch.FLAG_PAYTO_MISMATCH
             | build_epoch.FLAG_UNREACHABLE_ENDPOINT
+            | build_epoch.FLAG_NOT_PAYABLE
+            | build_epoch.FLAG_NETWORK_MISMATCH
+            | build_epoch.FLAG_BAD_USDT_DOMAIN
         )
         verdict = build_epoch.VERDICT_BLOCK if (flags & block_mask) else (build_epoch.VERDICT_WARN if flags else build_epoch.VERDICT_ALLOW)
         verdict_name = {1: 'ALLOW', 2: 'WARN', 3: 'BLOCK'}[verdict]
@@ -252,6 +319,7 @@ def build_base_epoch(epoch_id: int, probe_results: list[dict[str, Any]], discove
             'chainId': BASE_CHAIN_ID,
             'network': BASE_NETWORK,
             'target': url,
+            'method': str(r.get('method') or 'GET').upper(),
             'httpStatus': r['http_status'],
             'outcome': r['outcome'],
             'headerBytes': r['header_bytes'],
@@ -353,7 +421,7 @@ def main() -> None:
         print(f'BASE DISCOVERY: sampled={disc["sampledCount"]} uniqueHosts={disc["uniqueHosts"]} globalTotal={disc["reportedGlobalTotal"]}')
 
         results = []
-        with ThreadPoolExecutor(max_workers=10) as ex:
+        with ThreadPoolExecutor(max_workers=6) as ex:
             futs = [ex.submit(probe_base_endpoint, it) for it in disc['items']]
             for f in as_completed(futs):
                 results.append(f.result())

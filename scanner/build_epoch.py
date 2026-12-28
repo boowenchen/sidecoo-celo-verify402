@@ -50,6 +50,9 @@ FLAG_LONG_REPLAY_TIMEOUT   = 1 << 5
 FLAG_UNREACHABLE_ENDPOINT  = 1 << 6
 FLAG_ZERO_SERVICES         = 1 << 7
 FLAG_LARGE_HEADER_8KB      = 1 << 8  # 8,193..16,384 B -> WARN only
+FLAG_NOT_PAYABLE           = 1 << 9  # Non-402 or 402 without valid accepts[] -> BLOCK
+FLAG_NETWORK_MISMATCH      = 1 << 10 # Requested network not offered -> BLOCK
+FLAG_BAD_USDT_DOMAIN       = 1 << 11 # Celo USDT EIP-712 domain mismatch -> BLOCK
 
 HEADER_WARN_BYTES = 8192
 HEADER_BLOCK_BYTES = 16384
@@ -217,26 +220,37 @@ def build_epoch_document(
         http_status = int(r.get('http_status') or 0)
 
         flags = 0
-        if not has_decl and outcome in ('valid_402', 'http_402'):
-            flags |= FLAG_MISSING_OUTPUT_SCHEMA
-        if header_bytes > HEADER_BLOCK_BYTES:
-            flags |= FLAG_HEADER_OVERFLOW_16KB
-        elif header_bytes > HEADER_WARN_BYTES:
-            flags |= FLAG_LARGE_HEADER_8KB
-        if outcome in ('empty_200', 'unexpected_200'):
-            flags |= FLAG_EMPTY_OR_NON_JSON_200
-        if r.get('payto_mismatch'):
-            flags |= FLAG_PAYTO_MISMATCH
-        if max_timeout > 3600:
-            flags |= FLAG_LONG_REPLAY_TIMEOUT
-        if outcome == 'unreachable' or http_status >= 500 or http_status == 404:
-            flags |= FLAG_UNREACHABLE_ENDPOINT
+        if outcome in ('valid_402', 'http_402'):
+            if r.get('valid_accept_count', 1) == 0:
+                flags |= FLAG_NOT_PAYABLE
+            else:
+                if not has_decl:
+                    flags |= FLAG_MISSING_OUTPUT_SCHEMA
+                if header_bytes > HEADER_BLOCK_BYTES:
+                    flags |= FLAG_HEADER_OVERFLOW_16KB
+                elif header_bytes > HEADER_WARN_BYTES:
+                    flags |= FLAG_LARGE_HEADER_8KB
+                if r.get('payto_mismatch'):
+                    flags |= FLAG_PAYTO_MISMATCH
+                if max_timeout > 3600:
+                    flags |= FLAG_LONG_REPLAY_TIMEOUT
+                if r.get('bad_usdt_domain'):
+                    flags |= FLAG_BAD_USDT_DOMAIN
+        else:
+            flags |= FLAG_NOT_PAYABLE
+            if outcome in ('empty_200', 'unexpected_200'):
+                flags |= FLAG_EMPTY_OR_NON_JSON_200
+            if outcome == 'unreachable' or http_status >= 500 or http_status == 404:
+                flags |= FLAG_UNREACHABLE_ENDPOINT
 
         if flags & (
             FLAG_HEADER_OVERFLOW_16KB
             | FLAG_PAYTO_MISMATCH
             | FLAG_EMPTY_OR_NON_JSON_200
             | FLAG_UNREACHABLE_ENDPOINT
+            | FLAG_NOT_PAYABLE
+            | FLAG_NETWORK_MISMATCH
+            | FLAG_BAD_USDT_DOMAIN
         ):
             verdict = VERDICT_BLOCK
         elif flags != 0:
@@ -252,6 +266,7 @@ def build_epoch_document(
             'chainId': chain_id,
             'epochId': epoch_id,
             'target': url,
+            'method': str(r.get('method') or 'GET').upper(),
             'host': host,
             'httpStatus': http_status,
             'headerBytes': header_bytes,

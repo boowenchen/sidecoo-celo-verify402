@@ -2,61 +2,63 @@
   "chain": "base",
   "chainId": 8453,
   "registry": "0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550",
-  "epoch": 1,
-  "generatedAtUtc": "2026-12-28T09:03:21.681305+00:00",
-  "merkleRoot": "0x815056b48d41c0b3364d732947b0cf51adc1281d2deed6cb451672f268556400",
+  "epoch": 2,
+  "generatedAtUtc": "2026-12-28T09:47:17.975996+00:00",
+  "merkleRoot": "0xb2843c4b77f77ee964e61184f0c59a07d94c9d49a7592d4b1b2e992bbf33b348",
   "summary": {
-    "totalAudited": 50,
-    "x402Endpoints": 50,
+    "totalAudited": 60,
+    "x402Endpoints": 60,
     "erc8004Agents": 0,
-    "uniqueX402Hosts": 39,
-    "uniqueX402PayTos": 35,
-    "reportedCdpDiscoveryTotal": 58930,
-    "issuesFound": 15,
+    "uniqueX402Hosts": 47,
+    "uniqueX402PayTos": 47,
+    "reportedCdpDiscoveryTotal": 58973,
+    "issuesFound": 13,
     "verdicts": {
-      "ALLOW": 35,
-      "WARN": 11,
-      "BLOCK": 4
+      "ALLOW": 47,
+      "WARN": 13,
+      "BLOCK": 0
     },
     "headerThresholds": {
       "warnBytes": 8192,
       "blockBytes": 16384
     },
     "x402Highlights": {
-      "bazaarOutputExampleCount": 40,
+      "bazaarOutputExampleCount": 54,
       "legacyOutputSchemaCount": 0,
       "missingOutputDeclaration": 6,
       "headerOverflowGt16KB": 0,
-      "largeHeader8KBto16KB": 5,
+      "largeHeader8KBto16KB": 7,
       "payToMismatch": 0,
       "emptyOrNonJson200": 0,
-      "unreachable": 4
+      "unreachable": 0
     }
   },
   "vet402DeliveryDrift": {
     "enabled": true,
     "network": "eip155:8453",
-    "sampledDistinctEndpoints": 15,
-    "delivered": 5,
+    "sampledDistinctEndpoints": 20,
+    "delivered": 10,
     "noneOnRecord": 10,
     "unavailable": 0,
-    "driftAllowWithoutDeliveryCount": 7,
-    "driftWarnWithDeliveryCount": 1,
+    "driftAllowWithoutDeliveryCount": 8,
+    "driftWarnWithDeliveryCount": 3,
     "driftAllowWithoutDeliverySample": [
+      "https://agent.massive.com/v2/aggs/ticker/:stocksTicker/range/:multiplier/:timespan/:from/:to",
       "https://api.agents-trust.com/recommend",
       "https://api.agentsearchhq.com/x402/v1/news",
       "https://api.agentsearchhq.com/x402/v1/search",
-      "https://api.clawfetch.ai/fetch",
-      "https://api.gondola-ai.com/v1/chat/completions"
+      "https://api.clawfetch.ai/fetch"
     ],
     "driftWarnWithDeliverySample": [
-      "https://api.402rates.com/v1/ping"
+      "https://api.402rates.com/v1/ping",
+      "https://api.exa.ai/contents",
+      "https://api.exa.ai/search"
     ]
   },
   "onchain": {
-    "txHash": "0x1a185c24a667afd6748b8aa9191b889944522a5255ba23affe02c7cae9541deb",
-    "blockNumber": 76291226,
-    "gasUsed": 231354,
+    "txHash": "0x76ea1a89ad825399111bbc27a4fc7aba3323cd2b0ba787027dfca54cfdd2ce73",
+    "blockNumber": 76304678,
+    "gasUsed": 197166,
     "publisher": "0xD784b877c45Df3658d1cFE1007ef938EE4B54B42"
   }
 }

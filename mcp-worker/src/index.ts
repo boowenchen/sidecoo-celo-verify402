@@ -26,6 +26,8 @@ import {
   executePaidDeepAudit,
   extractOutputDeclaration,
   fetchLastDelivered,
+  networkMatches,
+  normalizeNetworkId,
   safeBase64Decode,
   safeBase64Encode,
   type RateLimitStore,
@@ -87,26 +89,120 @@ export interface Env {
 }
 
 const VET402_CACHE_TTL_SECONDS = 600;
-const BASE_RPC_URLS = ["https://mainnet.base.org", "https://base-rpc.publicnode.com"];
+const EPOCH_CACHE_TTL_SECONDS = 300;
+const BASE_CHAIN_ID = 8453;
+const BASE_RPC_URLS = [
+  "https://mainnet.base.org",
+  "https://base-rpc.publicnode.com",
+  "https://1rpc.io/base",
+];
+let lastKnownBaseEpoch: number | null = null;
+
+async function withBaseClient<T>(fn: (client: ReturnType<typeof createPublicClient>) => Promise<T>): Promise<T> {
+  const attempts = BASE_RPC_URLS.map((rpcUrl) => {
+    const client = createPublicClient({
+      transport: http(rpcUrl, { timeout: 6000, retryCount: 0 }),
+    });
+    return fn(client);
+  });
+  return await Promise.any(attempts);
+}
 
 async function readBaseLatestEpoch(baseRegistryAddr: string | undefined): Promise<number | null> {
   if (!baseRegistryAddr || !isAddress(baseRegistryAddr)) return null;
   const addr = getAddress(baseRegistryAddr);
-  // latestEpochId() selector = 0x5c36b186? Let's encode via viem encodeFunctionData/client instead.
-  for (const rpcUrl of BASE_RPC_URLS) {
-    try {
-      const client = createPublicClient({
-        transport: http(rpcUrl, { timeout: 4000, retryCount: 0 }),
-      });
-      const ep = await client.readContract({
+  let cacheKey: Request | null = null;
+  let edgeCache: Cache | null = null;
+  try {
+    cacheKey = new Request(`https://verify402-edge-cache.internal/base-epoch?addr=${addr}`, { method: "GET" });
+    edgeCache = (globalThis as any).caches?.default ?? null;
+    if (edgeCache) {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) {
+        const j = (await hit.json()) as { epoch?: number };
+        if (typeof j?.epoch === "number") {
+          lastKnownBaseEpoch = j.epoch;
+          return j.epoch;
+        }
+      }
+    }
+  } catch {}
+  try {
+    const ep = await withBaseClient((c) =>
+      c.readContract({
         address: addr,
         abi: EPOCH_REGISTRY_ABI,
         functionName: "latestEpochId",
-      });
-      return Number(ep);
-    } catch {}
+      })
+    );
+    const val = Number(ep);
+    lastKnownBaseEpoch = val;
+    if (edgeCache && cacheKey) {
+      try {
+        await edgeCache.put(
+          cacheKey,
+          new Response(JSON.stringify({ epoch: val }), {
+            headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" },
+          })
+        );
+      } catch {}
+    }
+    return val;
+  } catch {
+    return lastKnownBaseEpoch;
   }
-  return null;
+}
+
+async function fetchCachedJson(url: string, ttlSeconds = EPOCH_CACHE_TTL_SECONDS): Promise<any | null> {
+  let cacheKey: Request | null = null;
+  let edgeCache: Cache | null = null;
+  try {
+    cacheKey = new Request(`https://verify402-edge-cache.internal/json?url=${encodeURIComponent(url)}`, {
+      method: "GET",
+    });
+    edgeCache = (globalThis as any).caches?.default ?? null;
+    if (edgeCache) {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) return await hit.json();
+    }
+  } catch {}
+  try {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 5000);
+    const res = await fetch(url, {
+      headers: { Accept: "application/json", "User-Agent": "SidecooVerify402/1.2.1" },
+      signal: ac.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (edgeCache && cacheKey) {
+      try {
+        await edgeCache.put(
+          cacheKey,
+          new Response(JSON.stringify(data), {
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": `public, max-age=${ttlSeconds}`,
+            },
+          })
+        );
+      } catch {}
+    }
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLatestEpochSummary(chain: "celo" | "base") {
+  const file = chain === "base" ? "base-epoch-latest.json" : "epoch-latest.json";
+  const fromPages = await fetchCachedJson(`${DASHBOARD_URL}${file}`);
+  if (fromPages) return fromPages;
+  const fromRaw = await fetchCachedJson(
+    `https://raw.githubusercontent.com/boowenchen/sidecoo-celo-verify402/main/docs/${file}`
+  );
+  return fromRaw;
 }
 
 async function fetchLastDeliveredCached(
@@ -239,71 +335,96 @@ function isSafePublicUrl(raw: string): { ok: boolean; url?: URL; reason?: string
   }
 }
 
-async function preflightX402(rawUrl: string, env: Env = {}, requestedNetwork?: string) {
+async function preflightX402(
+  rawUrl: string,
+  env: Env = {},
+  requestedNetwork?: string,
+  requestedMethod?: string,
+  expectedPayTo?: string
+) {
   const check = isSafePublicUrl(rawUrl);
   if (!check.ok || !check.url) {
     return {
       url: rawUrl,
       verdict: "BLOCK",
-      riskFlags: FLAGS.UNREACHABLE_ENDPOINT,
-      flags: ["UNREACHABLE_ENDPOINT"],
+      riskFlags: FLAGS.UNREACHABLE_ENDPOINT | FLAGS.NOT_PAYABLE,
+      flags: decodeFlagNames(FLAGS.UNREACHABLE_ENDPOINT | FLAGS.NOT_PAYABLE),
       error: check.reason,
     };
   }
   const t0 = Date.now();
-  let flags = 0;
-  let httpStatus = 0;
-  let methodUsed = "GET";
-  let headerBytes = 0;
-  let bodyBytes = 0;
-  let hasBazaarOutputExample = false;
-  let hasLegacyOutputSchema = false;
-  let hasOutputSchema = false;
-  let maxTimeoutSeconds = 0;
-  const livePayTos: string[] = [];
-  const liveNetworks: string[] = [];
-  let badUsdtDomain = false;
-  let parseError: string | null = null;
-  let outcome = "unreachable";
+  const explicitMethod = requestedMethod ? requestedMethod.trim().toUpperCase() : "";
+  const methodsToTry: string[] = explicitMethod ? [explicitMethod] : ["GET", "POST"];
 
-  for (const method of ["GET", "POST"] as const) {
-    methodUsed = method;
+  let bestNon402: {
+    method: string;
+    httpStatus: number;
+    bodyBytes: number;
+    outcome: string;
+    parseError: string | null;
+    flags: number;
+  } | null = null;
+
+  let chosen402: {
+    method: string;
+    httpStatus: number;
+    headerBytes: number;
+    bodyBytes: number;
+    hasBazaarOutputExample: boolean;
+    hasLegacyOutputSchema: boolean;
+    hasOutputSchema: boolean;
+    maxTimeoutSeconds: number;
+    livePayTos: string[];
+    liveNetworks: string[];
+    badUsdtDomain: boolean;
+    parseError: string | null;
+    outcome: string;
+    flags: number;
+  } | null = null;
+
+  for (const method of methodsToTry) {
     try {
       let res: Response;
       if (check.url.origin === BASE_URL && check.url.pathname === "/api/v1/deep-audit") {
-        // Avoid Cloudflare Worker same-zone subrequest loop when self-auditing
-        if (method === "GET") continue;
-        const payload = buildX402PaymentRequiredPayload(BASE_URL, CELO_USDC, OWNER_PAYOUT);
-        const encoded = safeBase64Encode(JSON.stringify(payload));
-        res = jsonResp(payload, 402, { "PAYMENT-REQUIRED": encoded });
+        // Call the real in-process route handler to avoid Cloudflare same-zone subrequest loops
+        if (method === "POST") {
+          const fakeReq = new Request(check.url.toString(), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "User-Agent": "SidecooVerify402/1.2.1" },
+            body: "{}",
+          });
+          res = await handleDeepAudit(fakeReq, env);
+        } else {
+          res = jsonResp({ error: "Not found", docs: `${BASE_URL}/llms.txt` }, 404);
+        }
       } else {
         const ac = new AbortController();
         const timer = setTimeout(() => ac.abort(), 7500);
         res = await fetch(check.url.toString(), {
           method,
           headers:
-            method === "POST"
-              ? { "User-Agent": "SidecooVerify402/1.1", "Content-Type": "application/json" }
-              : { "User-Agent": "SidecooVerify402/1.1" },
-          body: method === "POST" ? "{}" : undefined,
+            method === "POST" || method === "PUT" || method === "PATCH"
+              ? { "User-Agent": "SidecooVerify402/1.2.1", "Content-Type": "application/json", Accept: "application/json" }
+              : { "User-Agent": "SidecooVerify402/1.2.1", Accept: "application/json" },
+          body: method === "POST" || method === "PUT" || method === "PATCH" ? "{}" : undefined,
           signal: ac.signal,
         });
         clearTimeout(timer);
       }
-      httpStatus = res.status;
-      if (httpStatus === 405 && method === "GET") continue;
 
+      const httpStatus = res.status;
       const bodyText = (await res.text()).slice(0, 16384);
-      bodyBytes = new TextEncoder().encode(bodyText).length;
+      const bodyBytes = new TextEncoder().encode(bodyText).length;
 
       if (httpStatus === 402) {
-        outcome = "valid_402";
+        let flags = 0;
         const pr = res.headers.get("payment-required") || res.headers.get("x-payment-required") || "";
-        headerBytes = new TextEncoder().encode(pr).length;
+        const headerBytes = new TextEncoder().encode(pr).length;
         const hdrCheck = classifyHeaderBytes(headerBytes);
         flags |= hdrCheck.flag;
 
         let parsed: any = null;
+        let parseError: string | null = null;
         try {
           if (pr) parsed = JSON.parse(safeBase64Decode(pr));
           else if (bodyText.trim()) parsed = JSON.parse(bodyText);
@@ -312,13 +433,17 @@ async function preflightX402(rawUrl: string, env: Env = {}, requestedNetwork?: s
         }
 
         const decl = extractOutputDeclaration(parsed);
-        hasBazaarOutputExample = decl.hasBazaarOutputExample;
-        hasLegacyOutputSchema = decl.hasLegacyOutputSchema;
-        hasOutputSchema = decl.hasOutputSchema;
+        const livePayTos: string[] = [];
+        const liveNetworks: string[] = [];
+        let maxTimeoutSeconds = 0;
+        let badUsdtDomain = false;
+        let validAcceptCount = 0;
 
         if (parsed && typeof parsed === "object" && Array.isArray(parsed.accepts)) {
           for (const a of parsed.accepts) {
-            if (typeof a.payTo === "string") livePayTos.push(a.payTo.toLowerCase());
+            if (!a || typeof a !== "object") continue;
+            validAcceptCount += 1;
+            if (typeof a.payTo === "string" && a.payTo.trim()) livePayTos.push(a.payTo.trim().toLowerCase());
             if (typeof a.network === "string" && a.network.trim()) liveNetworks.push(a.network.trim());
             if (typeof a.maxTimeoutSeconds === "number" && a.maxTimeoutSeconds > maxTimeoutSeconds) {
               maxTimeoutSeconds = a.maxTimeoutSeconds;
@@ -333,10 +458,50 @@ async function preflightX402(rawUrl: string, env: Env = {}, requestedNetwork?: s
             }
           }
         }
-        if (!hasOutputSchema) flags |= FLAGS.MISSING_OUTPUT_SCHEMA;
-        if (maxTimeoutSeconds > 3600) flags |= FLAGS.LONG_REPLAY_TIMEOUT;
+
+        const uniquePayTos = Array.from(new Set(livePayTos));
+        const uniqueNetworks = Array.from(new Set(liveNetworks));
+
+        if (validAcceptCount === 0) {
+          flags |= FLAGS.NOT_PAYABLE;
+        } else {
+          if (!decl.hasOutputSchema) flags |= FLAGS.MISSING_OUTPUT_SCHEMA;
+          if (maxTimeoutSeconds > 3600) flags |= FLAGS.LONG_REPLAY_TIMEOUT;
+          if (badUsdtDomain) flags |= FLAGS.BAD_USDT_DOMAIN;
+          if (requestedNetwork && requestedNetwork.trim() && !networkMatches(uniqueNetworks, requestedNetwork)) {
+            flags |= FLAGS.NETWORK_MISMATCH;
+          }
+          if (expectedPayTo && expectedPayTo.trim()) {
+            const want = expectedPayTo.trim().toLowerCase();
+            if (uniquePayTos.length === 0 || !uniquePayTos.includes(want)) {
+              flags |= FLAGS.PAYTO_MISMATCH;
+            }
+          }
+        }
+
+        chosen402 = {
+          method,
+          httpStatus,
+          headerBytes,
+          bodyBytes,
+          hasBazaarOutputExample: decl.hasBazaarOutputExample,
+          hasLegacyOutputSchema: decl.hasLegacyOutputSchema,
+          hasOutputSchema: decl.hasOutputSchema,
+          maxTimeoutSeconds,
+          livePayTos: uniquePayTos,
+          liveNetworks: uniqueNetworks,
+          badUsdtDomain,
+          parseError,
+          outcome: validAcceptCount > 0 ? "valid_402" : "invalid_402_no_accepts",
+          flags,
+        };
         break;
-      } else if (httpStatus >= 200 && httpStatus < 300) {
+      }
+
+      // Non-402 response: record candidate and continue to POST fallback if available
+      let flags = FLAGS.NOT_PAYABLE;
+      let outcome: string;
+      if (httpStatus >= 200 && httpStatus < 300) {
         const trimmed = bodyText.trim();
         const isEmpty =
           trimmed.length === 0 ||
@@ -347,32 +512,63 @@ async function preflightX402(rawUrl: string, env: Env = {}, requestedNetwork?: s
           trimmed === '{"items":[]}';
         outcome = isEmpty ? "empty_200" : "unexpected_200";
         if (isEmpty) flags |= FLAGS.EMPTY_OR_NON_JSON_200;
-        break;
       } else {
         outcome = `http_${httpStatus}`;
         if (httpStatus >= 500 || httpStatus === 404) flags |= FLAGS.UNREACHABLE_ENDPOINT;
-        break;
+      }
+
+      if (
+        !bestNon402 ||
+        ((bestNon402.httpStatus === 404 || bestNon402.httpStatus === 405) && httpStatus !== 404 && httpStatus !== 405)
+      ) {
+        bestNon402 = { method, httpStatus, bodyBytes, outcome, parseError: null, flags };
       }
     } catch (e: any) {
-      outcome = "unreachable";
-      flags |= FLAGS.UNREACHABLE_ENDPOINT;
-      parseError = String(e?.message || e).slice(0, 120);
+      if (!bestNon402) {
+        bestNon402 = {
+          method,
+          httpStatus: 0,
+          bodyBytes: 0,
+          outcome: "unreachable",
+          parseError: String(e?.message || e).slice(0, 120),
+          flags: FLAGS.UNREACHABLE_ENDPOINT | FLAGS.NOT_PAYABLE,
+        };
+      }
       break;
     }
   }
+
+  const methodUsed = chosen402 ? chosen402.method : bestNon402?.method || "GET";
+  const httpStatus = chosen402 ? chosen402.httpStatus : bestNon402?.httpStatus || 0;
+  const headerBytes = chosen402 ? chosen402.headerBytes : 0;
+  const bodyBytes = chosen402 ? chosen402.bodyBytes : bestNon402?.bodyBytes || 0;
+  const hasBazaarOutputExample = chosen402 ? chosen402.hasBazaarOutputExample : false;
+  const hasLegacyOutputSchema = chosen402 ? chosen402.hasLegacyOutputSchema : false;
+  const hasOutputSchema = chosen402 ? chosen402.hasOutputSchema : false;
+  const maxTimeoutSeconds = chosen402 ? chosen402.maxTimeoutSeconds : 0;
+  const badUsdtDomain = chosen402 ? chosen402.badUsdtDomain : false;
+  const uniqueNetworks = chosen402 ? chosen402.liveNetworks : [];
+  const uniquePayTos = chosen402 ? chosen402.livePayTos : [];
+  const parseError = chosen402 ? chosen402.parseError : bestNon402?.parseError || null;
+  const outcome = chosen402 ? chosen402.outcome : bestNon402?.outcome || "unreachable";
+  const flags = chosen402 ? chosen402.flags : bestNon402?.flags ?? (FLAGS.UNREACHABLE_ENDPOINT | FLAGS.NOT_PAYABLE);
 
   const urlHash = keccak256(stringToBytes(check.url.toString()));
   const hdrCheck = classifyHeaderBytes(headerBytes);
   const verdict = computeX402Verdict(flags);
   const latencyMs = Date.now() - t0;
 
-  const uniqueNetworks = Array.from(new Set(liveNetworks));
+  const normalizedReq = requestedNetwork ? normalizeNetworkId(requestedNetwork) : "";
   const resolvedNetwork =
-    (requestedNetwork && requestedNetwork.trim()) ||
-    (uniqueNetworks.includes("eip155:42220") ? "eip155:42220" : uniqueNetworks[0] || "eip155:42220");
+    normalizedReq ||
+    (uniqueNetworks.some((n) => normalizeNetworkId(n) === "eip155:42220")
+      ? "eip155:42220"
+      : uniqueNetworks[0]
+      ? normalizeNetworkId(uniqueNetworks[0])
+      : "eip155:42220");
 
   const result = {
-    chainId: resolvedNetwork === "eip155:8453" ? 8453 : CELO_CHAIN_ID,
+    chainId: resolvedNetwork === "eip155:8453" ? BASE_CHAIN_ID : CELO_CHAIN_ID,
     network: resolvedNetwork,
     declaredNetworks: uniqueNetworks,
     epochRegistry: VERIFY402_EPOCH_REGISTRY,
@@ -393,7 +589,7 @@ async function preflightX402(rawUrl: string, env: Env = {}, requestedNetwork?: s
     hasOutputSchema,
     maxTimeoutSeconds,
     badUsdtDomain,
-    livePayTos: Array.from(new Set(livePayTos)),
+    livePayTos: uniquePayTos,
     parseError,
     riskFlags: flags,
     flags: decodeFlagNames(flags),
@@ -637,31 +833,49 @@ async function checkSelfAgent(rawAddr: string, env: Env = {}) {
   };
 }
 
-async function verifyMerkleProofOnchain(epochId: number, leafDigest: string, proof: string[]) {
+async function verifyMerkleProofOnchain(
+  epochId: number,
+  leafDigest: string,
+  proof: string[],
+  chain: "celo" | "base" = "celo",
+  env: Env = {}
+) {
   if (!Number.isInteger(epochId) || epochId <= 0) return { error: "epochId must be a positive integer" };
   if (!/^0x[0-9a-fA-F]{64}$/.test(leafDigest)) return { error: "leafDigest must be bytes32 hex" };
   if (!Array.isArray(proof) || !proof.every((p) => /^0x[0-9a-fA-F]{64}$/.test(p))) {
     return { error: "proof must be an array of bytes32 hex strings" };
   }
-  const valid = await withCeloClient((c) =>
+
+  const useBase = chain === "base";
+  if (useBase && (!env.BASE_EPOCH_REGISTRY || !isAddress(env.BASE_EPOCH_REGISTRY))) {
+    return { error: "Base epoch registry is not configured on this worker" };
+  }
+  const registryAddr: Address = useBase
+    ? getAddress(env.BASE_EPOCH_REGISTRY!)
+    : VERIFY402_EPOCH_REGISTRY;
+  const runRead = <T,>(fn: (c: any) => Promise<T>) =>
+    useBase ? withBaseClient(fn) : withCeloClient(fn);
+
+  const valid = (await runRead((c) =>
     c.readContract({
-      address: VERIFY402_EPOCH_REGISTRY,
+      address: registryAddr,
       abi: EPOCH_REGISTRY_ABI,
       functionName: "verifyFinding",
       args: [epochId, leafDigest as Hex, proof as Hex[]],
     })
-  );
-  const epoch = await withCeloClient((c) =>
+  )) as boolean;
+  const epoch = (await runRead((c) =>
     c.readContract({
-      address: VERIFY402_EPOCH_REGISTRY,
+      address: registryAddr,
       abi: EPOCH_REGISTRY_ABI,
       functionName: "auditEpochs",
       args: [epochId],
     })
-  );
+  )) as readonly [Hex, number, number, bigint, Address, string];
   return {
-    chainId: CELO_CHAIN_ID,
-    verify402Registry: VERIFY402_EPOCH_REGISTRY,
+    chain: useBase ? "base" : "celo",
+    chainId: useBase ? BASE_CHAIN_ID : CELO_CHAIN_ID,
+    verify402Registry: registryAddr,
     epochId,
     leafDigest,
     validOnChain: valid,
@@ -674,6 +888,24 @@ async function verifyMerkleProofOnchain(epochId: number, leafDigest: string, pro
 }
 
 async function handleDeepAudit(req: Request, env: Env): Promise<Response> {
+  const selfAddrHdr = req.headers.get("x-self-agent-address") || "";
+  const selfSigHdr = req.headers.get("x-self-agent-signature") || "";
+  const selfTsHdr = req.headers.get("x-self-agent-timestamp") || "";
+  const paySig = req.headers.get("payment-signature") || req.headers.get("x-payment");
+
+  const paymentRequiredPayload = buildX402PaymentRequiredPayload(BASE_URL, CELO_USDC, OWNER_PAYOUT);
+  const encodedChallenge = safeBase64Encode(JSON.stringify(paymentRequiredPayload));
+
+  // Unpaid/unauthenticated probes (including empty POST / `{}` quotes from @celo/buy or x402 SDKs)
+  // MUST receive the HTTP 402 quote before request body validation.
+  const hasSelfHeaders = Boolean(selfAddrHdr && selfSigHdr && selfTsHdr && isAddress(selfAddrHdr));
+  if (!hasSelfHeaders && !paySig) {
+    return jsonResp(paymentRequiredPayload, 402, {
+      "PAYMENT-REQUIRED": encodedChallenge,
+      "X-Verify402-Auth-Tier": "unverified-402",
+    });
+  }
+
   const rawBody = await req.text();
   let body: any = {};
   try {
@@ -684,24 +916,21 @@ async function handleDeepAudit(req: Request, env: Env): Promise<Response> {
 
   const urls: string[] = Array.isArray(body.urls) ? body.urls.slice(0, 5).map(String) : [];
   const agentIds: number[] = Array.isArray(body.agentIds) ? body.agentIds.slice(0, 5).map(Number) : [];
+  const requestedNetwork = typeof body.network === "string" ? body.network : undefined;
   if (urls.length === 0 && agentIds.length === 0) {
     return jsonResp({ error: "Provide non-empty urls[] and/or agentIds[] (max 5 each)" }, 400);
   }
 
   const runBatchAudit = async () => {
     const [x402Results, ercResults] = await Promise.all([
-      Promise.all(urls.map((u) => preflightX402(u, env))),
+      Promise.all(urls.map((u) => preflightX402(u, env, requestedNetwork))),
       Promise.all(agentIds.map((id) => auditErc8004Agent(id, env))),
     ]);
     return [...x402Results, ...ercResults];
   };
 
   // Path A: Self Agent ID free sybil-resistant tier (rate-limited strictly by humanNullifier)
-  const selfAddrHdr = req.headers.get("x-self-agent-address") || "";
-  const selfSigHdr = req.headers.get("x-self-agent-signature") || "";
-  const selfTsHdr = req.headers.get("x-self-agent-timestamp") || "";
-
-  if (selfAddrHdr && selfSigHdr && selfTsHdr && isAddress(selfAddrHdr)) {
+  if (hasSelfHeaders) {
     const tsNum = Number(selfTsHdr);
     const tsMs = tsNum > 1e12 ? tsNum : tsNum * 1000;
     const skewMs = Math.abs(Date.now() - tsMs);
@@ -777,10 +1006,6 @@ async function handleDeepAudit(req: Request, env: Env): Promise<Response> {
   }
 
   // Path B: x402 payment header -> verify -> execute -> settle -> 200
-  const paySig = req.headers.get("payment-signature") || req.headers.get("x-payment");
-  const paymentRequiredPayload = buildX402PaymentRequiredPayload(BASE_URL, CELO_USDC, OWNER_PAYOUT);
-  const encodedChallenge = safeBase64Encode(JSON.stringify(paymentRequiredPayload));
-
   if (paySig) {
     const outcome = await executePaidDeepAudit({
       paymentSignatureHeader: paySig,
@@ -855,7 +1080,7 @@ const MCP_TOOLS = [
   {
     name: "verify402_preflight_x402",
     description:
-      "Live preflight audit for any Celo x402 seller URL before an agent pays. Checks HTTP 402 validity, PAYMENT-REQUIRED header size (>16,384 B BLOCK for Node.js/undici HPE_HEADER_OVERFLOW; 8,193-16,384 B WARN), x402 v2 extensions.bazaar.info.output.example and legacy outputSchema presence, USDT EIP-712 domain, replay timeout window, and silent empty_200 failures.",
+      "Live preflight audit for any Celo (eip155:42220) or Base (eip155:8453) x402 seller URL before an agent pays. Supports GET and POST-only sellers, verifies valid HTTP 402 + non-empty accepts[], network match, expectedPayTo, PAYMENT-REQUIRED header size (>16,384 B BLOCK; 8,193-16,384 B WARN), x402 v2 bazaar output declarations, Celo USDT EIP-712 domain, replay timeout, silent empty_200 failures, and optional vet402 delivery history.",
     annotations: { readOnlyHint: true, openWorldHint: true },
     inputSchema: {
       type: "object",
@@ -863,6 +1088,20 @@ const MCP_TOOLS = [
       required: ["url"],
       properties: {
         url: { type: "string", description: "Public HTTPS x402 endpoint URL to preflight" },
+        network: {
+          type: "string",
+          description: "Optional CAIP-2 network to require/check (e.g. eip155:42220 for Celo, eip155:8453 for Base)",
+        },
+        method: {
+          type: "string",
+          enum: ["GET", "POST"],
+          description: "Optional HTTP method to probe (defaults to GET with automatic POST fallback when non-402)",
+        },
+        expectedPayTo: {
+          type: "string",
+          pattern: "^0x[0-9a-fA-F]{40}$",
+          description: "Optional expected payTo EVM address; flags PAYTO_MISMATCH if missing or different",
+        },
       },
     },
   },
@@ -897,13 +1136,18 @@ const MCP_TOOLS = [
   {
     name: "verify402_verify_proof",
     description:
-      "Cryptographically verify an audit finding leaf digest and Merkle proof against the immutable Merkle root stored in Verify402Registry (0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44) on Celo Mainnet.",
+      "Cryptographically verify an audit finding leaf digest and Merkle proof against the immutable Merkle root stored on Celo Mainnet (Verify402Registry 0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44) or Base Mainnet (Verify402BaseEpochRegistry 0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550).",
     annotations: { readOnlyHint: true, openWorldHint: true },
     inputSchema: {
       type: "object",
       additionalProperties: false,
       required: ["epochId", "leafDigest", "proof"],
       properties: {
+        chain: {
+          type: "string",
+          enum: ["celo", "base"],
+          description: "Target chain registry (default: celo)",
+        },
         epochId: { type: "integer", minimum: 1 },
         leafDigest: { type: "string", pattern: "^0x[0-9a-fA-F]{64}$" },
         proof: { type: "array", items: { type: "string", pattern: "^0x[0-9a-fA-F]{64}$" } },
@@ -913,12 +1157,18 @@ const MCP_TOOLS = [
   {
     name: "verify402_ecosystem_report",
     description:
-      "Return the anchored Celo Mainnet ecosystem audit summary, Merkle root, and corrections note (see CORRECTIONS.md for Epoch 1 bazaar & 16KB threshold updates).",
+      "Return the latest anchored Celo Mainnet or Base Mainnet ecosystem audit summary, Merkle root, and corrections link.",
     annotations: { readOnlyHint: true, openWorldHint: true },
     inputSchema: {
       type: "object",
       additionalProperties: false,
-      properties: {},
+      properties: {
+        chain: {
+          type: "string",
+          enum: ["celo", "base"],
+          description: "Target chain ecosystem report (default: celo)",
+        },
+      },
     },
   },
 ];
@@ -946,9 +1196,9 @@ async function handleMcp(req: Request, env: Env): Promise<Response> {
       result: {
         protocolVersion: "2025-06-18",
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
-        serverInfo: { name: "sidecoo-celo-verify402", version: "1.1.0" },
+        serverInfo: { name: "sidecoo-verify402", version: "1.2.1" },
         instructions:
-          "Sidecoo Verify402 is a read-only, non-custodial Celo Mainnet verification MCP server. It never asks for private keys or seed phrases. Use it to preflight x402 endpoints (v2 bazaar + 16,384 B header threshold), audit ERC-8004 agents, verify Self Agent IDs, and check on-chain Merkle audit proofs on Verify402Registry (0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44).",
+          "Sidecoo Verify402 is a read-only, non-custodial multi-chain verification MCP server covering Celo Mainnet (eip155:42220) and Base Mainnet (eip155:8453). It never asks for private keys or seed phrases. Use it to preflight GET/POST x402 endpoints, audit Celo ERC-8004 agents, verify Self Agent IDs, and check on-chain Merkle audit proofs on Celo (0xF437581B31fbE2E51bC1f312E84Ee4a0CFc56f44) and Base (0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550).",
       },
     });
   }
@@ -995,37 +1245,41 @@ async function handleMcp(req: Request, env: Env): Promise<Response> {
         out = await preflightX402(
           String(args.url || ""),
           env,
-          typeof args.network === "string" ? args.network : undefined
+          typeof args.network === "string" ? args.network : undefined,
+          typeof args.method === "string" ? args.method : undefined,
+          typeof args.expectedPayTo === "string" ? args.expectedPayTo : undefined
         );
       } else if (name === "verify402_audit_erc8004") {
         out = await auditErc8004Agent(Number(args.agentId), env);
       } else if (name === "verify402_check_self_agent") {
         out = await checkSelfAgent(String(args.address || ""), env);
       } else if (name === "verify402_verify_proof") {
-        out = await verifyMerkleProofOnchain(Number(args.epochId), String(args.leafDigest), args.proof);
+        const chainArg = args.chain === "base" ? "base" : "celo";
+        out = await verifyMerkleProofOnchain(Number(args.epochId), String(args.leafDigest), args.proof, chainArg, env);
       } else if (name === "verify402_ecosystem_report") {
-        const blocks = (epoch1Data.entries as any[]).filter((e) => e.record.verdict === "BLOCK").slice(0, 15);
-        out = {
-          epochId: epoch1Data.epochId,
-          chainId: epoch1Data.chainId,
-          registryContract: VERIFY402_EPOCH_REGISTRY,
-          merkleRoot: epoch1Data.merkleRoot,
-          generatedAtUtc: epoch1Data.generatedAtUtc,
-          correctionsUrl: `${REPO_URL}/blob/main/CORRECTIONS.md`,
-          correctionsNotice:
-            "Epoch 1 x402 BLOCK verdicts triggered by the old 8,192 B rule (fizzl.eu & ezealfa) and the legacy outputSchema-only check have been publicly retracted. Live preflight now checks x402 v2 extensions.bazaar.info.output.example and uses 16,384 B for BLOCK (8,193-16,384 B WARN).",
-          summary: epoch1Data.summary,
-          sampleBlockFindings: blocks.map((b) => ({
-            kind: b.record.kind,
-            target: b.record.target || `ERC-8004 #${b.record.agentId}`,
-            flags: decodeFlagNames(b.record.riskFlags),
-            headerBytes: b.record.headerBytes,
-            uriStatus: b.record.uriStatus,
-            digest: b.digest,
-          })),
-          fullReportUrl: `${BASE_URL}/api/v1/epochs/1`,
-          dashboardUrl: DASHBOARD_URL,
-        };
+        const chainArg = args.chain === "base" ? "base" : "celo";
+        const liveLatest = await fetchLatestEpochSummary(chainArg);
+        if (liveLatest) {
+          out = {
+            ...liveLatest,
+            correctionsUrl: `${REPO_URL}/blob/main/CORRECTIONS.md`,
+            dashboardUrl: DASHBOARD_URL,
+            fullReportUrl: `${BASE_URL}/api/v1/epochs/latest?chain=${chainArg}`,
+          };
+        } else {
+          out = {
+            epochId: epoch1Data.epochId,
+            chain: "celo",
+            chainId: epoch1Data.chainId,
+            registryContract: VERIFY402_EPOCH_REGISTRY,
+            merkleRoot: epoch1Data.merkleRoot,
+            generatedAtUtc: epoch1Data.generatedAtUtc,
+            correctionsUrl: `${REPO_URL}/blob/main/CORRECTIONS.md`,
+            summary: epoch1Data.summary,
+            fullReportUrl: `${BASE_URL}/api/v1/epochs/1`,
+            dashboardUrl: DASHBOARD_URL,
+          };
+        }
       } else {
         return jsonResp({ jsonrpc: "2.0", id, error: { code: -32601, message: `Unknown tool: ${name}` } }, 404);
       }
@@ -1086,6 +1340,8 @@ function buildAgentRegistrationJson(env: Env) {
       chainId: CELO_CHAIN_ID,
       verify402EpochRegistry: VERIFY402_EPOCH_REGISTRY,
       verify402AttestationRegistry: attReg.address,
+      baseChainId: BASE_CHAIN_ID,
+      baseEpochRegistry: env.BASE_EPOCH_REGISTRY && isAddress(env.BASE_EPOCH_REGISTRY) ? getAddress(env.BASE_EPOCH_REGISTRY) : null,
       erc8004Identity: ERC8004_IDENTITY,
       selfAgentRegistry: SELF_AGENT_REGISTRY,
     },
@@ -1098,34 +1354,61 @@ function buildAgentRegistrationJson(env: Env) {
   };
 }
 
-const LLMS_TXT = `# Sidecoo Verify402 — Celo Mainnet ERC-8004 & x402 Verification Layer
+const LLMS_TXT = `# Sidecoo Verify402 — Multi-Chain (Celo & Base) x402 & ERC-8004 Verification Layer
 
-> Non-custodial preflight verification, silent-failure detection (empty_200, non_json_200, x402 v2 bazaar output declarations, >16,384 B PAYMENT-REQUIRED header overflow), and on-chain Merkle proofs for the Celo Agent Economy.
+> Non-custodial pre-payment verification firewall, GET/POST silent-failure detection (NOT_PAYABLE, NETWORK_MISMATCH, BAD_USDT_DOMAIN, empty_200, non_json_200, x402 v2 bazaar output declarations, >16,384 B PAYMENT-REQUIRED header overflow), and on-chain Merkle proofs across Celo Mainnet (eip155:42220) and Base Mainnet (eip155:8453).
 
 ## Corrections Notice
-- See ${REPO_URL}/blob/main/CORRECTIONS.md for full Epoch 1 corrections (x402 v2 extensions.bazaar.info.output.example and the corrected 16,384 B Node.js/undici header limit; 8,193-16,384 B is WARN only).
+- See ${REPO_URL}/blob/main/CORRECTIONS.md for our permanent public corrections log (including Epoch 1 threshold retractions and Base Epoch 1 GET/POST fallback retraction).
 
-## Contracts (Celo Mainnet 42220)
-- Verify402Registry (Audit Epochs — MIT, Sourcify exact_match & Blockscout verified): ${VERIFY402_EPOCH_REGISTRY}
-- ERC-8004 Identity Registry: ${ERC8004_IDENTITY}
-- SelfAgentRegistry: ${SELF_AGENT_REGISTRY}
+## Contracts
+- Celo Mainnet (42220) Verify402Registry (MIT, Sourcify exact_match & Blockscout verified): ${VERIFY402_EPOCH_REGISTRY}
+- Celo Mainnet (42220) Verify402AttestationRegistry (v1.1): 0xca2ebb3777f34ffF44a1428e512C2c0DfC965a41
+- Base Mainnet (8453) Verify402BaseEpochRegistry (MIT, Sourcify exact_match verified): 0xbfDEF62c7C51d1f3455E45aF6e3101F697D88550
+- Celo ERC-8004 Identity Registry: ${ERC8004_IDENTITY}
+- Celo SelfAgentRegistry: ${SELF_AGENT_REGISTRY}
 - Sidecoo Self Agent ID: #${SELF_AGENT_ID} (${SELF_AGENT_ADDR})
 
 ## Public Endpoints
-- MCP (Streamable HTTP, JSON-RPC 2.0, read-only): POST ${BASE_URL}/mcp
-- Single x402 Preflight (free): GET ${BASE_URL}/api/v1/preflight?url=<https_url>
-- Single ERC-8004 Audit (free): GET ${BASE_URL}/api/v1/agent/<agentId>
-- Self Agent Verification Check (free): GET ${BASE_URL}/api/v1/self/<address>
-- Batch Deep Audit (free up to 60/hr per Self humanNullifier; $0.001 USDC x402 verify->execute->settle otherwise): POST ${BASE_URL}/api/v1/deep-audit
-- Epoch 1 Merkle Audit Report (historical): GET ${BASE_URL}/api/v1/epochs/1
+- MCP (Streamable HTTP, JSON-RPC 2.0, read-only, Celo + Base): POST ${BASE_URL}/mcp
+- Single x402 Preflight (free, Celo or Base): GET ${BASE_URL}/api/v1/preflight?url=<https_url>&network=eip155:42220|eip155:8453
+- Single ERC-8004 Audit (free, Celo): GET ${BASE_URL}/api/v1/agent/<agentId>
+- Self Agent Verification Check (free, Celo): GET ${BASE_URL}/api/v1/self/<address>
+- Batch Deep Audit (free up to 60/hr per Self humanNullifier; $0.001 USDC on Celo x402 verify->execute->settle otherwise): POST ${BASE_URL}/api/v1/deep-audit
+- Latest Audit Epoch (Celo / Base): GET ${BASE_URL}/api/v1/epochs/latest?chain=celo|base
+- Epoch Index (all chains): GET ${BASE_URL}/api/v1/epochs/index
+- Terms & Support: GET ${BASE_URL}/terms · GET ${BASE_URL}/support
 - ERC-8004 Registration JSON: GET ${BASE_URL}/.well-known/agent.json
-- Interactive Dashboard: ${DASHBOARD_URL}
-- Open-Source Repo (MIT): ${REPO_URL}
+- Interactive Multi-Chain Dashboard: ${DASHBOARD_URL}
+- Zero-Dependency SDK & GitHub Action (MIT): ${REPO_URL}
 
-## Quick MCP Call
+## Quick MCP Call (Base or Celo)
 curl -s -X POST ${BASE_URL}/mcp \\
   -H "Content-Type: application/json" \\
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"verify402_preflight_x402","arguments":{"url":"https://agentguard-brief.onrender.com/market-brief"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"verify402_preflight_x402","arguments":{"url":"https://api.exa.ai/search","network":"eip155:8453"}}}'
+`;
+
+const TERMS_TXT = `# Sidecoo Verify402 — Terms of Service & Support
+
+Operator: Sidecoo (Bao-Wen Chen / GitHub @boowenchen)
+Service Origin: ${BASE_URL}
+Repository (MIT License): ${REPO_URL}
+Contact & Support: hackou.com@gmail.com · ${REPO_URL}/issues
+
+## Service Scope
+- Sidecoo Verify402 performs live read-only HTTP preflight checks (unpaid GET/POST 402 quote probes) and public on-chain reads on Celo Mainnet (eip155:42220) and Base Mainnet (eip155:8453).
+- Non-custodial: Verify402 never asks for, receives, or stores user private keys or seed phrases.
+- Informational verification only: verdicts (ALLOW / WARN / BLOCK) reflect deterministic protocol checks at probe time and do not constitute financial, legal, or investment advice.
+
+## Paid Route Settlement & Refund Policy (POST /api/v1/deep-audit)
+- Price: $0.001 USDC on Celo Mainnet via x402 exact scheme (facilitator: https://api.x402.celo.org).
+- Execution order: Verify402 verifies the payment authorization, runs the requested audit BEFORE calling /settle, and only settles on successful execution. If the audit throws an internal error (HTTP 500), the payment is NOT settled and the buyer is not charged.
+- Timeout / Ambiguous Settlement (HTTP 503): Do not automatically resend a new payment before checking on-chain USDC settlement status.
+- Refunds / Disputes: If a buyer was charged on-chain (provide Celo TX hash and request timestamp) without receiving a valid JSON response, email hackou.com@gmail.com or open an issue at ${REPO_URL}/issues for manual verification and on-chain USDC refund within 72 hours.
+
+## Privacy & Data Sources
+- Stateless request handling: audit queries are not sold or stored as user profiles. Optional delivery timestamps are queried from vet402.com (cached up to 10 minutes by canonical URL + method + network).
+- No personal data, face/image generation, or user PII lookup is performed.
 `;
 
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
@@ -1166,8 +1449,8 @@ export default {
       } catch {}
       const baseLatestEpoch = await readBaseLatestEpoch(env.BASE_EPOCH_REGISTRY);
       return jsonResp({
-        service: "sidecoo-celo-verify402",
-        version: "1.2.0",
+        service: "sidecoo-verify402",
+        version: "1.2.1",
         status: "ok",
         chainId: CELO_CHAIN_ID,
         supportedNetworks: ["eip155:42220", "eip155:8453"],
@@ -1187,11 +1470,15 @@ export default {
         correctionsUrl: `${REPO_URL}/blob/main/CORRECTIONS.md`,
         endpoints: {
           mcp: `${BASE_URL}/mcp`,
-          preflight: `${BASE_URL}/api/v1/preflight?url=...`,
+          preflight: `${BASE_URL}/api/v1/preflight?url=...&network=eip155:42220|eip155:8453`,
           agentAudit: `${BASE_URL}/api/v1/agent/10072`,
           selfCheck: `${BASE_URL}/api/v1/self/${SELF_AGENT_ADDR}`,
           deepAudit: `${BASE_URL}/api/v1/deep-audit`,
+          epochLatest: `${BASE_URL}/api/v1/epochs/latest?chain=celo|base`,
+          epochIndex: `${BASE_URL}/api/v1/epochs/index`,
           epoch1: `${BASE_URL}/api/v1/epochs/1`,
+          terms: `${BASE_URL}/terms`,
+          support: `${BASE_URL}/support`,
           agentJson: `${BASE_URL}/.well-known/agent.json`,
           llmsTxt: `${BASE_URL}/llms.txt`,
           dashboard: DASHBOARD_URL,
@@ -1205,8 +1492,10 @@ export default {
     if (path === "/api/v1/preflight" && req.method === "GET") {
       const target = url.searchParams.get("url") || "";
       const network = url.searchParams.get("network") || undefined;
+      const method = url.searchParams.get("method") || undefined;
+      const expectedPayTo = url.searchParams.get("expectedPayTo") || undefined;
       if (!target) return jsonResp({ error: "Missing ?url= parameter" }, 400);
-      return jsonResp(await preflightX402(target, env, network));
+      return jsonResp(await preflightX402(target, env, network, method, expectedPayTo));
     }
     if (path.startsWith("/api/v1/agent/") && req.method === "GET") {
       const idNum = Number(path.split("/").pop());
@@ -1219,14 +1508,35 @@ export default {
     if (path === "/api/v1/deep-audit" && req.method === "POST") {
       return handleDeepAudit(req, env);
     }
-    if ((path === "/api/v1/epochs/1" || path === "/api/v1/epochs/latest") && req.method === "GET") {
+    if (path === "/api/v1/epochs/1" && req.method === "GET") {
       return jsonResp(epoch1Data);
+    }
+    if (path === "/api/v1/epochs/index" && req.method === "GET") {
+      const idx =
+        (await fetchCachedJson(`${DASHBOARD_URL}epochs-index.json`)) ||
+        (await fetchCachedJson("https://raw.githubusercontent.com/boowenchen/sidecoo-celo-verify402/main/docs/epochs-index.json"));
+      if (idx) return jsonResp(idx);
+      return jsonResp({ error: "Epoch index temporarily unavailable" }, 503);
+    }
+    if ((path === "/api/v1/epochs/latest" || path === "/api/v1/epochs/base/latest") && req.method === "GET") {
+      const chainParam =
+        path === "/api/v1/epochs/base/latest" || url.searchParams.get("chain") === "base" ? "base" : "celo";
+      const liveLatest = await fetchLatestEpochSummary(chainParam);
+      if (liveLatest) return jsonResp(liveLatest);
+      if (chainParam === "celo") return jsonResp(epoch1Data);
+      return jsonResp({ error: "Base latest epoch temporarily unavailable" }, 503);
     }
     if (path === "/.well-known/agent.json" || path === "/.well-known/agent-card.json" || path === "/agent.json") {
       return jsonResp(buildAgentRegistrationJson(env));
     }
     if (path === "/llms.txt" || path === "/skill.md") {
       return new Response(LLMS_TXT, {
+        status: 200,
+        headers: corsHeaders({ "Content-Type": "text/plain; charset=utf-8" }),
+      });
+    }
+    if (path === "/terms" || path === "/support" || path === "/legal") {
+      return new Response(TERMS_TXT, {
         status: 200,
         headers: corsHeaders({ "Content-Type": "text/plain; charset=utf-8" }),
       });
