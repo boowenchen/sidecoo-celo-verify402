@@ -1,0 +1,109 @@
+{
+  "chain": "celo",
+  "chainId": 42220,
+  "registry": null,
+  "epoch": 3,
+  "generatedAtUtc": "2026-12-28T09:08:39.990440+00:00",
+  "merkleRoot": "0x63a5bfdc904292cac6106a8be094b2ea297d574f383ea7df2643db2aeb64a556",
+  "summary": {
+    "totalAudited": 222,
+    "x402Endpoints": 122,
+    "uniqueX402Hosts": 15,
+    "uniqueX402PayTos": 8,
+    "topOperators": [
+      {
+        "host": "gateway.usebuy.ai",
+        "endpoints": 94,
+        "sharePct": 77.0
+      },
+      {
+        "host": "legible-check.ezealfa.workers.dev",
+        "endpoints": 5,
+        "sharePct": 4.1
+      },
+      {
+        "host": "presign-guard.fizzl.eu",
+        "endpoints": 5,
+        "sharePct": 4.1
+      },
+      {
+        "host": "x402-doctor.fizzl.eu",
+        "endpoints": 4,
+        "sharePct": 3.3
+      },
+      {
+        "host": "x402-weather-agent.onrender.com",
+        "endpoints": 3,
+        "sharePct": 2.5
+      },
+      {
+        "host": "api.chainmarket-api.workers.dev",
+        "endpoints": 2,
+        "sharePct": 1.6
+      },
+      {
+        "host": "agentguard-brief.onrender.com",
+        "endpoints": 1,
+        "sharePct": 0.8
+      },
+      {
+        "host": "api.fadeandco.workers.dev",
+        "endpoints": 1,
+        "sharePct": 0.8
+      },
+      {
+        "host": "api.healthtravel-api.workers.dev",
+        "endpoints": 1,
+        "sharePct": 0.8
+      },
+      {
+        "host": "api.jobsproperty-api.workers.dev",
+        "endpoints": 1,
+        "sharePct": 0.8
+      }
+    ],
+    "erc8004Agents": 100,
+    "issuesFound": 180,
+    "verdicts": {
+      "ALLOW": 42,
+      "WARN": 171,
+      "BLOCK": 9
+    },
+    "headerThresholds": {
+      "warnBytes": 8192,
+      "blockBytes": 16384
+    },
+    "x402Highlights": {
+      "bazaarOutputExampleCount": 25,
+      "legacyOutputSchemaCount": 0,
+      "missingOutputDeclaration": 97,
+      "headerOverflowGt16KB": 0,
+      "largeHeader8KBto16KB": 14,
+      "payToMismatch": 0,
+      "longReplayTimeoutGt3600s": 0
+    },
+    "erc8004Highlights": {
+      "brokenOrNonJsonUri": 9,
+      "missingRegBackref": 60,
+      "zeroDeclaredServices": 12
+    }
+  },
+  "vet402DeliveryDrift": {
+    "enabled": true,
+    "network": "eip155:42220",
+    "sampledDistinctEndpoints": 0,
+    "delivered": 0,
+    "noneOnRecord": 0,
+    "unavailable": 0,
+    "driftAllowWithoutDeliveryCount": 0,
+    "driftWarnWithDeliveryCount": 0,
+    "driftAllowWithoutDeliverySample": [],
+    "driftWarnWithDeliverySample": []
+  },
+  "onchain": {
+    "txHash": "0xee8c0eb237ced9a53f0ee630c8a618ed6b3ba94c7a268232451b3735d9026397",
+    "blockNumber": 86548163,
+    "gasUsed": 197223,
+    "publisher": "0x9fbC9E738D44eC2b735Dcafb0918673D4FfF9746"
+  }
+}

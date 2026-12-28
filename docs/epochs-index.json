@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-28T09:03:44.922645+00:00",
+  "updatedAtUtc": "2026-12-28T09:08:46.116824+00:00",
   "epochs": [
     {
       "chain": "base",
@@ -17,6 +17,23 @@
       "txHash": "0x1a185c24a667afd6748b8aa9191b889944522a5255ba23affe02c7cae9541deb",
       "blockNumber": 76291226,
       "vet402Delivered": 5
+    },
+    {
+      "chain": "celo",
+      "chainId": 42220,
+      "epoch": 3,
+      "generatedAtUtc": "2026-12-28T09:08:39.990440+00:00",
+      "merkleRoot": "0x63a5bfdc904292cac6106a8be094b2ea297d574f383ea7df2643db2aeb64a556",
+      "totalAudited": 222,
+      "issuesFound": 180,
+      "verdicts": {
+        "ALLOW": 42,
+        "WARN": 171,
+        "BLOCK": 9
+      },
+      "txHash": "0xee8c0eb237ced9a53f0ee630c8a618ed6b3ba94c7a268232451b3735d9026397",
+      "blockNumber": 86548163,
+      "vet402Delivered": 0
     }
   ]
 }
