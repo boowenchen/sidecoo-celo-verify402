@@ -57,6 +57,18 @@ class TestScannerAndEpoch2Builder(unittest.TestCase):
             ['https://a.example/1', 'https://a.example/2', 'https://b.example/3', 'https://c.example/4'],
         )
 
+    def test_declared_method_reads_metadata_then_bazaar_input(self):
+        def bazaar(method):
+            return {'extensions': {'bazaar': {'info': {'input': {'type': 'http', 'method': method}}}}}
+
+        self.assertEqual(scan_celo.declared_method(bazaar('POST')), 'POST')
+        self.assertEqual(scan_celo.declared_method(bazaar(' post ')), 'POST')
+        self.assertEqual(scan_celo.declared_method(bazaar('GET')), 'GET')
+        self.assertEqual(scan_celo.declared_method({'metadata': {'method': 'get'}, **bazaar('POST')}), 'GET')
+        self.assertEqual(scan_celo.declared_method({'metadata': {'method': ''}, **bazaar('POST')}), 'POST')
+        for item in ({}, None, {'metadata': 'x', 'extensions': []}, {'extensions': {'bazaar': None}}, bazaar(1)):
+            self.assertIsNone(scan_celo.declared_method(item))
+
     def test_extract_output_declaration_bazaar_v2_and_legacy(self):
         v2_bazaar = {
             'x402Version': 2,

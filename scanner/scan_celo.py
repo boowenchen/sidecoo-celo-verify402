@@ -206,6 +206,18 @@ def decode_payment_required_header(hdr: str) -> tuple[Optional[dict[str, Any]], 
         return None, str(exc)[:160]
 
 
+def declared_method(item: Any) -> Optional[str]:
+    """HTTP method a discovery item declares: metadata.method, else the Bazaar input method."""
+    def child(node: Any, key: str) -> Any:
+        return node.get(key) if isinstance(node, dict) else None
+
+    bazaar_input = child(child(child(child(item, 'extensions'), 'bazaar'), 'info'), 'input')
+    for value in (child(child(item, 'metadata'), 'method'), child(bazaar_input, 'method')):
+        if isinstance(value, str) and value.strip():
+            return value.strip().upper()
+    return None
+
+
 def probe_x402(
     url: str,
     declared_paytos: Optional[list[str]] = None,
@@ -556,11 +568,7 @@ def main() -> None:
     for it in disc.get('items', []):
         u = it.get('resource')
         if u:
-            pref_method = None
-            meta = it.get('metadata') if isinstance(it.get('metadata'), dict) else {}
-            if isinstance(meta.get('method'), str):
-                pref_method = meta['method'].upper()
-            targets.append((u, extract_paytos_from_accepts(it.get('accepts')), pref_method))
+            targets.append((u, extract_paytos_from_accepts(it.get('accepts')), declared_method(it)))
 
     x402_res: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
